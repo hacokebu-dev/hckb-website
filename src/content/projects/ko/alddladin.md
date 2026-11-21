@@ -5,10 +5,14 @@ title: "알뜰라딘: 알라딘 중고책 묶음배송 탐색기"
 date: "2026년 8월"
 thumbnail: /assets/adld/adld_07.jpg
 description: "알뜰라딘은 알라딘 중고책 구매자의 배송비를 절감하기 위해 여러 희망 도서를 함께 파는 개인 판매자를 쉽게 찾아주는 크롬 확장프로그램입니다."
+appType: WebApplication
+appOs: "Chrome"
+appCategory: ShoppingApplication
+appUrl: https://chromewebstore.google.com/detail/kfjaegifjeipkihppiignjhbnenhceek
 ---
 
 <figure class="seamless">
-<img src="/assets/adld/adld_04.jpg" alt="1" />
+<img src="/assets/adld/adld_04.webp" alt="책 제목을 최대 3권까지 입력하는 알뜰라딘 중고책 검색 화면" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -18,7 +22,7 @@ description: "알뜰라딘은 알라딘 중고책 구매자의 배송비를 절�
 </div>
 &nbsp;
 <figure class="seamless">
-<img src="/assets/adld/adld_05.jpg" alt="1" />
+<img src="/assets/adld/adld_05.webp" alt="크롬 사이드 패널에 열린 알뜰라딘 확장프로그램" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -29,7 +33,7 @@ description: "알뜰라딘은 알라딘 중고책 구매자의 배송비를 절�
 다른 웹사이트를 보는 중에도 검색할 수 있어요.
 </div>
 <br>
-<img src="/assets/adld/adld_06.jpg" alt="3" />
+<img src="/assets/adld/adld_06.webp" alt="개인 판매자별 책 가격과 배송비를 비교하는 알뜰라딘 검색 결과" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>개인 판매자들을 쉽게 비교해 보세요.</h2>
@@ -62,7 +66,7 @@ aria-label="알뜰라딘 실행 영상">
 〈알뜰라딘〉 크롬 확장프로그램 설치 링크
 
 <a href="https://chromewebstore.google.com/detail/kfjaegifjeipkihppiignjhbnenhceek?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl_c.png" alt="Available in the Chrome Web Store" class="store-badge" />
+  <img src="/assets/dl_c.webp" alt="Chrome 웹 스토어에서 설치" class="store-badge" />
 </a>
 </div>
 <pre>

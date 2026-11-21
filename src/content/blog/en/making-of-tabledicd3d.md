@@ -9,7 +9,7 @@ description: "The development process of Table Dice 3D, a digital dice app focus
 ## The Beginning
 I previously took a Flutter course for app development. As an assignment, I made a dice app, but because I was focused mainly on functionality, I couldn't pay much attention to the design — something I later came to regret.
 
-<img src="/assets/dice/dice01.jpg">
+<img src="/assets/dice/dice01.webp" alt="2D dice app built for a Flutter course assignment">
 <figcaption>The dice app I made back then</figcaption>
 &nbsp;
 
@@ -25,13 +25,13 @@ Although I chose graphic quality as my main weapon, I didn't have a definitive p
 
 The next thing that came to mind was Three.js. I had never used it before, but I was well aware of the name because I had seen several stunning websites built with Three.js (<https://threejs.org>). Since Three.js is web-based, I had some doubts about building it as a web app. However, when I built a prototype, it ran quite smoothly, giving me the confidence to move forward with the implementation.
 
-<img src="/assets/dice/dice02.jpg">
+<img src="/assets/dice/dice02.webp" alt="Three.js examples page showing the Littlest Tokyo 3D model">
 <figcaption>Three.js</figcaption>
 &nbsp;
 
 The next challenge was rendering the high-quality dice graphics I wanted. At first, I thought a shape as simple as a die could be drawn purely with code. However, the procedurally generated dice lacked detail, and the absence of textures hurt the visual polish. Therefore, I created a `.glb` modeling file in Blender 3D and used it as an asset.
 
-<img src="/assets/dice/dice03.png">
+<img src="/assets/dice/dice03.webp" alt="Table Dice 3D die modeled in Blender">
 <figcaption>Dice Modeling</figcaption>
 &nbsp;
 
@@ -41,7 +41,7 @@ The next challenge was rendering the high-quality dice graphics I wanted. At fir
 The functionality of the app is straightforward. All you can do is change the number of dice (1, 2, or 3) and swap the background image.
 
 Since the functionality was simple, I wanted to create a clean, minimalist design. I represented the dice count selection with simple circular icons to keep the UI minimal. and for the settings button, I used a layer icon since I considered changing the background to be the core feature. Additionally, I gave the entire UI generous corner radiuses to elevate the visual refinement. Thanks to this, I believe the design achieved a sleek, clutter-free beauty. Honestly, this kind of design is hard to explore in corporate projects, so the process was incredibly enjoyable.
-<img src="/assets/dice/dice04.jpg">
+<img src="/assets/dice/dice04.webp" alt="Table Dice 3D round buttons for dice count and background">
 <figcaption>Simplicity</figcaption>
 &nbsp;
 
@@ -87,7 +87,7 @@ aria-label="dice">
 〈Table Dice 3D〉 Download Link
 
 <a href="https://apps.apple.com/us/app/table-dice-3d-realistic-dice/id6760736354" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

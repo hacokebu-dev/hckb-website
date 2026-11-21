@@ -10,7 +10,7 @@ description: "피그마의 다이나믹 스트로크 그래픽과 로티 애니�
 
 하지만 내가 생각한 '제대로 된 게임'이 갖춰야 할 방대한 요소들에 덜컥 겁부터 났다. 기획부터 리소스, 복잡한 로직까지 혼자 감당하기엔 무리겠다 싶어 고민을 이어가던 중, 문득 '악어 이빨 룰렛 게임'이 떠올랐다.
 
-<img src="/assets/croco/croco01.jpg">
+<img src="/assets/croco/croco01.webp" alt="손가락으로 이빨을 누르는 악어 이빨 룰렛 장난감">
 <figcaption>악어 이빨 룰렛 게임</figcaption>
 &nbsp;
 
@@ -25,7 +25,7 @@ description: "피그마의 다이나믹 스트로크 그래픽과 로티 애니�
 
 디바이스 크기가 제각각인 환경에서도 일관성 있는 화면을 보여주어야 했기에, 전체 너비를 기준으로 잡고 악어 입과 이빨의 크기가 고정된 비율로 계산되도록 구현했다.
 
-<img src="/assets/croco/croco02.jpg">
+<img src="/assets/croco/croco02.webp" alt="두근두근 악어 입 안에 호 모양으로 배치한 이빨">
 <figcaption>이빨 배치</figcaption>
 &nbsp;
 
@@ -38,13 +38,13 @@ description: "피그마의 다이나믹 스트로크 그래픽과 로티 애니�
 
 게임의 핵심 요소 중 하나는 긴장감이다. 이 긴장감을 유도하기 위해 악어의 '눈'을 이용했다. 자꾸 이빨 쪽을 바라보는 악어의 긴장된 눈을 만들기 위해 Lottie를 활용했다.
 
-<img src="/assets/croco/croco03.gif">
+<video src="/assets/croco/croco03.mp4" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: auto; margin: 1.5rem 0;" aria-label="두근두근 악어의 이빨을 바라보는 로티 눈 애니메이션"></video>
 <figcaption>움직이는 눈</figcaption>
 &nbsp;
 
 그래픽 애셋은 전부 피그마(Figma)에서 제작했다. 사실 개인적으로는 손에 익은 어도비 일러스트레이터를 선호한다. 하지만 요즘은 일러스트레이터를 사용하는 일 자체가 적다 보니 구독을 유지하지 않고 있어서 쓰지 못했다. 아쉬운 대로 피그마에서 다이나믹 스트로크(Dynamic Stroke) 효과를 적극적으로 활용해 외곽선의 밋밋함을 줄였고, 덕분에 귀여운 맛이 사는 디테일한 그래픽을 얻을 수 있었다.
 
-<img src="/assets/croco/croco04.png">
+<img src="/assets/croco/croco04.webp" alt="피그마 다이나믹 스트로크 적용 전후 악어 얼굴 비교">
 <figcaption>다이나믹 스트로크 유무 차이</figcaption>
 &nbsp;
 
@@ -54,7 +54,7 @@ description: "피그마의 다이나믹 스트로크 그래픽과 로티 애니�
 
 앱 아이콘의 배경색을 그라디언트로 넣었다. 사실 전체적인 앱의 그래픽 톤앤매너와 비교하면 굳이 화려한 그라디언트가 나올 이유가 없다.
 
-<img src="/assets/croco/croco05.jpg">
+<img src="/assets/croco/croco05.webp" alt="그라디언트 배경의 두근두근 악어 앱 아이콘">
 <figcaption>두근두근 악어 앱 아이콘</figcaption>
 &nbsp;
 
@@ -88,7 +88,7 @@ aria-label="dice">
 〈두근두근 악어〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EB%91%90%EA%B7%BC%EB%91%90%EA%B7%BC-%EC%95%85%EC%96%B4-croco-tooth/id6760696705" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

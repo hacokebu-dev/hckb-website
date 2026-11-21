@@ -4,11 +4,15 @@ number: "06"
 title: "데시벨 마스터 X: 아날로그 감성 소음 측정기"
 date: "2026년 1월"
 thumbnail: /assets/dbx/dbx05.jpg
-description: "--"
+description: "아날로그 감성의 소음 측정기로, 직관적인 그래프와 세밀한 데시벨 보정 기능으로 주변 소음을 바로 측정할 수 있습니다."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: UtilitiesApplication
+appUrl: https://apple.co/3QbEjAa
 ---
 
 <figure class="seamless">
-<img src="/assets/dbx/dbx05.jpg" alt="1" />
+<img src="/assets/dbx/dbx05.webp" alt="42.3dB를 표시하는 데시벨 마스터 X 아날로그 소음 측정 화면" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -17,7 +21,7 @@ description: "--"
 정확한 dB과 함께 소음 수준의 예시를 알려 드려요.
 </div>
 <br>
-<img src="/assets/dbx/dbx07.jpg" alt="3" />
+<img src="/assets/dbx/dbx07.webp" alt="데시벨 마스터 X의 dB 표시창, 아날로그 게이지와 녹음 버튼" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>중요한 게 잘 보이는 UX</h2>
@@ -27,7 +31,7 @@ description: "--"
 
 </div>
 <br>
-<img src="/assets/dbx/dbx06.jpg" alt="3" />
+<img src="/assets/dbx/dbx06.webp" alt="데시벨 마스터 X 녹음 목록과 소음 그래프 재생 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>녹음한 소음을 손쉽게 관리하세요</h2>
@@ -36,7 +40,7 @@ description: "--"
 원하는 위치에 다운로드 받을 수도 있어요.
 </div>
 <br>
-<img src="/assets/dbx/dbx08.jpg" alt="3" />
+<img src="/assets/dbx/dbx08.webp" alt="데시벨 마스터 X 설정의 dB 보정 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>데시벨 교정으로 정확도를 높이세요</h2>
@@ -65,7 +69,7 @@ aria-label="스마일 카피박스 영상">
 〈데시벨 마스터 X〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EB%8D%B0%EC%8B%9C%EB%B2%A8-%EB%A7%88%EC%8A%A4%ED%84%B0-x-%EC%86%8C%EC%9D%8C-%EC%B8%A1%EC%A0%95%EA%B8%B0/id6760926108" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 </div>
 <pre>

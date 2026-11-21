@@ -95,7 +95,7 @@ aria-label="dice">
 〈Decibel Master X〉 Download Link
 
 <a href="https://apple.co/4uhUqKo" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

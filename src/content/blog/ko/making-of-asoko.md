@@ -31,7 +31,7 @@ description: "국내 앱스토어 스크린샷 레퍼런스를 제공하는 큐�
 
 결국 메인 서비스를 만들기 전에 '프로젝트를 위한 프로젝트'를 먼저 해야겠다는 생각이 들었다. 이름하여 앱스토어 스크린샷 다운로더.
 
-<img src="/assets/asoko/ak02.jpg">
+<img src="/assets/asoko/ak02.webp" alt="앱스토어 애셋 다운로더 URL 입력 화면">
 <figcaption>앱스토어 애셋 다운로더</figcaption>
 &nbsp;
 
@@ -63,7 +63,7 @@ description: "국내 앱스토어 스크린샷 레퍼런스를 제공하는 큐�
 
 그러던 어느 날, 생각지도 못한 일이 터졌다. X에 서비스를 소개하는 글을 가볍게 올렸는데, 이게 바이럴이 되기 시작한 것이다.
 
-<img src="/assets/asoko/ak01.jpg">
+<img src="/assets/asoko/ak01.webp" alt="아소코 서비스를 소개해 바이럴된 X 게시물">
 <figcaption>X</figcaption>
 &nbsp;
 

@@ -4,12 +4,16 @@ number: "05"
 title: "두근두근 악어: 함정을 피해라!"
 date: "2025년 12월"
 thumbnail: /assets/croco/croco07.jpg
-description: "--"
+description: "파티 게임 분위기를 띄우는 실감 나는 악어 이빨 룰렛 게임으로, 즉시 다시 하기와 몰입감 있는 햅틱 피드백을 담았습니다."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: GameApplication
+appUrl: https://apple.co/4e9hBR7
 ---
 
 <figure class="seamless">
-<img src="/assets/croco/croco07.jpg" alt="1" />
-<img src="/assets/croco/croco08.jpg" alt="3" />
+<img src="/assets/croco/croco07.webp" alt="두근두근 악어 타이틀과 입을 벌린 악어 게임 화면" />
+<img src="/assets/croco/croco08.webp" alt="여러 손가락이 악어 이빨을 누르는 두근두근 악어 게임 장면" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -19,14 +23,14 @@ description: "--"
 </div>
 <div class="text-narrow" style="text-align: center;">
 <br>
-<img src="/assets/croco/croco03.gif" alt="3" />
+<video src="/assets/croco/croco03.mp4" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: auto; margin: 1.5rem 0;" aria-label="초조하게 눈을 움직이는 두근두근 악어 얼굴"></video>
 <br>
 <h2>초조한 듯 나를 바라 보는 악어의 눈</h2>
 
 귀여운 악어지만, 긴장감은 대단해요.
 </div>
 <br>
-<img src="/assets/croco/croco09.jpg" alt="3" />
+<img src="/assets/croco/croco09.webp" alt="Retry 팻말을 든 두근두근 악어 재도전 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>아쉽게 함정 이빨을 골랐다면, 다시 도전하세요</h2>
@@ -34,7 +38,7 @@ description: "--"
 악어가 들고 있는 Retry 버튼만 누르면, 손 쉽게 재도전할 수 있어요.
 </div>
 <br>
-<img src="/assets/croco/croco10.jpg" alt="3" />
+<img src="/assets/croco/croco10.webp" alt="두근두근 악어 설정 화면의 진동 켜기 스위치" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>진동 기능도 있어요</h2>
@@ -64,7 +68,7 @@ aria-label="두근두근 악어 영상">
 〈두근두근 악어〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EB%91%90%EA%B7%BC%EB%91%90%EA%B7%BC-%EC%95%85%EC%96%B4-croco-tooth/id6760696705" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 </div>
 <pre>

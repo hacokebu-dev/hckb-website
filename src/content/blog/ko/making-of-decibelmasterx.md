@@ -29,14 +29,14 @@ description: "아날로그 감성을 모바일에서 느끼도록 PNG 이미지 
 
 스트릭 다이얼 때의 배움 덕분에, 이번에는 PNG를 과감하게 사용했다. 큰 배율의 PNG라면 모바일 환경에서 해상도 문제가 생길 것은 없으니까. 단, 용량을 줄이기 위해 이미지 최적화는 진행했다.
 
-<img src="/assets/dbx/dbx01.jpg">
+<img src="/assets/dbx/dbx01.webp" alt="데시벨 마스터 X 아날로그 소음 측정기 메인 화면">
 <figcaption>데시벨 마스터 X 메인 화면</figcaption>
 &nbsp;
 
 PNG 덕분에 이전보다 훨씬 더 자연스러운 그래픽과 질감을 구현할 수 있었다. 물론 능력 부족으로 진짜를 흉내 낸 듯이 보이긴 하지만, 나름대로 만족스럽다.
 
 다만, 설정 페이지와 녹음 기록 페이지는 현대적인 디자인으로 진행했다. 처음에는 이 페이지들도 메인 화면과 디자인 일관성을 맞추려고 노력했다. 그런데 리얼한 디바이스 형태에 현대적인 앱 UI가 붙으니 오히려 어색하게 느껴졌다. 그렇다고 모든 걸 일일이 디자인하기는 피곤해서 소음 측정기 메인 화면을 제외한 나머지 화면들은 일반적인 앱 UI 스타일을 차용했다.
-<img src="/assets/dbx/dbx02.jpg">
+<img src="/assets/dbx/dbx02.webp" alt="데시벨 마스터 X 녹음 기록과 설정 화면">
 <figcaption>데시벨 마스터 X 녹음 기록(좌), 설정(우)</figcaption>
 &nbsp;
 &nbsp;
@@ -49,7 +49,7 @@ PNG 덕분에 이전보다 훨씬 더 자연스러운 그래픽과 질감을 구
 
 마지막으로 앱 아이콘 디자인 이야기를 해야겠다. 지난번 스트릭 다이얼에서 입체감 있는 앱 아이콘 형태를 시도했는데 느낌이 꽤 괜찮았다고 생각되어서 데시벨 마스터 X도 비슷하게 만들었다.
 
-<img src="/assets/dbx/dbx03.jpg">
+<img src="/assets/dbx/dbx03.webp" alt="입체감 있는 데시벨 마스터 X 앱 아이콘">
 <figcaption>데시벨 마스터 X 앱 아이콘</figcaption>
 &nbsp;
 
@@ -82,7 +82,7 @@ aria-label="dice">
 〈데시벨 마스터 X〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EB%8D%B0%EC%8B%9C%EB%B2%A8-%EB%A7%88%EC%8A%A4%ED%84%B0-x-%EC%86%8C%EC%9D%8C-%EC%B8%A1%EC%A0%95%EA%B8%B0/id6760926108" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

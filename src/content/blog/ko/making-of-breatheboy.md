@@ -38,7 +38,7 @@ iOS 26부터 도입된 Liquid Glass를 보면, 핸드폰을 이리저리 돌릴 
 
 그렇지만 이론적으로는 가능할 거 같았다. 우선 애플은 자체 3D 엔진인 리얼리티킷(RealityKit)을 제공하고 있었다. 3D 렌더링만 화면에 문제없이 보여진다면 어떻게든 되지 않을까 싶었다.
 
-<img src="/assets/breatheboy/breathe01.jpg">
+<img src="/assets/breatheboy/breathe01.webp" alt="브레스 보이 3D 방향키 모델링 미리보기">
 <figcaption>방향키 모델링</figcaption>
 &nbsp;
 
@@ -122,7 +122,7 @@ aria-label="dice">
 〈브레스 보이 - 레트로 호흡 타이머〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EB%B8%8C%EB%A0%88%EC%8A%A4-%EB%B3%B4%EC%9D%B4-%EB%A0%88%ED%8A%B8%EB%A1%9C-%ED%98%B8%ED%9D%A1-%ED%83%80%EC%9D%B4%EB%A8%B8/id6774436081" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

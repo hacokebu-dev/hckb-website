@@ -35,7 +35,7 @@ The app itself is simple. You add a sentence, and tapping it instantly copies it
 Because the structure was so simple, the UX could have been extremely streamlined as well. But I intentionally made parts of the UX less convenient. To add new text or edit the list, users must first tap the smiley face on the screen to unlock these actions.
 
 I felt that deliberately increasing interactions with the smiley face was the best way to emphasize the app’s defining characteristic.
-<img src="/assets/scb/sf.jpg">
+<img src="/assets/scb/sf.webp" alt="Smile Copy Box smile face tapped to reveal the action menu">
 <figcaption>Smiley face interaction</figcaption>
 &nbsp;
 
@@ -43,7 +43,7 @@ I felt that deliberately increasing interactions with the smiley face was the be
 ## Design
 
 I wanted the smiley face to feel a little alive, so I created a Lottie animation that makes it gently nod and sway. I also added small details to reduce the flatness of the app, such as scrolling text at the top of the screen and a gradient background that gradually becomes redder toward the bottom.
-<img src="/assets/scb/ScreenRecording_05-20.gif">
+<video src="/assets/scb/ScreenRecording_05-20.mp4" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: auto; margin: 1.5rem 0;" aria-label="Smile Copy Box nodding smile face animation with scrolling title"></video>
 
 <figcaption>Nodding and wiggling</figcaption> 
 &nbsp;
@@ -69,10 +69,10 @@ Hopefully, someday, I’ll come back to it again.
 〈Smile Copy Box〉 Download Link
 
 <a href="https://apps.apple.com/us/app/snap-dock-shoot-to-sort/id6764703914" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 <a href="https://play.google.com/store/apps/details?id=com.hckb.smilecopybox" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl_aos.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl_aos.webp" alt="Get it on Google Play" class="store-badge" />
 </a>
 
 &nbsp; 

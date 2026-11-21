@@ -4,11 +4,15 @@ number: "07"
 title: "거짓말 탐지기 3.0: 거짓말 탐지 시뮬레이터"
 date: "2026년 2월"
 thumbnail: /assets/lie/lie01.jpg
-description: "--"
+description: "파티 게임을 더 재미있게 만드는 분위기 있는 거짓말 탐지기 시뮬레이터로, 정교한 UI와 음성 감지, 지문 스캔 모드를 제공합니다."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: EntertainmentApplication
+appUrl: https://apple.co/4uhUqKo
 ---
 
 <figure class="seamless">
-<img src="/assets/lie/lie01.jpg" alt="1" />
+<img src="/assets/lie/lie01.webp" alt="음성을 분석하는 거짓말 탐지기 3.0 앱 화면을 든 손" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -35,7 +39,7 @@ aria-label="스마일 카피박스 영상">
 
 </div>
 <br>
-<img src="/assets/lie/lie03.jpg" alt="3" />
+<img src="/assets/lie/lie03.webp" alt="음성 파형을 표시하는 거짓말 탐지기 3.0 음성 탐지 모드" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>음성으로 탐지하세요.</h2>
@@ -43,7 +47,7 @@ aria-label="스마일 카피박스 영상">
 3초 이상 말을 하면 탐지 기능을 작동시킬 수 있어요.
 </div>
 <br>
-<img src="/assets/lie/lie04.jpg" alt="3" />
+<img src="/assets/lie/lie04.webp" alt="지문 버튼을 누르는 거짓말 탐지기 3.0 지문 스캔 모드" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>지문으로 탐지하세요.</h2>
@@ -72,7 +76,7 @@ aria-label="스마일 카피박스 영상">
 〈거짓말 탐지기 3.0〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EA%B1%B0%EC%A7%93%EB%A7%90-%ED%83%90%EC%A7%80%EA%B8%B0-3-0/id6760927424" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 </div>
 <pre>

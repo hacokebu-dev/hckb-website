@@ -5,10 +5,14 @@ title: "Link: My Custom Link-in-Bio"
 date: "April 2026"
 thumbnail: /assets/link/link03.jpg
 description: "Link is a custom mobile-first link-in-bio service designed to act as a digital business card that seamlessly showcases direct App Store download links."
+appType: WebApplication
+appOs: "Web"
+appCategory: SocialNetworkingApplication
+appUrl: https://link.hacokebu.com/
 ---
 
 <figure class="seamless">
-<img src="/assets/link/link03.jpg" alt="1" />
+<img src="/assets/link/link03.webp" alt="Link in bio page showing a grid of released app icons" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -17,7 +21,7 @@ description: "Link is a custom mobile-first link-in-bio service designed to act 
 Lighter than a full portfolio, it acts as a digital business card for your online presence.
 </div>
 <br>
-<img src="/assets/link/link04.jpg" alt="3" />
+<img src="/assets/link/link04.webp" alt="Link page opening an app listing on the App Store" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Showcase direct app store links for all released products.</h2>
@@ -26,7 +30,7 @@ iOS users can seamlessly jump straight to the App Store for instant downloads.
 
 </div>
 <br>
-<img src="/assets/link/link05.jpg" alt="3" />
+<img src="/assets/link/link05.webp" alt="Link desktop view with a mobile-style layout and QR code" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>A desktop interface designed with a mobile-first feel.</h2>

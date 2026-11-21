@@ -66,7 +66,8 @@ HACO & KEBU is a bilingual (Korean/English) portfolio and blog website for a sol
 
 - `scripts/generate-sitemap.ts` — generates `dist/sitemap.xml` with hreflang alternates
 - `scripts/generate-rss.ts` — generates `dist/rss.xml` feed
-- `scripts/generate-spa-redirects.ts` — generates `index.html` copies for SPA routing on GitHub Pages (static routes + dynamic blog/project routes auto-detected from markdown `id` fields)
+- `scripts/generate-prerender-pages.ts` — writes a route-specific `index.html` (title, description, canonical, hreflang, og tags) for every static and blog/project route so GitHub Pages serves 200 with correct SEO tags
+- List pages read frontmatter from the `virtual:content-meta` module (see `vite.config.ts`); markdown bodies are loaded only on detail pages
 
 ## Static Files
 

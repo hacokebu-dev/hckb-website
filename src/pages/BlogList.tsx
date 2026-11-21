@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
+import Seo from '@/components/Seo';
+import { LIST_DESCRIPTION } from '@/lib/siteCopy';
 import Layout from '@/components/Layout';
 import { getBlogPosts, categories } from '@/lib/content';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -130,16 +131,10 @@ const BlogList = () => {
     return items;
   };
 
-  const canonicalUrl = `https://hacokebu.com/${currentLang === 'ko' ? 'ko/blog/' : 'blog/'}`;
 
   return (
     <Layout>
-      <Helmet>
-        <title>{currentLang === 'ko' ? '블로그 | HACO&KEBU' : 'Blog | HACO&KEBU'}</title>
-        <meta name="description" content={currentLang === 'ko' ? '하코케부의 블로그 글 목록' : 'Blog posts from HACO & KEBU'} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:url" content={canonicalUrl} />
-      </Helmet>
+      <Seo title={currentLang === 'ko' ? '블로그 | HACO&KEBU' : 'Blog | HACO&KEBU'} description={LIST_DESCRIPTION.blog[currentLang]} path={currentLang === 'ko' ? '/ko/blog/' : '/blog/'} />
       <div className="py-12 md:py-16">
         <div className="container-main">
           {/* Category Filter */}

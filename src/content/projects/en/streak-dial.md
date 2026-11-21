@@ -5,9 +5,13 @@ title: "Streak Dial: A Fidget Toy for Your Fingertips—Find Calm in Every Rotat
 date: "November 2025"
 thumbnail: /assets/fs/sd_01.jpg
 description: "Streak Dial is a minimalist dial-type fidget app designed for individuals seeking focus or anxiety relief through a calming, tactile rhythm and smooth rotation."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: EntertainmentApplication
+appUrl: https://apps.apple.com/kr/app/streak-dial/id6760454698
 ---
 
-<img src="/assets/fs/sd_01.jpg" alt="Streak Dial Main Image" />
+<img src="/assets/fs/sd_01.webp" alt="Streak Dial logo with a finger turning the dial on iPhone" />
 <br>
 <div class="text-narrow">
 We all have those moments throughout the day when our hands just need something to do. Maybe it's that brief lapse in focus during work, a moment of deep thought, or the restless boredom of waiting. In these times, we often find ourselves mindlessly tapping on the desk or fiddling with whatever is nearby.
@@ -35,16 +39,16 @@ Instead of visual flashiness, it focuses on the sensation of touch. Rather than 
 This distinction matters. For many, a consistent sense of resistance and a smooth, repetitive rotation is far more grounding than a fast, flashy distraction.
 </div>
 <br>
-<img src="/assets/fs/sd_03.jpg" alt="Design Detail" />
+<img src="/assets/fs/sd_03.webp" alt="Streak Dial home screen with a minimal round dial" />
 <br>
 <div class="text-narrow">
 <h1>The Vision Behind the Form</h1>
 <p>I didn't want to make just another "fun toy." I wanted to create a tool that feels natural to pick up whenever your hands are idle—a tool that functions quietly without demanding attention. Like a well-placed object on a desk that you find yourself reaching for instinctively until a rhythm naturally forms.
-<img src="/assets/fs/sd_04.jpg" alt="Minimalist Design" />
+<img src="/assets/fs/sd_04.webp" alt="Dieter Rams with the Braun radio and record player he designed" />
 The design was heavily influenced by the philosophy of 'Dieter Rams'. Following his "Less, but better" motto, I believe good design should make a product useful and intuitive without being intrusive. Streak Dial embraces this by stripping away unnecessary features and focusing purely on the haptic sensation of rotation and usability. The minimalist aesthetic ensures it’s something you can use daily without ever getting tired of it.</p>
 </div>
 <br>
-<img src="/assets/fs/sd_05.jpg" alt="Lifestyle Image" />
+<img src="/assets/fs/sd_05.webp" alt="Streak Dial settings with haptic switch and dial design options" />
 <br>
 <div class="text-narrow">
 <h1>When to Use Streak Dial</h1>
@@ -74,7 +78,7 @@ To some, it may be a simple toy; to others, it might become a small ritual for r
 <hr>
 Download for Free ⬇️
 <a href="https://apps.apple.com/kr/app/streak-dial/id6760454698?l=en-GB" target="_blank" rel="noopener noreferrer">
-  <img src="/assets/dl.png" alt="Download on the App Store" style="height: 60px; width: auto;" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" style="height: 60px; width: auto;" />
 </a>
 <br>
 </div>

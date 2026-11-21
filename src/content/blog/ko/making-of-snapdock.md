@@ -30,7 +30,7 @@ description: "사진을 촬영하는 순간 저장될 앨범을 미리 지정할
 
 우선 앱의 전체적인 큰 틀을 잡기 위해 셔터 레이아웃과 디자인부터 정리했다. 가장 큰 고민은 '한 화면에 셔터를 최대 몇 개까지 넣을 수 있는가'였다. 이런저런 테스트를 거친 끝에, 모바일 화면에서 직관성을 해치지 않는 적절한 개수는 6개라는 결론을 내렸다.
 
-<img src="/assets/snapdock/snap01.jpg">
+<img src="/assets/snapdock/snap01.webp" alt="스냅독 폴더 모양 셔터 버튼 기본 상태와 탭 상태">
 <figcaption>셔터 버튼 기본(좌), 탭(우)</figcaption>
 &nbsp;
 
@@ -43,7 +43,7 @@ description: "사진을 촬영하는 순간 저장될 앨범을 미리 지정할
 
 비디오 촬영 모드를 설계할 때도 고민이 많았다. 우선 사용자가 하나의 셔터를 눌러 촬영을 시작하고 나면, 다른 셔터들을 비활성화해야 하나? 그렇다면 녹화 시간은 화면 어디에 어떻게 표현해야 하나? 이런 고민이었다.
 
-<img src="/assets/snapdock/snap02.jpg">
+<img src="/assets/snapdock/snap02.webp" alt="스냅독 비디오 촬영 중 정지 버튼과 녹화 시간 화면">
 <figcaption>비디오 촬영</figcaption>
 &nbsp;
 
@@ -67,7 +67,7 @@ description: "사진을 촬영하는 순간 저장될 앨범을 미리 지정할
 
 ## 앱 아이콘과 이름
 
-<img src="/assets/snapdock/snap04.jpg">
+<img src="/assets/snapdock/snap04.webp" alt="스냅독 앱 아이콘 시안 2종과 최종 아이콘">
 <figcaption>시안1,2(좌) / 최종 아이콘(우)</figcaption>
 &nbsp;
 
@@ -99,7 +99,7 @@ description: "사진을 촬영하는 순간 저장될 앨범을 미리 지정할
 
 "저는 간단하면서도 뾰족한 서비스들을 정말 좋아합니다. 그러면서도 제가 평소에 사용할 수 있고, 평소 불편하게 느끼던 문제를 새로운 방식으로 풀어내는 서비스에 더 끌리기도 하고요. SNAP DOCK은 그런 의미에서 제가 좋아하는 앱의 모든 것을 갖추었습니다."
 
-<img src="/assets/snapdock/snap05.jpg">
+<img src="/assets/snapdock/snap05.webp" alt="왓더앱 뉴스레터의 스냅독 에디터 리뷰">
 <figcaption>왓더앱</figcaption>
 &nbsp;
 
@@ -124,7 +124,7 @@ aria-label="dice">
 〈SNAP DOCK - 정리가 필요 없는 카메라〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/snap-dock-%EC%A0%95%EB%A6%AC%EA%B0%80-%ED%95%84%EC%9A%94-%EC%97%86%EB%8A%94-%EC%B9%B4%EB%A9%94%EB%9D%BC/id6764703914" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

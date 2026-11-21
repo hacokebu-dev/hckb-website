@@ -8,7 +8,7 @@ description: "불면증 경험을 바탕으로 종교적 목적 대신 독서와
 
 ## 시작
 
-<img src="/assets/sleepbible/insomnia.jpg">
+<img src="/assets/sleepbible/insomnia.webp" alt="새벽 3시 41분 침대에서 잠 못 들고 괴로워하는 사람">
 &nbsp;
 
 나는 1년 가까이 불면증을 겪은 적이 있다. 이전에도 종종 이런저런 이유로 불면의 밤을 보낸 적은 있지만, 이렇게 긴 기간 동안 불면을 겪은 것은 처음이었다.
@@ -39,7 +39,7 @@ description: "불면증 경험을 바탕으로 종교적 목적 대신 독서와
 
 읽기에 3개의 메뉴를 할당했다. 종교적인 목적보다는 독서를 목적으로 사용하는 사람들을 타깃으로 했기 때문이다. 이런 사용자들은 성경의 어느 부분부터 읽어야 할지조차 막막할 수 있다고 생각했다. 처음에는 '처음부터 읽기' 메뉴도 넣었지만, 첫 사용 이후에는 활용도가 낮을 것 같아 제외했다.
 
-<img src="/assets/sleepbible/sb03.jpg">
+<img src="/assets/sleepbible/sb03.webp" alt="슬립 바이블 스크랩한 성경 구절 목록 화면">
 <figcaption>스크랩</figcaption>
 &nbsp;
 
@@ -50,7 +50,7 @@ description: "불면증 경험을 바탕으로 종교적 목적 대신 독서와
 
 ## 디자인
 
-<img src="/assets/sleepbible/sb01.jpg">
+<img src="/assets/sleepbible/sb01.webp" alt="밤 구름 배경의 슬립 바이블 메인 메뉴 화면">
 <figcaption>메인 화면</figcaption>
 &nbsp;
 
@@ -65,7 +65,7 @@ description: "불면증 경험을 바탕으로 종교적 목적 대신 독서와
 
 ## 언어
 
-<img src="/assets/sleepbible/sb02.jpg">
+<img src="/assets/sleepbible/sb02.webp" alt="슬립 바이블 성경 언어 선택 설정 화면">
 <figcaption>언어 설정</figcaption>
 &nbsp;
 
@@ -106,7 +106,7 @@ aria-label="dice">
 〈슬립 바이블〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EC%8A%AC%EB%A6%BD-%EB%B0%94%EC%9D%B4%EB%B8%94-%ED%8E%B8%EC%95%88%ED%95%98%EA%B2%8C-%EC%9E%A0%EB%93%A4%EA%B8%B0/id6760937136" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

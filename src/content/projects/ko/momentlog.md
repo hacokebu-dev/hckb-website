@@ -5,10 +5,14 @@ title: "모먼트 로그: 한 줄 기록 다이어리"
 date: "2026년 3월"
 thumbnail: /assets/momentlog/ml05.jpg
 description: "일상의 간결한 기록을 원하는 분들을 위한 한 줄 다이어리 앱으로, 내 기기 안전 저장과 검색 및 사진 첨부 편의 기능에 초점을 맞췄습니다."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: LifestyleApplication
+appUrl: https://apple.co/4xhiPCM
 ---
 
 <figure class="seamless">
-<img src="/assets/momentlog/ml05.jpg" alt="1" />
+<img src="/assets/momentlog/ml05.webp" alt="날짜별 한 줄 기록을 보여주는 모먼트 로그 화면과 앱 아이콘" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -18,7 +22,7 @@ description: "일상의 간결한 기록을 원하는 분들을 위한 한 줄 �
 간결하게 기록을 남기기 위한 분들에게 최고의 제품이에요.
 </div>
 <br>
-<img src="/assets/momentlog/ml06.jpg" alt="3" />
+<img src="/assets/momentlog/ml06.webp" alt="모먼트 로그 기록 입력, 검색, 캘린더 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>편의 기능도 충분해요.</h2>
@@ -29,7 +33,7 @@ description: "일상의 간결한 기록을 원하는 분들을 위한 한 줄 �
 
 </div>
 <br>
-<img src="/assets/momentlog/ml07.jpg" alt="3" />
+<img src="/assets/momentlog/ml07.webp" alt="로그 내보내기와 가져오기 메뉴가 있는 모먼트 로그 설정 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>내 기기에만 저장돼요.</h2>
@@ -37,7 +41,7 @@ description: "일상의 간결한 기록을 원하는 분들을 위한 한 줄 �
 안전하게 사용하세요. 기록은 언제든지 내보내고 불러올 수 있어요.
 </div>
 <br>
-<img src="/assets/momentlog/ml08.jpg" alt="3" />
+<img src="/assets/momentlog/ml08.webp" alt="모먼트 로그 PIN 암호 입력 잠금 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>비밀번호로 앱을 보호하세요.</h2>
@@ -67,7 +71,7 @@ aria-label="모먼트 로그 영상">
 〈모먼트 로그〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EB%AA%A8%EB%A8%BC%ED%8A%B8-%EB%A1%9C%EA%B7%B8-%ED%95%9C-%EC%A4%84-%EB%8B%A4%EC%9D%B4%EC%96%B4%EB%A6%AC/id6760744698" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 </div>
 <pre>

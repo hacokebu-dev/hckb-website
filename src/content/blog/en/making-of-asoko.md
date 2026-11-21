@@ -31,7 +31,7 @@ The first roadblock appeared immediately when trying to ingest the screenshots f
 
 Before building the frontend, I needed to spin up a "sub-project for the project": an App Store asset downloader.
 
-<img src="/assets/asoko/ak02.jpg">
+<img src="/assets/asoko/ak02.webp" alt="App Store Asset Downloader URL input screen">
 <figcaption>App Store Asset Downloader</figcaption>
 &nbsp;
 
@@ -63,7 +63,7 @@ I kicked off some low-key promotion and rolled out minor iterative updates based
 
 Then, out of nowhere, the unexpected happened. I posted a casual launch announcement on X (Twitter), and the tweet caught a massive wave of virality.
 
-<img src="/assets/asoko/ak01.jpg">
+<img src="/assets/asoko/ak01.webp" alt="Viral X post introducing the Asoko screenshot reference service">
 <figcaption>Viral Post on X</figcaption>
 &nbsp;
 

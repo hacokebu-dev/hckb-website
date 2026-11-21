@@ -9,7 +9,7 @@ description: "시장의 기존 앱들과 차별화하기 위해 Three.js와 블�
 ## 시작
 앱 개발을 위해 플러터 강좌를 수강했었다. 당시 과제로 주사위 앱을 만들었는데 기능 위주로 개발하느라 디자인에 신경을 쓰지 못해 아쉬웠었다.
 
-<img src="/assets/dice/dice01.jpg">
+<img src="/assets/dice/dice01.webp" alt="플러터 강좌 과제로 만든 2D 주사위 앱 화면">
 <figcaption>당시 만든 주사위 앱</figcaption>
 &nbsp;
 
@@ -25,13 +25,13 @@ description: "시장의 기존 앱들과 차별화하기 위해 Three.js와 블�
 
 그다음으로 떠올린 건 Three.js였다. 사용해 본 적은 없었으나 이름은 익히 알고 있었다. 이전에 Three.js(<https://threejs.org>)를 이용해 만든 멋진 웹사이트를 여럿 보았기 때문이다. Three.js가 웹 기반이라 웹앱 형태로 만들어야 하는 점에 의문과 불안이 있었는데 프로토타입을 만들어 보니 꽤 괜찮게 구동되어 구현에 확신을 얻을 수 있었다.
 
-<img src="/assets/dice/dice02.jpg">
+<img src="/assets/dice/dice02.webp" alt="Three.js 예제 페이지의 3D 리틀리스트 도쿄 모델">
 <figcaption>Three.js</figcaption>
 &nbsp;
 
 다음 문제는 내가 원하는 고퀄리티의 주사위 그래픽을 뽑아내는 일이었다. 처음엔 주사위 정도의 단순한 형태는 코드로도 그릴 수 있지 않을까 생각했다. 하지만 코드로 구현한 주사위는 디테일이 매우 떨어졌고, 텍스처가 없는 것도 시각적 완성도를 떨어뜨렸다. 그래서 Blender 3D에서 glb 모델링 파일을 만들어 애셋으로 사용했다.
 
-<img src="/assets/dice/dice03.png">
+<img src="/assets/dice/dice03.webp" alt="블렌더에서 모델링한 Table Dice 3D 주사위">
 <figcaption>주사위 모델링</figcaption>
 &nbsp;
 
@@ -41,7 +41,7 @@ description: "시장의 기존 앱들과 차별화하기 위해 Three.js와 블�
 앱의 기능은 단순하다. 주사위 개수를 1개, 2개, 3개로 변경할 수 있고, 배경 이미지를 교체할 수 있는 게 전부다.  
 
 나는 기능이 단순한 만큼 간결한 디자인을 만들고 싶었다. 그래서 주사위 개수 선택을 원형 아이콘을 이용해 최대한 간결하게 표현했고, 설정 버튼은 배경 이미지를 바꾸는 게 핵심 기능이라 생각해 레이어 아이콘을 사용했다. 또한, 앱 전체의 UI 요소에 둥근 코너 래디우스를 넉넉히 줘서 시각적인 완성도를 높였다. 덕분에 군더더기 없이 간결한 아름다움을 가진 디자인이 되었다고 생각한다. 사실 이런 디자인은 회사 프로젝트에서는 쉽게 할 수 없는 형태라 작업이 즐거웠다.
-<img src="/assets/dice/dice04.jpg">
+<img src="/assets/dice/dice04.webp" alt="Table Dice 3D 주사위 개수와 배경 설정 원형 버튼">
 <figcaption>간결</figcaption>
 &nbsp;
 
@@ -87,7 +87,7 @@ aria-label="dice">
 〈Talbe Dice 3D〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%A3%BC%EC%82%AC%EC%9C%84-3d-%EC%A7%84%EC%A7%9C-%EA%B0%99%EC%9D%80-3d-%EC%A3%BC%EC%82%AC%EC%9C%84/id6760736354" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

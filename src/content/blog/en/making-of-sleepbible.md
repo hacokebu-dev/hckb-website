@@ -8,7 +8,7 @@ description: "How my personal battle with insomnia led me to build a Bible app d
 
 ## The Beginning
 
-<img src="/assets/sleepbible/insomnia.jpg">
+<img src="/assets/sleepbible/insomnia.webp" alt="Person unable to sleep in bed at 3:41 a.m.">
 &nbsp;
 
 I once battled chronic insomnia for nearly a year. While I had occasionally spent sleepless nights here and there, facing such a prolonged period of sleeplessness was a completely new and exhausting experience.
@@ -37,7 +37,7 @@ Later down the road, as I began developing my own apps, those frustrating late-n
 
 I built the core reading experience around three distinct modules: "Pick & Read," "Continuous Read," and "Random Read." This layout was intentionally tailored for secular readers. I figured that for non-religious users, even knowing where to start in a massive compilation of texts can be incredibly daunting. Early on, I included a "Read from the Beginning" option, but I dropped it because it offered zero utility after the initial launch.
 
-<img src="/assets/sleepbible/sb03.jpg">
+<img src="/assets/sleepbible/sb03.webp" alt="Sleep Bible scrap screen listing saved Bible verses">
 <figcaption>Scraps</figcaption>
 &nbsp;
 
@@ -48,7 +48,7 @@ I went back and forth on the "bookmarking" feature until the very last minute. I
 
 ## The Visuals
 
-<img src="/assets/sleepbible/sb01.jpg">
+<img src="/assets/sleepbible/sb01.webp" alt="Sleep Bible main menu over a night-cloud background">
 <figcaption>Main Screen</figcaption>
 &nbsp;
 
@@ -63,7 +63,7 @@ To keep the lights on, I integrated interstitial ads, but I strictly limited the
 
 ## Localization
 
-<img src="/assets/sleepbible/sb02.jpg">
+<img src="/assets/sleepbible/sb02.webp" alt="Sleep Bible language selection settings screen">
 <figcaption>Language Settings</figcaption>
 &nbsp;
 
@@ -104,7 +104,7 @@ aria-label="dice">
 〈Sleep Bible〉 Download Link
 
 <a href="https://apple.co/3PNRvLA" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

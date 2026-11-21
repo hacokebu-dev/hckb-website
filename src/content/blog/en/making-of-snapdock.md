@@ -29,7 +29,7 @@ With the core functional proof-of-concept validated, I moved into high-fidelity 
 
 First, I needed to define the structural bounds of the multi-shutter interface. The core question was determining the absolute maximum number of concurrent shutters a user could interact with on a single screen without destroying cognitive clarity. After continuous layout testing, I concluded that six was the optimal threshold for mobile viewports.
 
-<img src="/assets/snapdock/snap01.jpg">
+<img src="/assets/snapdock/snap01.webp" alt="SNAP DOCK folder-shaped shutter button, default and tapped">
 <figcaption>Shutter Buttons: Default (Left), Active State (Right)</figcaption>
 &nbsp;
 
@@ -42,7 +42,7 @@ I designed the shutter buttons using a physical "folder tab" metaphor, animating
 
 Designing the video capture state came with its own set of UX dilemmas. Once a user pressed a specific shutter to initiate recording, should the remaining shutters immediately disable? If so, where and how should the elapsed recording timestamp be displayed?
 
-<img src="/assets/snapdock/snap02.jpg">
+<img src="/assets/snapdock/snap02.webp" alt="SNAP DOCK video recording screen with stop button and timer">
 <figcaption>Video Recording UI</figcaption>
 &nbsp;
 
@@ -62,7 +62,7 @@ Dropping a full-screen interstitial ad right after a user snaps a couple of phot
 
 ## App Icon & Naming Nuisances
 
-<img src="/assets/snapdock/snap04.jpg">
+<img src="/assets/snapdock/snap04.webp" alt="SNAP DOCK app icon drafts and the final icon">
 <figcaption>Early Iterations (Left) / Final Icon Design (Right)</figcaption>
 &nbsp;
 
@@ -94,7 +94,7 @@ I was also incredibly fortunate to have Snap Dock featured in *What The App*, a 
 
 > "I love apps that are lean, focused, and hyper-specific. I’m naturally drawn to products that I can integrate into my daily routine because they solve a familiar friction point in a completely novel way. In that regard, SNAP DOCK checks every single box for what makes an exceptional application."
 
-<img src="/assets/snapdock/snap05.jpg">
+<img src="/assets/snapdock/snap05.webp" alt="What The App newsletter editor review of SNAP DOCK">
 <figcaption>What The App Feature Feature</figcaption>
 &nbsp;
 
@@ -119,7 +119,7 @@ aria-label="dice">
 〈SNAP DOCK〉 Download Link
 
 <a href="https://apple.co/4tZCy6W" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

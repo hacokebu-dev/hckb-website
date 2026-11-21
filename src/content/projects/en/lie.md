@@ -5,10 +5,14 @@ title: "Lie Detector 3.0: Immersive Lie Detector Simulator"
 date: "February 2026"
 thumbnail: /assets/lie/lie01.jpg
 description: "An atmospheric lie detector simulator designed to elevate party games through high-fidelity UI, voice detection, and fingerprint scanning modes."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: EntertainmentApplication
+appUrl: https://apple.co/4uhUqKo
 ---
 
 <figure class="seamless">
-<img src="/assets/lie/lie01.jpg" alt="1" />
+<img src="/assets/lie/lie01.webp" alt="Hand holding a phone with Lie Detector 3.0 analyzing a voice" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -34,7 +38,7 @@ aria-label="스마일 카피박스 영상">
 A polished, atmospheric UI paired with cinematic visual elements heightens the thrilling suspense of the test.
 </div>
 <br>
-<img src="/assets/lie/lie03.jpg" alt="3" />
+<img src="/assets/lie/lie03.webp" alt="Lie Detector 3.0 voice detection mode with audio waveform" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Voice Detection Mode</h2>
@@ -42,7 +46,7 @@ A polished, atmospheric UI paired with cinematic visual elements heightens the t
 Analyze speech patterns. Speak for 3 seconds or more to trigger the diagnostic simulator.
 </div>
 <br>
-<img src="/assets/lie/lie04.jpg" alt="3" />
+<img src="/assets/lie/lie04.webp" alt="Lie Detector 3.0 fingerprint scan mode with hold button" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Fingerprint Scan Mode</h2>
@@ -70,7 +74,7 @@ aria-label="스마일 카피박스 영상">
 Download Link for 〈Lie Detector 3.0〉
 
 <a href="https://apple.co/4uhUqKo" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 </div>
 <pre>

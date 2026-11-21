@@ -41,7 +41,7 @@ const RecentProjectsSection = () => {
                   style={{ aspectRatio: '16 / 10' }}
                 >
                   <img
-                    src={project.thumbnail}
+                    src={project.thumbnailWebp || project.thumbnail}
                     alt={project.title}
                     loading="lazy"
                     width={640}

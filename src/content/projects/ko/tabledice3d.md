@@ -4,12 +4,16 @@ number: "04"
 title: "Table Dice 3D: 진짜 주사위를 던지는 기분"
 date: "2025년 12월"
 thumbnail: /assets/dice/dice06.jpg
-description: "--"
+description: "물리 엔진으로 진짜 주사위를 던지는 듯한 3D 주사위 시뮬레이터로, 광고 방해 없이 눈금 합계를 자동으로 계산해 줍니다."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: GameApplication
+appUrl: https://apple.co/4aHa6jp
 ---
 
 <figure class="seamless">
-<img src="/assets/dice/dice06.jpg" alt="1" />
-<img src="/assets/dice/dice07.jpg" alt="3" />
+<img src="/assets/dice/dice06.webp" alt="Table Dice 3D 초록 펠트 위 3D 주사위를 굴리는 아이폰 화면" />
+<img src="/assets/dice/dice07.webp" alt="흰 천 배경 위 주사위 두 개를 굴리는 Table Dice 3D 화면" />
 </figure>
 <br>
 <div class="text-narrow">
@@ -37,7 +41,7 @@ aria-label="스마일 카피박스 영상">
 - 물리 엔진을 사용해 현실적인 충돌을 보여줍니다.
 </div>
 <br>
-<img src="/assets/dice/dice09.jpg" alt="3" />
+<img src="/assets/dice/dice09.webp" alt="주사위 합계 7을 표시하는 Table Dice 3D 결과 화면" />
 <br>
 <div class="text-narrow">
 <h2>편의성은 기본</h2>
@@ -46,7 +50,7 @@ aria-label="스마일 카피박스 영상">
 - 주사위를 던지는 도중에는 광고가 나오지 않아 게임의 몰입을 방해하지 않아요.
 </div>
 <br>
-<img src="/assets/dice/dice10.jpg" alt="3" />
+<img src="/assets/dice/dice10.webp" alt="Table Dice 3D 설정의 테이블 배경 선택 화면" />
 <br>
 <div class="text-narrow">
 <h2>다양한 배경 제공</h2>
@@ -75,7 +79,7 @@ aria-label="Table Dice 3D 영상">
 〈Table Dice 3D〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%ED%85%8C%EC%9D%B4%EB%B8%94-%EC%A3%BC%EC%82%AC%EC%9C%84-3d-%EC%A7%84%EC%A7%9C-%EA%B0%99%EC%9D%80-3d-%EC%A3%BC%EC%82%AC%EC%9C%84/id6760736354" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 </div>
 <pre>

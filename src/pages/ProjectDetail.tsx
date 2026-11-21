@@ -1,9 +1,12 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import { Helmet } from 'react-helmet-async';
+import Seo from '@/components/Seo';
+import ArticleView from '@/components/ArticleView';
+import MarkdownBody from '@/components/MarkdownBody';
+import { getPrerenderedBody } from '@/lib/prerender';
+import { useContentBody } from '@/hooks/useContentBody';
+import { projectJsonLd } from '@/lib/structuredData';
 import Layout from '@/components/Layout';
 import { getProject, getProjects } from '@/lib/content';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -11,9 +14,11 @@ import { useLanguage } from '@/hooks/useLanguage';
 const ProjectDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { currentLang, getLocalizedPath } = useLanguage();
+  const { pathname } = useLocation();
 
   const project = getProject(id || '', currentLang as 'en' | 'ko');
   const allProjects = getProjects(currentLang as 'en' | 'ko');
+  const body = useContentBody('projects', currentLang, project?.file);
   const currentIndex = allProjects.findIndex((item) => item.id === id);
   const previousProject = currentIndex > 0 ? allProjects[currentIndex - 1] : null;
   const nextProject = currentIndex >= 0 && currentIndex < allProjects.length - 1 ? allProjects[currentIndex + 1] : null;
@@ -26,6 +31,12 @@ const ProjectDetail = () => {
   if (!project) {
     return (
       <Layout>
+        <Seo
+          title="Project not found | HACO & KEBU"
+          description="Project not found"
+          path={getLocalizedPath(`/project/${id}/`)}
+          noindex
+        />
         <div className="container-main py-24 text-center">
           <h1 className="text-2xl text-ivory">Project not found</h1>
         </div>
@@ -33,71 +44,46 @@ const ProjectDetail = () => {
     );
   }
 
-  const metaDescription = project.description || project.content.substring(0, 155).replace(/[#*_\n]/g, '');
-  const ogImage = project.ogImage || project.thumbnail;
-  const canonicalUrl = `https://hacokebu.com/${currentLang === 'ko' ? `ko/project/${id}/` : `project/${id}/`}`;
+  const metaDescription = project.description || project.excerpt;
+  const ogImage = project.ogImage;
+  const canonicalPath = getLocalizedPath(`/project/${id}/`);
+  const prerenderedBody = getPrerenderedBody(pathname);
 
-  const creativeWorkSchema = {
-    "@context": "https://schema.org",
-    "@type": "CreativeWork",
-    "name": project.title,
-    "description": metaDescription,
-    "datePublished": project.date,
-    "creator": {
-      "@type": "Organization",
-      "name": "HACO & KEBU",
-      "url": "https://hacokebu.com"
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": canonicalUrl
-    },
-    "inLanguage": currentLang,
-    ...(ogImage && { "image": ogImage })
-  };
+  const creativeWorkSchema = projectJsonLd({
+    lang: currentLang,
+    title: project.title,
+    description: metaDescription,
+    date: project.date,
+    modified: project.modified,
+    path: canonicalPath,
+    image: ogImage,
+    appType: project.appType,
+    appOs: project.appOs,
+    appCategory: project.appCategory,
+    appUrl: project.appUrl,
+  });
 
   return (
     <Layout>
+      <Seo
+        title={`${project.title} | HACO & KEBU Projects`}
+        description={metaDescription}
+        path={canonicalPath}
+        image={ogImage}
+        type="article"
+      />
       <Helmet>
-        <title>{project.title} | HACO & KEBU Projects</title>
-        <meta name="description" content={metaDescription} />
-        <meta property="og:title" content={project.title} />
-        <meta property="og:description" content={metaDescription} />
-        <meta property="og:type" content="article" />
-        {ogImage && <meta property="og:image" content={ogImage} />}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={project.title} />
-        <meta name="twitter:description" content={metaDescription} />
-        {ogImage && <meta name="twitter:image" content={ogImage} />}
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json">
           {JSON.stringify(creativeWorkSchema)}
         </script>
       </Helmet>
-      <article className="py-12 md:py-16">
-        <div className="container-main">
-          {/* Header */}
-          <header className="mb-12">
-            <div className="flex items-center gap-4 mb-6">
-              <span className="text-ivory text-[1.5rem]">{project.date}</span>
-            </div>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#ffffff] !leading-[1.3]">
-              {project.title}
-            </h1>
-          </header>
-
-          {/* Content */}
-          <div className="markdown-content">
-            <ReactMarkdown
-              remarkPlugins={[remarkGfm]}
-              rehypePlugins={[rehypeRaw]}
-            >
-              {project.content}
-            </ReactMarkdown>
-          </div>
-        </div>
-      </article>
+      <ArticleView variant="project" title={project.title} date={project.date}>
+        {body !== null ? (
+          <MarkdownBody content={body} variant="project" />
+        ) : (
+          prerenderedBody && <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: prerenderedBody }} />
+        )}
+      </ArticleView>
 
       {(previousProject || nextProject) && (
         <section className="py-8 border-t border-ivory/20">

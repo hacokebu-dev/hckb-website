@@ -5,10 +5,14 @@ title: "Moment Log: The One-Line Journal"
 date: "March 2026"
 thumbnail: /assets/momentlog/ml05.jpg
 description: "Moment Log is a private, minimalist one-line journal designed for anyone looking to build a low-friction daily writing habit with secure local storage."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: LifestyleApplication
+appUrl: https://apple.co/4xhiPCM
 ---
 
 <figure class="seamless">
-<img src="/assets/momentlog/ml05.jpg" alt="1" />
+<img src="/assets/momentlog/ml05.webp" alt="Moment Log app icon and timeline of one-line daily entries" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -18,7 +22,7 @@ description: "Moment Log is a private, minimalist one-line journal designed for 
 It’s the ultimate tool for anyone looking to build a minimalist, low-friction journaling habit.
 </div>
 <br>
-<img src="/assets/momentlog/ml06.jpg" alt="3" />
+<img src="/assets/momentlog/ml06.webp" alt="Moment Log entry input, search and calendar screens" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>All the essential features you actually need.</h2>
@@ -29,7 +33,7 @@ Review your journey via the calendar view.
 
 </div>
 <br>
-<img src="/assets/momentlog/ml07.jpg" alt="3" />
+<img src="/assets/momentlog/ml07.webp" alt="Moment Log settings with export and import logs options" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Stored locally on your device.</h2>
@@ -37,7 +41,7 @@ Review your journey via the calendar view.
 Your data is safe and entirely yours. Seamlessly export and import your logs whenever you want.
 </div>
 <br>
-<img src="/assets/momentlog/ml08.jpg" alt="3" />
+<img src="/assets/momentlog/ml08.webp" alt="Moment Log passcode lock screen for entering a PIN" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Protect your privacy with passcode security.</h2>
@@ -66,7 +70,7 @@ aria-label="모먼트 로그 영상">
 〈Moment Log〉 Download Link
 
 <a href="https://apple.co/4xhiPCM" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 </div>
 <pre>

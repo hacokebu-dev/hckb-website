@@ -1,9 +1,12 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useLocation, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeRaw from 'rehype-raw';
 import { Helmet } from 'react-helmet-async';
+import Seo from '@/components/Seo';
+import ArticleView from '@/components/ArticleView';
+import MarkdownBody from '@/components/MarkdownBody';
+import { getPrerenderedBody } from '@/lib/prerender';
+import { useContentBody } from '@/hooks/useContentBody';
+import { blogPostingJsonLd } from '@/lib/structuredData';
 import Layout from '@/components/Layout';
 import { getBlogPost, getBlogPosts } from '@/lib/content';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -11,9 +14,11 @@ import { useLanguage } from '@/hooks/useLanguage';
 const BlogDetail = () => {
   const { id } = useParams<{ id: string }>();
   const { currentLang, getLocalizedPath } = useLanguage();
+  const { pathname } = useLocation();
 
   const post = getBlogPost(id || '', currentLang as 'en' | 'ko');
   const allPosts = getBlogPosts(currentLang as 'en' | 'ko');
+  const body = useContentBody('blog', currentLang, post?.file);
   const currentIndex = allPosts.findIndex((item) => item.id === id);
   const previousPost = currentIndex > 0 ? allPosts[currentIndex - 1] : null;
   const nextPost = currentIndex >= 0 && currentIndex < allPosts.length - 1 ? allPosts[currentIndex + 1] : null;
@@ -26,6 +31,12 @@ const BlogDetail = () => {
   if (!post) {
     return (
       <Layout>
+        <Seo
+          title="Post not found | HACO & KEBU"
+          description="Post not found"
+          path={getLocalizedPath(`/blog/${id}/`)}
+          noindex
+        />
         <div className="container-main py-24 text-center">
           <h1 className="text-2xl text-ivory">Post not found</h1>
         </div>
@@ -33,111 +44,41 @@ const BlogDetail = () => {
     );
   }
 
-  const metaDescription = post.description || post.content.substring(0, 155).replace(/[#*_\n]/g, '');
-  const canonicalUrl = `https://hacokebu.com/${currentLang === 'ko' ? `ko/blog/${id}/` : `blog/${id}/`}`;
+  const metaDescription = post.description || post.excerpt;
+  const canonicalPath = getLocalizedPath(`/blog/${id}/`);
+  const prerenderedBody = getPrerenderedBody(pathname);
 
-  const blogPostingSchema = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    "headline": post.title,
-    "description": metaDescription,
-    "datePublished": post.date,
-    "author": {
-      "@type": "Organization",
-      "name": "HACO & KEBU",
-      "url": "https://hacokebu.com"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "HACO & KEBU",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://hacokebu.com/icon-512.png"
-      }
-    },
-    "mainEntityOfPage": {
-      "@type": "WebPage",
-      "@id": canonicalUrl
-    },
-    "inLanguage": currentLang,
-    ...(post.ogImage && { "image": post.ogImage })
-  };
+  const blogPostingSchema = blogPostingJsonLd({
+    lang: currentLang,
+    title: post.title,
+    description: metaDescription,
+    date: post.date,
+    modified: post.modified,
+    path: canonicalPath,
+    image: post.ogImage,
+  });
 
   return (
     <Layout>
+      <Seo
+        title={`${post.title} | HACO & KEBU Blog`}
+        description={metaDescription}
+        path={canonicalPath}
+        image={post.ogImage}
+        type="article"
+      />
       <Helmet>
-        <title>{post.title} | HACO & KEBU Blog</title>
-        <meta name="description" content={metaDescription} />
-        <meta property="og:title" content={post.title} />
-        <meta property="og:description" content={metaDescription} />
-        <meta property="og:type" content="article" />
-        {post.ogImage && <meta property="og:image" content={post.ogImage} />}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={post.title} />
-        <meta name="twitter:description" content={metaDescription} />
-        {post.ogImage && <meta name="twitter:image" content={post.ogImage} />}
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json">
           {JSON.stringify(blogPostingSchema)}
         </script>
       </Helmet>
-      <article className="py-12 md:py-16">
-        <div className="container-main">
-          {/* Centered Content Container */}
-          <div className="max-w-[800px] mx-auto">
-            {/* Header */}
-            <header className="mb-12">
-              <div className="flex items-center gap-4 mb-6">
-                <span className="text-ivory text-[1.5rem]">{post.date}</span>
-                <span className="text-ivory">|</span>
-                <span className="text-ivory text-[1.5rem]">{post.category}</span>
-              </div>
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#ffffff] !leading-[1.3]">
-                {post.title}
-              </h1>
-            </header>
-
-            {/* Content */}
-            <div className="markdown-content">
-              <ReactMarkdown
-                remarkPlugins={[remarkGfm]}
-                rehypePlugins={[rehypeRaw]}
-                components={{
-                  img: ({ src, alt, className }) => {
-                    const hasStoreBadgeClass = className?.split(' ').includes('store-badge');
-
-                    if (hasStoreBadgeClass) {
-                      return (
-                        <img
-                          src={src}
-                          alt={alt || ''}
-                          loading="lazy"
-                          className="store-badge"
-                        />
-                      );
-                    }
-
-                    return (
-                      <div className="w-full my-8">
-                        <img
-                          src={src}
-                          alt={alt || ''}
-                          loading="lazy"
-                          className="w-full h-auto"
-                        />
-                      </div>
-                    );
-                  },
-                }}
-              >
-                {post.content}
-              </ReactMarkdown>
-            </div>
-
-          </div>
-        </div>
-      </article>
+      <ArticleView variant="blog" title={post.title} date={post.date} category={post.category}>
+        {body !== null ? (
+          <MarkdownBody content={body} variant="blog" />
+        ) : (
+          prerenderedBody && <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: prerenderedBody }} />
+        )}
+      </ArticleView>
 
       {(previousPost || nextPost) && (
         <section className="py-8 border-t border-ivory/20">

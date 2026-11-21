@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
+import Seo from '@/components/Seo';
+import { SITE_DESCRIPTION } from '@/lib/siteCopy';
 import { useLanguage } from '@/hooks/useLanguage';
 import Layout from '@/components/Layout';
 import HeroSection from '@/components/landing/HeroSection';
@@ -16,16 +17,10 @@ const Index = () => {
     document.title = 'HACO&KEBU';
   }, []);
 
-  const canonicalUrl = `https://hacokebu.com${isKo ? '/ko/' : '/'}`;
 
   return (
     <Layout>
-      <Helmet>
-        <title>HACO&KEBU</title>
-        <meta name="description" content={isKo ? '작은 디지털 도구와 장난감을 만듭니다' : 'Create small digital tools and toys'} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:url" content={canonicalUrl} />
-      </Helmet>
+      <Seo title="HACO&KEBU" description={SITE_DESCRIPTION[isKo ? 'ko' : 'en']} path={isKo ? '/ko/' : '/'} />
       <HeroSection />
       <IntroductionSection />
       <LogoRollingSection />

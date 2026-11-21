@@ -37,7 +37,7 @@ In production, simulating dynamic 2D environmental lighting turned out to be inc
 
 Theoretically, though, the technical architecture supported it. Apple ships its own high-performance, native 3D engine called RealityKit. I figured as long as I could handle the viewport rendering without tanking the main thread framerate, I could map tap gestures to mesh animations.
 
-<img src="/assets/breatheboy/breathe01.jpg">
+<img src="/assets/breatheboy/breathe01.webp" alt="Breathe Boy 3D D-pad model preview">
 <figcaption>Key Modeling & Mesh Inspection</figcaption>
 &nbsp;
 
@@ -122,7 +122,7 @@ aria-label="dice">
 〈Breathe Boy〉 Download Link
 
 <a href="https://apple.co/4xcY3Ei" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

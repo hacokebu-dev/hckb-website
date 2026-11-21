@@ -5,10 +5,14 @@ title: "Alddladin: Combined Shipping Finder for Aladin Used Books"
 date: "Aug 2026"
 thumbnail: /assets/adld/adld_07.jpg
 description: "Alddladin is a Chrome extension designed for Aladin used book buyers to easily find individual sellers holding multiple wishlist items and save on shipping costs."
+appType: WebApplication
+appOs: "Chrome"
+appCategory: ShoppingApplication
+appUrl: https://chromewebstore.google.com/detail/kfjaegifjeipkihppiignjhbnenhceek
 ---
 
 <figure class="seamless">
-<img src="/assets/adld/adld_04.jpg" alt="1" />
+<img src="/assets/adld/adld_04.webp" alt="Alddladin search form for up to three used book titles" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -22,7 +26,7 @@ on your wishlist in one place to save on shipping.<br>
 </div>
 &nbsp;
 <figure class="seamless">
-<img src="/assets/adld/adld_05.jpg" alt="1" />
+<img src="/assets/adld/adld_05.webp" alt="Alddladin extension open in the Chrome side panel" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -33,7 +37,7 @@ Built as a Chrome Extension,<br>
 you can search anytime while browsing other sites.
 </div>
 <br>
-<img src="/assets/adld/adld_06.jpg" alt="3" />
+<img src="/assets/adld/adld_06.webp" alt="Alddladin results comparing used book prices and shipping by seller" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Compare individual sellers at a glance.</h2>
@@ -65,7 +69,7 @@ aria-label="알뜰라딘 실행 영상">
 〈Alddladin〉 Chrome Extension Download Link
 
 <a href="https://chromewebstore.google.com/detail/kfjaegifjeipkihppiignjhbnenhceek?utm_source=item-share-cb" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl_c.png" alt="Available in the Chrome Web Store" class="store-badge" />
+  <img src="/assets/dl_c.webp" alt="Available in the Chrome Web Store" class="store-badge" />
 </a>
 </div>
 <pre>

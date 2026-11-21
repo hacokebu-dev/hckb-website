@@ -5,10 +5,14 @@ title: "Breathe Boy: Retro-Inspired Breathing Timer"
 date: "May 2026"
 thumbnail: /assets/breatheboy/breathe02.jpg
 description: "Breathe Boy is a retro-inspired breathing timer that makes mindfulness engaging through interactive 3D tactile buttons and proven breathing techniques."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: HealthApplication
+appUrl: https://apple.co/4xcY3Ei
 ---
 
 <figure class="seamless">
-<img src="/assets/breatheboy/breathe02.jpg" alt="1" />
+<img src="/assets/breatheboy/breathe02.webp" alt="Breathe Boy Game Boy-style breathing app on an iPhone" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -39,7 +43,7 @@ Interact with tactile, beautifully crafted 3D buttons.<br>
 Unlike other apps that merely mimic the look, this delivers a genuinely authentic, tactile feel.
 </div>
 <br>
-<img src="/assets/breatheboy/breathe03.jpg" alt="3" />
+<img src="/assets/breatheboy/breathe03.webp" alt="Breathe Boy menu of techniques like box and 4-7-8 breathing" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Only the most effective breathing techniques.</h2>
@@ -49,7 +53,7 @@ We’ve curated the most proven and widely loved techniques, including 4-7-8 bre
 Instead of feeling overwhelmed by endless options, you can easily choose the right practice for your current goal.
 </div>
 <br>
-<img src="/assets/breatheboy/breathe04.jpg" alt="3" />
+<img src="/assets/breatheboy/breathe04.webp" alt="Breathe Boy daily streak screen with a calendar" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Daily streaks to help you build lasting habits.</h2>
@@ -57,7 +61,7 @@ Instead of feeling overwhelmed by endless options, you can easily choose the rig
 Track your continuous daily progress and review your practice history at a glance to stay motivated.
 </div>
 <br>
-<img src="/assets/breatheboy/breathe05.jpg" alt="3" />
+<img src="/assets/breatheboy/breathe05.webp" alt="Breathe Boy dinosaur jump mini-game screen" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Lightweight mini-games for a little fun.</h2>
@@ -85,7 +89,7 @@ aria-label="브레스 보이 영상">
 〈Breathe Boy〉 Download Link
 
 <a href="https://apple.co/4xcY3Ei" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 </div>
 <pre>

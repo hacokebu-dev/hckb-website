@@ -5,10 +5,14 @@ title: "Decibel Master X: Retro-Inspired Sound Level Meter"
 date: "January 2026"
 thumbnail: /assets/dbx/dbx05.jpg
 description: "A retro-inspired sound level meter designed for instant noise measurement, featuring intuitive visual graphs and fine-tuned decibel calibration."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: UtilitiesApplication
+appUrl: https://apple.co/3QbEjAa
 ---
 
 <figure class="seamless">
-<img src="/assets/dbx/dbx05.jpg" alt="1" />
+<img src="/assets/dbx/dbx05.webp" alt="Decibel Master X analog sound meter reading 42.3 dB" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -17,7 +21,7 @@ description: "A retro-inspired sound level meter designed for instant noise meas
 Get precise decibel readings paired with real-world noise context examples.
 </div>
 <br>
-<img src="/assets/dbx/dbx07.jpg" alt="3" />
+<img src="/assets/dbx/dbx07.webp" alt="Decibel Master X dB display, analog gauge and record button" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Intuitive UX Prioritizing Core Data</h2>
@@ -25,7 +29,7 @@ Get precise decibel readings paired with real-world noise context examples.
 Visualize decibels and noise thresholds at a glance with clear graphs and contextual examples. Essential recording and functional controls are always within easy reach.
 </div>
 <br>
-<img src="/assets/dbx/dbx06.jpg" alt="3" />
+<img src="/assets/dbx/dbx06.webp" alt="Decibel Master X recordings list and noise graph playback" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Effortless Audio Log Management</h2>
@@ -33,7 +37,7 @@ Visualize decibels and noise thresholds at a glance with clear graphs and contex
 Review and playback recorded noise while tracking peak sound levels on a visual timeline graph. Export and save audio files to your preferred directory.
 </div>
 <br>
-<img src="/assets/dbx/dbx08.jpg" alt="3" />
+<img src="/assets/dbx/dbx08.webp" alt="Decibel Master X settings screen with dB calibration" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>Fine-Tune Accuracy with dB Calibration</h2>
@@ -61,7 +65,7 @@ aria-label="스마일 카피박스 영상">
 Download Link for 〈Decibel Master X〉
 
 <a href="https://apple.co/3QbEjAa" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 </div>
 <pre>

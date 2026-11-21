@@ -31,7 +31,7 @@ description: "문장 복사를 위해 스마일 페이스를 터치하도록 설
 앱의 구조가 단순한 만큼 UX도 단순하게 만들 수 있었다. 하지만 나는 일부러 UX를 불편하게 만들기로 했다. 새로운 글을 추가하거나 리스트를 편집하려면 반드시 화면의 스마일 얼굴을 눌러야 하게 단계를 추가했다.
 
 이렇게 해서라도 스마일 페이스와의 인터랙션을 의도적으로 늘리는 것이 이 앱이 가진 특징을 잘 보여줄 방법이라고 생각했기 때문이다.
-<img src="/assets/scb/sf.jpg">
+<img src="/assets/scb/sf.webp" alt="스마일 카피 박스 스마일 페이스를 눌러 메뉴가 열리는 화면">
 <figcaption>스마일 페이스 인터랙션</figcaption>
 &nbsp;
 
@@ -39,7 +39,7 @@ description: "문장 복사를 위해 스마일 페이스를 터치하도록 설
 ## 디자인
 
 스마일 페이스가 조금은 살아있는 듯한 느낌을 주고 싶어서 Lottie로 애니메이션을 만들어 끄덕끄덕, 까딱까떡 거리게 만들었다. 그리고 앱의 상단에 흘러가는 텍스트 연출이나, 화면 아래로 내려갈수록 붉게 물드는 그라디언트 배경 같은 디테일들을 추가해 앱의 밋밋함을 덜어냈다.  
-<img src="/assets/scb/ScreenRecording_05-20.gif">
+<video src="/assets/scb/ScreenRecording_05-20.mp4" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: auto; margin: 1.5rem 0;" aria-label="끄덕이는 스마일 카피 박스 스마일 페이스 애니메이션"></video>
 <figcaption>끄덕끄덕 까딱까딱</figcaption>
 &nbsp;
 
@@ -63,10 +63,10 @@ description: "문장 복사를 위해 스마일 페이스를 터치하도록 설
 〈스마일 카피 박스〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/smile-copy-box-easy-clipboard/id6760682006?itscg=30200&itsct=apps_box_link&mttnsubad=6760682006" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 <a href="https://play.google.com/store/apps/details?id=com.hckb.smilecopybox" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl_aos.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl_aos.webp" alt="Google Play에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

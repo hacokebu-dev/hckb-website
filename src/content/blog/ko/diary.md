@@ -15,7 +15,7 @@ description: "숨가쁘게 만든 앱과 웹 서비스의 제작기를 뒤늦게
 
 이제 밀린 제작기를 다 썼으니 밀린 프로젝트 소개 글을 작성해야 한다. (한숨)
 
-<img src="/assets/diary/diary01.jpg">
+<img src="/assets/diary/diary01.webp" alt="이마를 짚고 눈물 흘리는 3D 캐릭터 밈">
 
 &nbsp; 
 <hr>

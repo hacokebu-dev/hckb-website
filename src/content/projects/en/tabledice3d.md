@@ -5,11 +5,15 @@ title: "Table Dice 3D: A Realistic 3D Dice Simulator"
 date: "December 2025"
 thumbnail: /assets/dice/dice06.jpg
 description: "A physics-driven 3D dice simulator created for seamless tabletop gaming, eliminating ad interruptions while automatically calculating values."
+appType: MobileApplication
+appOs: "iOS"
+appCategory: GameApplication
+appUrl: https://apple.co/4aHa6jp
 ---
 
 <figure class="seamless">
-<img src="/assets/dice/dice06.jpg" alt="1" />
-<img src="/assets/dice/dice07.jpg" alt="3" />
+<img src="/assets/dice/dice06.webp" alt="Table Dice 3D rolling three 3D dice on green felt on an iPhone" />
+<img src="/assets/dice/dice07.webp" alt="Table Dice 3D screen with two dice on a white fabric background" />
 </figure>
 <br>
 <div class="text-narrow">
@@ -37,7 +41,7 @@ aria-label="스마일 카피박스 영상">
 - Powered by a physics engine to deliver realistic collisions and tumbling action.
 </div>
 <br>
-<img src="/assets/dice/dice09.jpg" alt="3" />
+<img src="/assets/dice/dice09.webp" alt="Table Dice 3D result screen showing a dice total of 7" />
 <br>
 <div class="text-narrow">
 <h2>Frictionless Utility</h2>
@@ -46,7 +50,7 @@ aria-label="스마일 카피박스 영상">
 - Zero mid-game ad interruptions ensure you stay fully immersed in your tabletop or board game.
 </div>
 <br>
-<img src="/assets/dice/dice10.jpg" alt="3" />
+<img src="/assets/dice/dice10.webp" alt="Table Dice 3D settings screen for choosing a table background" />
 <br>
 <div class="text-narrow">
 <h2>Diverse Custom Backgrounds</h2>
@@ -74,7 +78,7 @@ aria-label="스마일 카피박스 영상">
 Download Link for 〈Table Dice 3D〉
 
 <a href="https://apple.co/4aHa6jp" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 </div>
 <pre>

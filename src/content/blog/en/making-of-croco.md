@@ -10,7 +10,7 @@ I wanted to build a game that was, above all, visually delightful.
 
 But once I started thinking about everything a full-fledged game would require, I immediately felt overwhelmed. I quickly realized handling all the game logic, assets, and design work alone would be too much. I took a step back. That’s when the classic "Crocodile Dentist" toy popped into my head.
 
-<img src="/assets/croco/croco01.jpg">
+<img src="/assets/croco/croco01.webp" alt="Finger pressing a tooth on a crocodile dentist toy">
 <figcaption>Crocodile teeth roulette toy</figcaption>
 &nbsp;
 
@@ -25,7 +25,7 @@ While the game mechanics are about as simple as they get, getting the teeth to s
 
 Since I needed the game to look consistent across a sea of different device sizes, I used the screen's total width as my baseline anchor. From there, I calculated the size of the crocodile's mouth and teeth dynamically using fixed proportions.
 
-<img src="/assets/croco/croco02.jpg">
+<img src="/assets/croco/croco02.webp" alt="Croco Tooth mouth with teeth arranged along an arc">
 <figcaption>Calculating the tooth layout</figcaption>
 &nbsp;
 
@@ -40,7 +40,7 @@ To add a bit more depth to the otherwise flat, 2D vector graphics, I layered the
 
 A good roulette game needs suspense. To bring that tension to life, I focused on the crocodile's eyes. I used Lottie to create micro-animations of the eyes shifting anxiously toward the teeth, keeping players on their toes.
 
-<img src="/assets/croco/croco03.gif">
+<video src="/assets/croco/croco03.mp4" autoplay muted loop playsinline preload="metadata" style="width: 100%; height: auto; margin: 1.5rem 0;" aria-label="Croco Tooth Lottie animation of the crocodile’s nervous eyes"></video>
 <figcaption>The animated eye movements</figcaption>
 &nbsp;
 
@@ -48,7 +48,7 @@ When it came to the artwork, the entire design asset library was built in Figma.
 
 As a workaround, I leaned heavily into Figma’s dynamic stroke properties to break up any rigid, mechanical lines. This gave the outlines a hand-drawn, organic feel, resulting in a much cleaner and infinitely cuter aesthetic.
 
-<img src="/assets/croco/croco04.png">
+<img src="/assets/croco/croco04.webp" alt="Crocodile face with and without Figma Dynamic Stroke">
 <figcaption>Before and after applying dynamic strokes</figcaption>
 &nbsp;
 
@@ -58,7 +58,7 @@ As a workaround, I leaned heavily into Figma’s dynamic stroke properties to br
 
 For the app icon, I decided to go with a vibrant gradient background. Admittedly, if you look at the game's overall color palette, a loud gradient doesn't exactly match the minimal, cozy style of the in-game graphics.
 
-<img src="/assets/croco/croco05.jpg">
+<img src="/assets/croco/croco05.webp" alt="Croco Tooth app icon with a gradient background">
 <figcaption>The final Croco app icon</figcaption>
 &nbsp;
 
@@ -93,7 +93,7 @@ aria-label="dice">
 〈Croco Tooth〉 Download Link
 
 <a href="https://apps.apple.com/us/app/croco-tooth-roulette-game/id6760696705" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

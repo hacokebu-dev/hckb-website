@@ -15,7 +15,7 @@ Moving forward, I want to elevate my writing beyond superficial dev logs and per
 
 Now that the backlog of project breakdowns is officially cleared, it's time to tackle the overdue project documentation files. (Sigh)
 
-<img src="/assets/diary/diary01.jpg">
+<img src="/assets/diary/diary01.webp" alt="3D character facepalming with a tear meme">
 
 &nbsp; 
 <hr>

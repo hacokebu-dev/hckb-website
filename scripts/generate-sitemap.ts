@@ -1,154 +1,78 @@
 import * as fs from 'fs';
 import * as path from 'path';
+import { contentDateToIso } from '../src/lib/frontmatter';
+import { readContentMeta, type Lang } from './lib/contentMeta';
 
 const SITE_URL = 'https://hacokebu.com';
+const LANGS: Lang[] = ['en', 'ko'];
 
-interface PageEntry {
-  enPath: string;
-  koPath: string;
+interface UrlEntry {
+  /** Site-relative path with trailing slash, per language (missing = no page in that language) */
+  paths: Partial<Record<Lang, string>>;
   lastmod?: string;
   priority: string;
 }
 
-function parseFrontmatter(content: string): Record<string, string> {
-  const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---/);
-  if (!frontmatterMatch) return {};
-  
-  const frontmatter: Record<string, string> = {};
-  const lines = frontmatterMatch[1].split('\n');
-  
-  for (const line of lines) {
-    const colonIndex = line.indexOf(':');
-    if (colonIndex > 0) {
-      const key = line.slice(0, colonIndex).trim();
-      const value = line.slice(colonIndex + 1).trim().replace(/^["']|["']$/g, '');
-      frontmatter[key] = value;
+const withLang = (lang: Lang, p: string) => (lang === 'ko' ? `/ko${p}` : p);
+const latest = (...dates: (string | undefined)[]) => dates.filter(Boolean).sort().pop();
+
+function contentEntries(kind: 'blog' | 'projects', priority: string): UrlEntry[] {
+  const segment = kind === 'blog' ? 'blog' : 'project';
+  const byId = new Map<string, UrlEntry>();
+  for (const lang of LANGS) {
+    for (const entry of readContentMeta(kind, lang)) {
+      const item = byId.get(entry.id) || { paths: {}, priority };
+      item.paths[lang] = withLang(lang, `/${segment}/${entry.id}/`);
+      // lastmod = last git commit touching either language's file (fallback: publish date)
+      item.lastmod = latest(item.lastmod, entry.modified || contentDateToIso(entry.date));
+      byId.set(entry.id, item);
     }
   }
-  
-  return frontmatter;
+  return [...byId.values()];
 }
 
-function getMarkdownFiles(dir: string): string[] {
-  if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter(file => file.endsWith('.md'));
-}
-
-function getContentEntries(type: 'blog' | 'projects'): { id: string; date: string }[] {
-  const enDir = path.join(process.cwd(), 'src', 'content', type, 'en');
-  const files = getMarkdownFiles(enDir);
-  
-  return files.map(file => {
-    const content = fs.readFileSync(path.join(enDir, file), 'utf-8');
-    const frontmatter = parseFrontmatter(content);
-    return {
-      id: frontmatter.id || file.replace('.md', ''),
-      date: frontmatter.date || new Date().toISOString().split('T')[0]
-    };
-  });
-}
-
-// W3C Datetime 형식으로 변환 (한국 시간대 +09:00)
-function formatDateW3C(dateStr: string): string {
-  try {
-    // 날짜 문자열에서 년월일 추출
-    const cleanDate = dateStr.replace(/년|월/g, '-').replace(/일/g, '').trim();
-    const date = new Date(cleanDate);
-    
-    if (isNaN(date.getTime())) {
-      return new Date().toISOString().replace('Z', '+09:00').replace(/\.\d{3}/, '');
-    }
-    
-    // YYYY-MM-DDTHH:MM:SS+09:00 형식
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const day = String(date.getDate()).padStart(2, '0');
-    
-    return `${year}-${month}-${day}T00:00:00+09:00`;
-  } catch {
-    return new Date().toISOString().replace('Z', '+09:00').replace(/\.\d{3}/, '');
-  }
-}
-
-function ensureTrailingSlash(url: string): string {
-  return url.endsWith('/') ? url : `${url}/`;
-}
-
-function generateUrlEntry(enPath: string, koPath: string, lastmod: string, priority: string): string {
-  const enUrl = ensureTrailingSlash(`${SITE_URL}${enPath}`);
-  const koUrl = ensureTrailingSlash(`${SITE_URL}${koPath}`);
-  
-  return `  <url>
-    <loc>${enUrl}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="${koUrl}"/>
-    <lastmod>${lastmod}</lastmod>
-    <priority>${priority}</priority>
-  </url>
-  <url>
-    <loc>${koUrl}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="${koUrl}"/>
-    <lastmod>${lastmod}</lastmod>
-    <priority>${priority}</priority>
-  </url>`;
+function renderEntry(entry: UrlEntry): string {
+  const alternates = LANGS.filter((l) => entry.paths[l])
+    .map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${SITE_URL}${entry.paths[l]}"/>`)
+    .join('\n');
+  const xDefault = entry.paths.en
+    ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}${entry.paths.en}"/>`
+    : '';
+  return LANGS.filter((l) => entry.paths[l])
+    .map(
+      (l) => `  <url>
+    <loc>${SITE_URL}${entry.paths[l]}</loc>
+${alternates}${xDefault}${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''}
+    <priority>${entry.priority}</priority>
+  </url>`,
+    )
+    .join('\n');
 }
 
 function generateSitemap(): string {
-  const today = formatDateW3C(new Date().toISOString().split('T')[0]);
-  
-  // 고정 페이지
-  const staticPages: PageEntry[] = [
-    { enPath: '/', koPath: '/ko', lastmod: today, priority: '1.0' },
-    { enPath: '/project', koPath: '/ko/project', lastmod: today, priority: '0.8' },
-    { enPath: '/blog', koPath: '/ko/blog', lastmod: today, priority: '0.8' },
+  const blog = contentEntries('blog', '0.6');
+  const projects = contentEntries('projects', '0.7');
+  const newestBlog = latest(...blog.map((e) => e.lastmod));
+  const newestProject = latest(...projects.map((e) => e.lastmod));
+
+  // List pages change when their newest item changes; home shows both.
+  const staticEntries: UrlEntry[] = [
+    { paths: { en: '/', ko: '/ko/' }, lastmod: latest(newestBlog, newestProject), priority: '1.0' },
+    { paths: { en: '/project/', ko: '/ko/project/' }, lastmod: newestProject, priority: '0.8' },
+    { paths: { en: '/blog/', ko: '/ko/blog/' }, lastmod: newestBlog, priority: '0.8' },
   ];
 
-  // 정적 페이지 URL 엔트리 생성
-  const staticEntries = staticPages.map(page => 
-    generateUrlEntry(page.enPath, page.koPath, page.lastmod!, page.priority)
-  );
-
-  // 동적 페이지 - 블로그
-  const blogEntries = getContentEntries('blog');
-  const blogUrlEntries = blogEntries.map(entry => 
-    generateUrlEntry(
-      `/blog/${entry.id}`,
-      `/ko/blog/${entry.id}`,
-      formatDateW3C(entry.date),
-      '0.6'
-    )
-  );
-
-  // 동적 페이지 - 프로젝트
-  const projectEntries = getContentEntries('projects');
-  const projectUrlEntries = projectEntries.map(entry => 
-    generateUrlEntry(
-      `/project/${entry.id}`,
-      `/ko/project/${entry.id}`,
-      formatDateW3C(entry.date),
-      '0.7'
-    )
-  );
-
-  const allEntries = [...staticEntries, ...projectUrlEntries, ...blogUrlEntries].join('\n');
-
+  const urls = [...staticEntries, ...projects, ...blog].map(renderEntry).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${allEntries}
+${urls}
 </urlset>
 `;
 }
 
-// 실행
-const sitemap = generateSitemap();
-const outputPath = path.join(process.cwd(), 'dist', 'sitemap.xml');
-
-// dist 폴더가 없으면 생성
-if (!fs.existsSync(path.join(process.cwd(), 'dist'))) {
-  fs.mkdirSync(path.join(process.cwd(), 'dist'), { recursive: true });
-}
-
-fs.writeFileSync(outputPath, sitemap);
+const distDir = path.join(process.cwd(), 'dist');
+fs.mkdirSync(distDir, { recursive: true });
+const outputPath = path.join(distDir, 'sitemap.xml');
+fs.writeFileSync(outputPath, generateSitemap());
 console.log('✅ Sitemap generated:', outputPath);

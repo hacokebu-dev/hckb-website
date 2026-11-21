@@ -6,7 +6,7 @@ category: Notes
 description: "How I resolved an App Store rejection by filming physical device interactions to pass the app review process on the first try."
 ---
 
-<img src="/assets/asp/asp1.png">
+<img src="/assets/asp/asp1.webp" alt="App Store review rejected under 2.1.0 App Completeness">
 
 After registering my app and waiting anxiously, the result finally came in: "Rejected."
 
@@ -19,7 +19,7 @@ Luckily, I happened to have an overhead camera mount—a "top-down" rig—lying 
 
 &nbsp; 
 
-<img src="/assets/asp/asp2.png">
+<img src="/assets/asp/asp2.webp" alt="Overhead phone mount for filming a device from above">
 <figcaption>This</figcaption>
 ​&nbsp;
 

@@ -5,10 +5,14 @@ title: "링크: 나만의 링크 인 바이오"
 date: "2026년 4월"
 thumbnail: /assets/link/link03.jpg
 description: "포트폴리오보다 가벼운 명함 역할의 링크 인 바이오 서비스로, 출시 앱의 스토어 연결과 모바일 디바이스와 동일한 환경 제공에 집중했습니다."
+appType: WebApplication
+appOs: "Web"
+appCategory: SocialNetworkingApplication
+appUrl: https://link.hacokebu.com/
 ---
 
 <figure class="seamless">
-<img src="/assets/link/link03.jpg" alt="1" />
+<img src="/assets/link/link03.webp" alt="출시한 앱 아이콘을 모아 보여주는 링크 모바일 페이지" />
 </figure>
 <br>
 <div class="text-narrow" style="text-align: center;">
@@ -17,7 +21,7 @@ description: "포트폴리오보다 가벼운 명함 역할의 링크 인 바이
 포트폴리오보다는 가벼운, 명함 같은 역할의 웹사이트예요.
 </div>
 <br>
-<img src="/assets/link/link04.jpg" alt="3" />
+<img src="/assets/link/link04.webp" alt="링크 페이지에서 앱을 눌러 App Store로 이동하는 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>지금까지 출시한 앱의 스토어 링크를 제공해요.</h2>
@@ -26,7 +30,7 @@ iOS에서는 바로 앱스토어로 연결되어 다운로드 받을 수 있어�
 
 </div>
 <br>
-<img src="/assets/link/link05.jpg" alt="3" />
+<img src="/assets/link/link05.webp" alt="QR 코드와 함께 모바일형 레이아웃을 보여주는 링크 데스크톱 화면" />
 <br>
 <div class="text-narrow" style="text-align: center;">
 <h2>데스크탑에서도 모바일과 같은 환경을 제공해요.</h2>

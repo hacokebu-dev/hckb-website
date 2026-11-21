@@ -8,7 +8,7 @@ description: "기록학자의 한 줄 기록법에 영감을 받아 온디바이
 
 ## 시작
 
-<img src="/assets/momentlog/ml01.png">
+<img src="/assets/momentlog/ml01.webp" alt="롱블랙에 실린 기록학자 김익한 인터뷰 기사">
 &nbsp;
 
 <a href="https://longblack.co/" target="_blank">롱블랙</a>에서 기록학자 김익한 씨의 인터뷰를 읽었다.
@@ -33,13 +33,13 @@ description: "기록학자의 한 줄 기록법에 영감을 받아 온디바이
 
 ## 디테일
 
-<img src="/assets/momentlog/ml02.jpg">
+<img src="/assets/momentlog/ml02.webp" alt="모먼트 로그 날짜별 한 줄 기록 박스 디테일">
 <figcaption>박스 디테일</figcaption>
 &nbsp;
 
 구조가 극도로 단순한 앱일수록 매력을 보여줄 수 있는 곳은 결국 '디테일'이라고 생각했다. 박스 하나를 그리더라도 배경색과 스트로크, 그리고 그림자의 수치를 세밀하게 조절하며 픽셀 단위로 다듬었다. 언뜻 보면 다른 앱들과 크게 다를 바 없어 보일지 몰라도, 사용자가 만졌을 때 느껴지는 감각적인 완성도만큼은 확실히 다르게 만들고 싶었다.
 
-<img src="/assets/momentlog/ml03.jpg">
+<img src="/assets/momentlog/ml03.webp" alt="연필과 M 노트 모양의 모먼트 로그 앱 아이콘">
 <figcaption>앱 아이콘</figcaption>
 &nbsp;
 
@@ -54,7 +54,7 @@ description: "기록학자의 한 줄 기록법에 영감을 받아 온디바이
 
 원래는 사용자가 글을 쓸 때 입력창이 iOS 키보드 상단에 딱 밀착하는 형태를 구상했다. 최신 iOS 버전에서는 키보드의 모서리가 둥글게 깎여서 나오지만, 여전히 많은 앱들이 각진 형태의 호환용 키보드 레이아웃을 사용하길래 당연히 나도 그렇게 구현할 수 있을 줄 알았다. 하지만 플러터 환경에서는 그 연동을 매끄럽게 처리하는 게 생각보다 어려웠다. 방법이 아주 없는 건 아니었지만, 건드려야 할 코드가 너무 많았다. 결국 타협해서 인풋 디자인을 수정했다.
 
-<img src="/assets/momentlog/ml04.jpg">
+<img src="/assets/momentlog/ml04.webp" alt="키보드 위에 떠 있는 모먼트 로그 변경된 입력창">
 <figcaption>변경된 입력 창</figcaption>
 &nbsp;
 
@@ -99,7 +99,7 @@ aria-label="dice">
 〈모먼트 로그 - 한 줄 다이어리〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EB%AA%A8%EB%A8%BC%ED%8A%B8-%EB%A1%9C%EA%B7%B8-%ED%95%9C-%EC%A4%84-%EB%8B%A4%EC%9D%B4%EC%96%B4%EB%A6%AC/id6760744698" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

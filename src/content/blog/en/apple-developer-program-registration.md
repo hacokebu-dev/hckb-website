@@ -28,12 +28,12 @@ In the end, I took the popular advice and just signed up with a fresh account. T
 
 &nbsp;  
 
-<img src="/assets/appledv/appledv2.png">
+<img src="/assets/appledv/appledv2.webp" alt="Apple Developer account menu showing Pending status">
 They told me the review would take 48 hours, but as the clock ticked past the two-day mark, I started to get nervous.
 &nbsp;
 
 &nbsp;  
-<img src="/assets/appledv/appledv1.png">
+<img src="/assets/appledv/appledv1.webp" alt="Apple Developer Program welcome email after approval">
 Just as I was thinking, "Maybe tomorrow," the email finally arrived. It didn't quite reach 49 hours, but Apple definitely missed their "within 48 hours" promise by a hair.
 &nbsp;
 

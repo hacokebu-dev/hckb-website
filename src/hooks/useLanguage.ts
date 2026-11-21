@@ -7,7 +7,7 @@ export const useLanguage = () => {
   const location = useLocation();
   const navigate = useNavigate();
   
-  const currentLang = location.pathname.startsWith('/ko') ? 'ko' : 'en';
+  const currentLang: 'en' | 'ko' = location.pathname.startsWith('/ko') ? 'ko' : 'en';
   
   useEffect(() => {
     if (i18n.language !== currentLang) {
@@ -16,7 +16,6 @@ export const useLanguage = () => {
   }, [currentLang, i18n]);
   
   const switchLanguage = useCallback((lang: 'en' | 'ko') => {
-    localStorage.setItem('user-language', lang);
     const currentPath = location.pathname;
     let newPath: string;
     

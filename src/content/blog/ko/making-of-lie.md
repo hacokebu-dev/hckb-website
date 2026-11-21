@@ -96,7 +96,7 @@ aria-label="dice">
 〈거짓말 탐지기 3.0〉 다운로드 링크
 
 <a href="https://apps.apple.com/kr/app/%EA%B1%B0%EC%A7%93%EB%A7%90-%ED%83%90%EC%A7%80%EA%B8%B0-3-0/id6760927424" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="App Store에서 다운로드" class="store-badge" />
 </a>
 
 &nbsp; 

@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { Helmet } from 'react-helmet-async';
+import Seo from '@/components/Seo';
+import { LIST_DESCRIPTION } from '@/lib/siteCopy';
 import Layout from '@/components/Layout';
 import { getProjects } from '@/lib/content';
 import { useLanguage } from '@/hooks/useLanguage';
@@ -109,16 +110,10 @@ const ProjectList = () => {
     return items;
   };
 
-  const canonicalUrl = `https://hacokebu.com/${currentLang === 'ko' ? 'ko/project/' : 'project/'}`;
 
   return (
     <Layout>
-      <Helmet>
-        <title>{currentLang === 'ko' ? '프로젝트 | HACO&KEBU' : 'Projects | HACO&KEBU'}</title>
-        <meta name="description" content={currentLang === 'ko' ? '하코케부의 프로젝트 목록' : 'Projects by HACO & KEBU'} />
-        <link rel="canonical" href={canonicalUrl} />
-        <meta property="og:url" content={canonicalUrl} />
-      </Helmet>
+      <Seo title={currentLang === 'ko' ? '프로젝트 | HACO&KEBU' : 'Projects | HACO&KEBU'} description={LIST_DESCRIPTION.project[currentLang]} path={currentLang === 'ko' ? '/ko/project/' : '/project/'} />
       <div className="py-12 md:py-16">
         <div className="container-main">
           {paginatedProjects.length > 0 ? (
@@ -134,7 +129,7 @@ const ProjectList = () => {
                     style={{ aspectRatio: '16 / 10' }}
                   >
                     <img
-                      src={project.thumbnail}
+                      src={project.thumbnailWebp || project.thumbnail}
                       alt={project.title}
                       loading="lazy"
                       width={1280}

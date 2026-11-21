@@ -29,14 +29,14 @@ On top of that, looking at the existing decibel meters on the App Store, most of
 
 Armed with insights from my previous project, I made the conscious choice to go all-in on PNGs this time around. By exporting assets at high resolutions, I didn't have to worry about crispness on modern mobile displays. To keep the app lightweight, I just made sure to run everything through a rigorous image optimization pipeline.
 
-<img src="/assets/dbx/dbx01.jpg">
+<img src="/assets/dbx/dbx01.webp" alt="Decibel Master X analog sound meter main screen">
 <figcaption>Decibel Master X Main Screen</figcaption>
 &nbsp;
 
 Leaning into PNGs allowed me to achieve much smoother gradients, realistic lighting, and tactile textures that just weren't possible before. While my execution might still look like a digital imitation of hardware rather than the real thing, I'm quite happy with how the fidelity turned out.
 
 That said, I chose a clean, modern UI direction for the Settings and History pages. Initially, I tried forcing the skeletal, analog hardware aesthetic across the entire app for continuity. But pairing a realistic hardware frame with modern data lists and toggle switches felt incredibly jarring. Realizing that designing custom skeumorphic components for every single sub-menu would be overkill, I decided to stick to a standard, clean mobile UI layout for everything outside the main dashboard.
-<img src="/assets/dbx/dbx02.jpg">
+<img src="/assets/dbx/dbx02.webp" alt="Decibel Master X recording history and settings screens">
 <figcaption>Decibel Master X: History (Left), Settings (Right)</figcaption>
 &nbsp;
 &nbsp;
@@ -49,7 +49,7 @@ I named the app *Decibel Master X*. I intentionally gave it a slightly retro, al
 
 Lastly, let's talk about the app icon. During the Streak Dial project, I experimented with a 3D, tactile app icon and really liked the depth it brought to the home screen. I decided to bring that same philosophy over to Decibel Master X.
 
-<img src="/assets/dbx/dbx03.jpg">
+<img src="/assets/dbx/dbx03.webp" alt="Decibel Master X 3D-style app icon">
 <figcaption>Decibel Master X App Icon</figcaption>
 &nbsp;
 
@@ -83,7 +83,7 @@ aria-label="dice">
 〈Decibel Master X〉 Download Link
 
 <a href="https://apple.co/3QbEjAa" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

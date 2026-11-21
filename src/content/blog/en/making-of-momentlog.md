@@ -8,7 +8,7 @@ description: "Inspired by an archivist's micro-journaling methodology, this case
 
 ## The Beginning
 
-<img src="/assets/momentlog/ml01.png">
+<img src="/assets/momentlog/ml01.webp" alt="Longblack interview article with archivist Kim Ik-han">
 &nbsp;
 
 I was browsing through <a href="https://longblack.co/" target="_blank">LongBlack</a> (a premium Korean curated contents platform) when I stumbled upon an interview with Ik-han Kim, a prominent archivist.
@@ -32,13 +32,13 @@ For a brief moment, I hesitated: "Is it worth adding another product to a comple
 
 ## The Details
 
-<img src="/assets/momentlog/ml02.jpg">
+<img src="/assets/momentlog/ml02.webp" alt="Moment Log daily entry card with one-line notes">
 <figcaption>Container Details</figcaption>
 &nbsp;
 
 When building an app with an ultra-minimal feature set, the overall appeal hinges entirely on design execution and attention to detail. When styling a basic container box, I spent hours fine-tuning the background hex codes, stroke widths, and drop-shadow values down to the pixel. While the layout might look deceptively simple at first glance, I wanted users to experience a noticeable sense of tactile polish and premium responsiveness when interacting with the UI.
 
-<img src="/assets/momentlog/ml03.jpg">
+<img src="/assets/momentlog/ml03.webp" alt="Moment Log skeuomorphic app icon with a pencil and M notepad">
 <figcaption>App Icon</figcaption>
 &nbsp;
 
@@ -53,7 +53,7 @@ While I didn't hold back during the design phase, the actual UI implementation p
 
 My initial design featured an input field that snapped perfectly to the top edge of the native iOS keyboard layout. In recent iOS iterations, the system keyboard features rounded corners, but since many production apps still rely on a flat, edge-to-edge accessory layout for backward compatibility, I assumed it would be an easy implementation. However, handling this specific keyboard behavior seamlessly within the Flutter framework turned out to be incredibly complex. While workarounds existed, they required modifying an excessive amount of layout logic. Ultimately, I chose to pivot and refactored the input field design.
 
-<img src="/assets/momentlog/ml04.jpg">
+<img src="/assets/momentlog/ml04.webp" alt="Moment Log revised input field floating above the keyboard">
 <figcaption>The Revised Input Field Layout</figcaption>
 &nbsp;
 
@@ -98,7 +98,7 @@ aria-label="dice">
 〈Moment Log〉 Download Link
 
 <a href="https://apple.co/4xhiPCM" target="_blank" rel="noopener noreferrer" class="store-badge-link">
-  <img src="/assets/dl.png" alt="Download on the App Store" class="store-badge" />
+  <img src="/assets/dl.webp" alt="Download on the App Store" class="store-badge" />
 </a>
 
 &nbsp; 

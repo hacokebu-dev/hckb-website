@@ -11,7 +11,7 @@ description: "구글 애드몹 정산을 위한 필수 관문인 우편 PIN 번�
 
 주소 인증 방식은 조금 독특하다. 내가 등록한 주소로 실제 우편물을 받고, 그 우편물에 적힌 PIN 번호를 애드몹에 입력해야 인증이 완료된다. 세계적인 IT 기업인 구글이 이렇게 고전적인 방식을 사용한다는 점이 의외였지만, 그만큼 정산은 쉽게 해주지 않겠다는 의지로 느껴졌다. 
 &nbsp;
-<img src="/assets/admb/admb01.jpg">
+<img src="/assets/admb/admb01.webp" alt="구글 애드몹 주소 인증 PIN 우편물 봉투">
 내 경우 우편물은 6월 10일에 발송되었고, 6월 25일에 도착했다. 대략 2주 정도 걸린 셈이다. 우편물 발송지는 말레이시아로 표시되어 있었다.
 &nbsp;
 
@@ -20,14 +20,14 @@ description: "구글 애드몹 정산을 위한 필수 관문인 우편 PIN 번�
 
 &nbsp;
 
-<img src="/assets/admb/admb02.jpg">
+<img src="/assets/admb/admb02.webp" alt="PIN 번호가 적힌 애드몹 인증 우편물 안내문">
 우편물을 받은 뒤 인증 방법은 간단하다. 우편물에 적힌 안내대로 애드몹에 접속한 뒤 '지급' → '확인' 메뉴로 이동해 6자리 PIN 번호를 입력하면 된다. 입력 즉시 주소 인증이 완료된다.
 &nbsp;
 
 &nbsp;
 
-<img src="/assets/admb/admb03.jpg">
-<img src="/assets/admb/admb04.jpg">
+<img src="/assets/admb/admb03.webp" alt="애드몹 지급 확인 메뉴의 주소 확인 PIN 입력 화면">
+<img src="/assets/admb/admb04.webp" alt="애드몹 홈의 수취인 주소 확인 완료 알림">
 안내문에는 PIN 번호를 4개월 이내에 인증하지 않으면 광고 게재가 중단될 수 있다고 적혀 있었다. 이 4개월이 우편 발송 시점 기준인지는 모르겠다
 &nbsp;
 

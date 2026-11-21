@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+const UNICORN_SCRIPT_ID = 'unicorn-studio-script';
+const UNICORN_SCRIPT_SRC = 'https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.0/dist/unicornStudio.umd.js';
+
+type UnicornStudioWindow = Window & { UnicornStudio?: { init?: () => unknown } };
+
 const HeroSection = () => {
   const { t } = useTranslation();
   const containerRef = useRef<HTMLDivElement>(null);
-  const initRef = useRef(false);
   const [isLoaded, setIsLoaded] = useState(false);
   
   useEffect(() => {
-    if (initRef.current) return;
-    initRef.current = true;
-
     const initUnicornStudio = () => {
-      const us = (window as any).UnicornStudio;
+      const us = (window as UnicornStudioWindow).UnicornStudio;
       if (us && typeof us.init === 'function') {
         Promise.resolve(us.init()).then(() => {
           setIsLoaded(true);
@@ -23,20 +24,28 @@ const HeroSection = () => {
       }
     };
 
-    if ((window as any).UnicornStudio) {
+    if ((window as UnicornStudioWindow).UnicornStudio) {
       initUnicornStudio();
-    } else {
-      const check = setInterval(() => {
-        if ((window as any).UnicornStudio) {
-          clearInterval(check);
-          initUnicornStudio();
-        }
-      }, 100);
-      setTimeout(() => {
-        clearInterval(check);
-        setIsLoaded(true); // fallback: show anyway after timeout
-      }, 10000);
+      return;
     }
+
+    // Loaded only on the home page (not from index.html), so other pages don't pay for it.
+    let script = document.getElementById(UNICORN_SCRIPT_ID) as HTMLScriptElement | null;
+    if (!script) {
+      script = document.createElement('script');
+      script.id = UNICORN_SCRIPT_ID;
+      script.src = UNICORN_SCRIPT_SRC;
+      script.async = true;
+      document.body.appendChild(script);
+    }
+    const onLoad = () => initUnicornStudio();
+    const onError = () => setIsLoaded(true);
+    script.addEventListener('load', onLoad);
+    script.addEventListener('error', onError);
+    return () => {
+      script?.removeEventListener('load', onLoad);
+      script?.removeEventListener('error', onError);
+    };
   }, []);
   
   return (
@@ -62,6 +71,7 @@ const HeroSection = () => {
         <h1 
           className="text-[5rem] md:text-[6rem] font-extrabold text-ivory max-w-4xl whitespace-pre-line break-keep text-balance leading-[1.2] md:leading-[1.3]"
         >
+          <span className="sr-only">HACO &amp; KEBU: </span>
           {t('hero.title')}
         </h1>
       </div>

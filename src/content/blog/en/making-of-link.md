@@ -15,7 +15,7 @@ I initially built this website to showcase my portfolio and side projects. Howev
 
 Link-in-bio tools are essential for social platforms like Instagram or X (Twitter), where bios are strictly limited to a single external hyperlink. In the product discovery phase, I audited the market leaders—Linktree globally and Litly domestically in South Korea. While both are incredibly robust, mature products, they felt ill-suited for my specific needs for a few key reasons.
 
-<img src="/assets/link/link02.jpg">
+<img src="/assets/link/link02.webp" alt="Linktree and Littly link-in-bio service home pages">
 <figcaption>Linktree (Left) / Littly (Right)</figcaption>
 &nbsp;
 
@@ -26,7 +26,7 @@ Purely from a UI/UX standpoint, I realized I’d be happier just shipping my own
 
 Structurally, I intentionally mirrored the familiar mental models of mainstream link-in-bio services. I wanted zero friction or cognitive load when users landed on the page, and honestly, I didn't have a radically disruptive layout alternative in mind. For the desktop web viewport, I wrapped the interface in a device frame simulation to mimic a mobile screen, complete with a sticky QR code on the side for seamless cross-device handoff to mobile.
 
-<img src="/assets/link/link01.jpg">
+<img src="/assets/link/link01.webp" alt="Link page with mobile app grid and QR code on desktop">
 <figcaption>Link Interface Layout</figcaption>
 &nbsp;
 

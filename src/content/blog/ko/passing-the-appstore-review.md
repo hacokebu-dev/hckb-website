@@ -6,7 +6,7 @@ category: 노트
 description: "화면 녹화 영상 제출로 인한 앱스토어 심사 반려 문제를 수직 촬영 거치대를 이용한 실제 디바이스 작동 촬영으로 해결한 팁을 다룹니다."
 ---
 
-<img src="/assets/asp/asp1.png">
+<img src="/assets/asp/asp1.webp" alt="앱스토어 심사 통과 실패 2.1.0 앱 완성도 반려 상태">
 
 앱을 등록하고 한참을 기다렸는데 돌아온 심사 결과는 '심사를 통과하지 못함'.
 
@@ -17,7 +17,7 @@ description: "화면 녹화 영상 제출로 인한 앱스토어 심사 반려 �
 
 &nbsp; 
 
-<img src="/assets/asp/asp2.png">
+<img src="/assets/asp/asp2.webp" alt="스마트폰을 위에서 촬영하는 수직 촬영 거치대">
 <figcaption>이런 제품이다</figcaption>
 ​&nbsp;
 

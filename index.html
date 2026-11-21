@@ -38,17 +38,20 @@
   <link rel="alternate" type="application/rss+xml" title="HACO & KEBU Blog RSS" href="/rss.xml" />
   <link rel="alternate" type="application/rss+xml" title="하코케부 블로그 RSS" href="/ko/rss.xml" hreflang="ko" />
   <title>HACO&KEBU</title>
-  <meta name="description" content="Create small digital tools and toys" />
   <meta name="author" content="HACO & KEBU" />
 
-  <meta property="og:title" content="HACO & KEBU" />
-  <meta property="og:description" content="Create small digital tools and toys" />
-  <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://hacokebu.com/og-image.jpg" />
-  <meta property="og:url" content="https://hacokebu.com/" />
-
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:image" content="https://hacokebu.com/og-image.jpg" />
+  <!-- SEO tags: data-rh="true" lets react-helmet-async replace these instead of duplicating them.
+       scripts/generate-prerender-pages.ts rewrites them per route. -->
+  <meta data-rh="true" name="description" content="HACO &amp; KEBU makes small digital tools and toys: iOS apps, web services and browser extensions, with the stories behind how they were made." />
+  <meta data-rh="true" property="og:title" content="HACO&KEBU" />
+  <meta data-rh="true" property="og:description" content="Create small digital tools and toys" />
+  <meta data-rh="true" property="og:type" content="website" />
+  <meta data-rh="true" property="og:url" content="https://hacokebu.com/" />
+  <meta data-rh="true" property="og:image" content="https://hacokebu.com/og-image.jpg" />
+  <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+  <meta data-rh="true" name="twitter:title" content="HACO&KEBU" />
+  <meta data-rh="true" name="twitter:description" content="Create small digital tools and toys" />
+  <meta data-rh="true" name="twitter:image" content="https://hacokebu.com/og-image.jpg" />
 
   <!-- Naver Site Verification -->
   <meta name="naver-site-verification" content="1c804c9921ce984f738adb6eb4fce3414f3b9b9f" />
@@ -106,8 +109,6 @@
   </script>
   <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
-  <script defer
-    src="https://cdn.jsdelivr.net/gh/hiunicornstudio/unicornstudio.js@v2.0.0/dist/unicornStudio.umd.js"></script>
 </body>
 
 </html>

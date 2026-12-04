@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "minIntervalHours": 24,
+  "appCatalog": [
+    {
+      "id": "com.xbible.xbible",
+      "name": "Amen X"
+    },
+    {
+      "id": "com.hckb.sleepbible",
+      "name": "슬립 바이블",
+      "ios": "https://apps.apple.com/app/id6760937136"
+    },
+    {
+      "id": "com.hckb.breathe.breathe",
+      "name": "브레스 보이",
+      "ios": "https://apps.apple.com/app/id6774436081"
+    },
+    {
+      "id": "com.hckb.crocotooth",
+      "name": "두근두근 악어",
+      "ios": "https://apps.apple.com/app/id6760696705"
+    },
+    {
+      "id": "com.hckb.decibelmaster",
+      "name": "데시벨 마스터 X",
+      "ios": "https://apps.apple.com/app/id6760926108"
+    },
+    {
+      "id": "com.hckb.liedetector",
+      "name": "거짓말 탐지기 3.0",
+      "ios": "https://apps.apple.com/app/id6760927424"
+    },
+    {
+      "id": "com.hckb.momentlog",
+      "name": "모먼트 로그",
+      "ios": "https://apps.apple.com/app/id6760744698"
+    },
+    {
+      "id": "com.hckb.snapslot",
+      "name": "SNAP DOCK",
+      "ios": "https://apps.apple.com/app/id6764703914"
+    },
+    {
+      "id": "com.hckb.streakdial",
+      "name": "스트릭 다이얼",
+      "ios": "https://apps.apple.com/app/id6760454698"
+    },
+    {
+      "id": "com.hckb.tabledice3d",
+      "name": "Table Dice 3D",
+      "ios": "https://apps.apple.com/app/id6760736354"
+    },
+    {
+      "id": "com.hckb.smilecopybox",
+      "name": "스마일 카피 박스",
+      "ios": "https://apps.apple.com/app/id6760682006",
+      "android": "https://play.google.com/store/apps/details?id=com.hckb.smilecopybox"
+    }
+  ],
+  "campaigns": []
+}

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>홍보 배너 관리</title>
+<!--
+  hacokebu.com/promo/promo.json과 배너 이미지를 고치는 관리 페이지.
+  서버가 없어서(GitHub Pages) 저장은 GitHub API로 hckb-website 저장소에 직접 커밋한다.
+  토큰이 없으면 보기만 된다. 형식은 hacokebu-dev/promo_banner의 README "promo.json 형식"을 따른다.
+  이 파일은 사이트(React) 코드와 떨어져 있다. Vite가 public/을 그대로 복사한다.
+-->
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --line: #e3e5e9; --text: #16181c; --sub: #6b7280;
+    --accent: #3b5bdb; --accent-weak: #edf1ff; --danger: #d6336c; --ok: #2b8a3e; --warn: #e67700;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; }
+  button:hover:not(:disabled) { border-color: #c5c9d0; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+  button.danger { color: var(--danger); }
+  button.ghost { border-color: transparent; background: transparent; }
+  input[type=text], input[type=url], input[type=number], input[type=date], input[type=password], select, textarea {
+    width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-weak); border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 56px; }
+  .field { display: block; margin-bottom: 12px; }
+  .field > span, .field-title { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; font-weight: 600; }
+  .hint { font-size: 12px; color: var(--sub); margin-top: 3px; }
+  .row { display: flex; gap: 10px; }
+  .row > * { flex: 1; min-width: 0; }
+
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; margin: 0; }
+  header .spacer { flex: 1; }
+  .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f1f3f5; color: var(--sub); white-space: nowrap; }
+  .badge.on { background: #ebfbee; color: var(--ok); }
+  .badge.soon { background: #fff4e6; color: var(--warn); }
+  .badge.err { background: #fff0f6; color: var(--danger); }
+  .badge.dirty { background: #fff4e6; color: var(--warn); }
+
+  main { display: grid; grid-template-columns: 320px minmax(0, 1fr) 340px; gap: 16px; padding: 16px 20px 40px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  .card + .card { margin-top: 16px; }
+  .card h2 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .card h2 .spacer { flex: 1; }
+
+  .list { display: flex; flex-direction: column; gap: 8px; }
+  .item { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: #fff; text-align: left; width: 100%; }
+  .item.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-weak); }
+  .item .thumb { width: 66px; height: 44px; border-radius: 6px; background: #eef0f3 center/cover no-repeat; flex: none; }
+  .item .meta { min-width: 0; flex: 1; }
+  .item .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .item .sub { font-size: 12px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { color: var(--sub); text-align: center; padding: 20px 0; }
+
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+  .switch input { display: none; }
+  .switch i { width: 36px; height: 20px; border-radius: 10px; background: #ced4da; position: relative; transition: .15s; }
+  .switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .15s; }
+  .switch input:checked + i { background: var(--ok); }
+  .switch input:checked + i::after { left: 18px; }
+
+  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 4px 12px; }
+  .apps label { display: flex; gap: 6px; align-items: center; font-size: 13px; }
+  .apps label.self { color: var(--sub); }
+
+  .images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .drop { border: 1.5px dashed #c5c9d0; border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; position: relative; background: #fafbfc; }
+  .drop.over { border-color: var(--accent); background: var(--accent-weak); }
+  .drop img { display: block; width: 100%; border-radius: 6px; background: #eef0f3; }
+  .drop .ph { padding: 26px 0; color: var(--sub); font-size: 13px; }
+  .drop .info { font-size: 11px; color: var(--sub); margin-top: 4px; }
+  .drop .lang { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; padding: 1px 7px; border-radius: 6px; }
+  .drop .rm { position: absolute; top: 8px; right: 8px; padding: 2px 8px; font-size: 12px; }
+
+  .problems { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
+  .problems.err { background: #fff0f6; color: var(--danger); }
+  .problems.warn { background: #fff9db; color: #8f5b00; }
+  .problems ul { margin: 0; padding-left: 18px; }
+
+  .phone { width: 280px; height: 590px; margin: 0 auto; border-radius: 40px; border: 10px solid #1c1d21; position: relative; overflow: hidden; background: #f8f9fa; }
+  .phone.dark { background: #0b0c0e; }
+  .phone .app { padding: 48px 16px; }
+  .phone .app div { height: 14px; border-radius: 7px; background: #dee2e6; margin-bottom: 12px; }
+  .phone.dark .app div { background: #25272c; }
+  .phone .dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
+  .phone .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 20px 20px 0 0; padding: 8px 12px 26px; }
+  .phone.dark .sheet { background: #16181c; }
+  .phone .handle { width: 30px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.25); margin: 0 auto 10px; }
+  .phone.dark .handle { background: rgba(255,255,255,.25); }
+  .phone .banner { position: relative; border-radius: 11px; overflow: hidden; background: #e9ecef; }
+  .phone .banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .phone .banner .x { position: absolute; top: 9px; right: 9px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; font-size: 13px; }
+  .phone .nothing { position: absolute; left: 16px; right: 16px; bottom: 40px; text-align: center; color: var(--sub); font-size: 13px; }
+
+  .sim-result { margin-top: 10px; font-size: 13px; }
+  .sim-result ol { margin: 6px 0 0; padding-left: 20px; }
+  .muted { color: var(--sub); }
+  table.catalog { width: 100%; border-collapse: collapse; font-size: 13px; }
+  table.catalog td { padding: 4px 4px; vertical-align: top; }
+  table.catalog input { padding: 5px 7px; font-size: 12px; }
+  dialog { border: none; border-radius: 14px; padding: 20px; width: min(520px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  dialog::backdrop { background: rgba(0,0,0,.35); }
+  dialog h3 { margin: 0 0 12px; }
+  dialog ol { padding-left: 18px; margin: 0 0 12px; font-size: 13px; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1c1d21; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 20; max-width: 90vw; }
+  .toast.err { background: var(--danger); }
+  details summary { cursor: pointer; font-weight: 600; font-size: 13px; }
+  code { background: #f1f3f5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>홍보 배너 관리</h1>
+  <span id="dirty" class="badge dirty" hidden>저장 안 한 변경 있음</span>
+  <span class="spacer"></span>
+  <span id="conn" class="badge">보기 전용</span>
+  <button id="btnToken">GitHub 연결</button>
+  <button id="btnReload" title="저장소에서 다시 불러오기">새로고침</button>
+  <button id="btnSave" class="primary" disabled>저장하고 배포</button>
+</header>
+
+<main>
+  <section>
+    <div class="card">
+      <h2>배너 <span class="spacer"></span><button id="btnAdd">+ 새 배너</button></h2>
+      <div id="list" class="list"></div>
+    </div>
+    <div class="card">
+      <h2>공통 설정</h2>
+      <label class="field"><span>배너 사이 최소 간격(시간)</span>
+        <input id="interval" type="number" min="0" step="1">
+        <div class="hint">어떤 배너든 한 번 뜬 뒤 이 시간 동안은 다른 배너도 뜨지 않습니다.</div>
+      </label>
+    </div>
+    <div class="card">
+      <details id="catalogBox">
+        <summary>앱 목록 (<span id="catalogCount">0</span>)</summary>
+        <p class="hint">배너를 띄울 앱과 홍보할 앱을 고를 때 쓰는 목록입니다. 앱은 이 목록을 읽지 않습니다.</p>
+        <table class="catalog"><tbody id="catalog"></tbody></table>
+        <button id="btnAddApp" style="margin-top:8px">+ 앱 추가</button>
+      </details>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" id="editor"></div>
+  </section>
+
+  <section>
+    <div class="card">
+      <h2>미리보기 <span class="spacer"></span>
+        <select id="pvLang" style="width:auto"><option value="ko">한국어</option><option value="en">English</option></select>
+        <label class="switch" title="다크 모드"><input id="pvDark" type="checkbox"><i></i></label>
+      </h2>
+      <div id="phone" class="phone"></div>
+      <p class="hint" style="text-align:center">선택한 배너가 앱에서 뜨는 모양입니다.</p>
+    </div>
+    <div class="card">
+      <h2>앱에서 지금 뜨는 배너</h2>
+      <div class="row">
+        <select id="simApp"></select>
+        <select id="simPlatform" style="flex:0 0 96px"><option value="ios">iOS</option><option value="android">Android</option></select>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <input id="simDate" type="date">
+        <select id="simLang" style="flex:0 0 96px"><option value="ko">ko</option><option value="en">en</option></select>
+      </div>
+      <div id="simResult" class="sim-result"></div>
+      <p class="hint">기기마다 이미 본 횟수는 반영하지 않습니다. 같은 우선순위라면 덜 본 배너가 먼저 뜹니다.</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="tokenDialog">
+  <h3>GitHub 연결</h3>
+  <p class="hint" style="margin-top:0">저장하려면 <b>hckb-website</b> 저장소에 쓸 수 있는 토큰이 한 번 필요합니다.</p>
+  <ol>
+    <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub 토큰 만들기</a>를 엽니다 (Fine-grained token).</li>
+    <li>Resource owner: <code>hacokebu-dev</code>, Repository access: <b>Only select repositories</b> → <code>hckb-website</code></li>
+    <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
+    <li>만든 토큰을 아래에 붙여 넣습니다.</li>
+  </ol>
+  <label class="field"><span>토큰</span><input id="tokenInput" type="password" placeholder="github_pat_…" autocomplete="off"></label>
+  <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input id="tokenRemember" type="checkbox" checked> 이 브라우저에 기억하기</label>
+  <p class="hint">토큰은 이 브라우저에만 저장되고 GitHub 말고는 어디에도 보내지 않습니다. 공용 컴퓨터에서는 기억하지 마세요.</p>
+  <div class="row" style="margin-top:14px">
+    <button id="tokenForget" class="danger">연결 해제</button>
+    <span></span>
+    <button id="tokenCancel">취소</button>
+    <button id="tokenOk" class="primary">연결</button>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+
+// ───────── 설정 ─────────
+const OWNER = "hacokebu-dev";
+const REPO = "hckb-website";
+const BRANCH = "main";
+const MANIFEST_PATH = "public/promo/promo.json";
+const IMAGE_DIR = "public/promo/images";
+const SITE = "https://hacokebu.com";
+const PUBLIC_IMAGE_PREFIX = SITE + "/promo/images/";
+const RAW_PREFIX = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${IMAGE_DIR}/`;
+const TOKEN_KEY = "promoAdmin.token";
+const LANGS = [["ko", "한국어"], ["en", "English"]];
+const MAX_IMAGE_WIDTH = 1080;
+const MAX_IMAGE_BYTES = 200 * 1024;
+const DEFAULT_RATIO = 1.5;
+const DEFAULT_INTERVAL = 24;
+
+// ───────── 상태 ─────────
+let token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "";
+let canWrite = false;
+let model = null;        // { minIntervalHours, appCatalog: [...], campaigns: [...], extra: {...} }
+let savedJson = "";      // 마지막으로 불러온/저장한 promo.json 문자열(변경 여부 판단)
+let loadedSha = null;    // 불러온 promo.json의 blob sha(null이면 파일 없음). 저장 때 남이 바꿨는지 확인
+let selected = 0;
+const pending = new Map(); // 파일 이름 → { base64, objectUrl, bytes, width, height } (아직 커밋 안 한 이미지)
+const localPreview = new Map(); // 공개 주소 → objectUrl (방금 올려 아직 배포 전인 이미지)
+
+// ───────── 작은 도우미 ─────────
+const $ = (id) => document.getElementById(id);
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v == null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else if (k === "style") el.style.cssText = v;
+    else if (k in el && typeof v !== "string") el[k] = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) if (c != null && c !== false) el.append(c.nodeType ? c : String(c));
+  return el;
+}
+function toast(msg, isErr = false, ms = 3500) {
+  const t = h("div", { class: "toast" + (isErr ? " err" : "") }, msg);
+  document.body.append(t);
+  setTimeout(() => t.remove(), ms);
+}
+const today = () => { const d = new Date(); return ymd(d); };
+function ymd(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+function isHttps(s) { try { const u = new URL(s); return u.protocol === "https:" && !!u.hostname; } catch { return false; } }
+function isDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) && ymd(new Date(s + "T00:00:00")) === s; }
+function b64ToText(b64) { const bin = atob(b64.replace(/\s/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); }
+function kb(n) { return n < 1024 ? n + "B" : Math.round(n / 1024) + "KB"; }
+function appName(id) { return model.appCatalog.find((a) => a.id === id)?.name || id; }
+/** 미리보기에 쓸 이미지 주소. 배포 전 이미지는 이 브라우저의 사본, 그다음은 GitHub 원본(배포를 기다리지 않게). */
+function previewSrc(url) {
+  if (!url) return "";
+  if (localPreview.has(url)) return localPreview.get(url);
+  if (url.startsWith(PUBLIC_IMAGE_PREFIX)) return RAW_PREFIX + url.slice(PUBLIC_IMAGE_PREFIX.length);
+  return url;
+}
+
+// ───────── GitHub API ─────────
+async function gh(path, { method = "GET", body, auth = true } = {}) {
+  const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  if (auth && token) headers.Authorization = "Bearer " + token;
+  if (body) headers["Content-Type"] = "application/json";
+  const res = await fetch("https://api.github.com" + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
+  if (res.status === 404 && method === "GET") return null;
+  if (!res.ok) {
+    let msg = res.status + "";
+    try { msg += " " + (await res.json()).message; } catch {}
+    if (res.status === 401) msg = "토큰이 맞지 않거나 만료됐습니다. 다시 연결해 주세요.";
+    if (res.status === 403 && /rate limit/i.test(msg)) msg = "GitHub 요청 한도를 넘었습니다. 토큰을 연결하거나 잠시 뒤 다시 시도해 주세요.";
+    if (res.status === 403 && /Resource not accessible/i.test(msg)) msg = "토큰에 hckb-website 쓰기 권한(Contents: Read and write)이 없습니다.";
+    throw new Error(msg);
+  }
+  return res.status === 204 ? null : res.json();
+}
+const repoPath = (p) => `/repos/${OWNER}/${REPO}${p}`;
+
+async function checkToken() {
+  canWrite = false;
+  if (token) {
+    try {
+      const repo = await gh(repoPath(""));
+      canWrite = !!repo?.permissions?.push;
+      if (!canWrite) toast("이 토큰으로는 hckb-website에 쓸 수 없습니다. 권한을 확인해 주세요.", true, 6000);
+    } catch (e) { toast(e.message, true, 6000); }
+  }
+  $("conn").textContent = canWrite ? "GitHub 연결됨" : token ? "권한 없음" : "보기 전용";
+  $("conn").className = "badge" + (canWrite ? " on" : token ? " err" : "");
+  $("btnToken").textContent = token ? "연결 설정" : "GitHub 연결";
+  refreshHeader();
+}
+
+// ───────── promo.json ↔ 모델 ─────────
+const KNOWN_TOP = ["version", "minIntervalHours", "appCatalog", "campaigns"];
+const KNOWN_CAMPAIGN = ["id", "enabled", "title", "memo", "promotes", "image", "aspectRatio", "link", "apps", "excludeApps", "start", "end", "maxPerDay", "maxTotal", "priority"];
+
+function fromJson(j) {
+  const pick = (o, keys) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !keys.includes(k)));
+  const asMap = (v) => (typeof v === "string" ? { default: v } : v && typeof v === "object" ? { ...v } : {});
+  return {
+    minIntervalHours: Number.isInteger(j.minIntervalHours) ? j.minIntervalHours : DEFAULT_INTERVAL,
+    appCatalog: (Array.isArray(j.appCatalog) ? j.appCatalog : []).map((a) => ({ id: a.id || "", name: a.name || "", ios: a.ios || "", android: a.android || "" })),
+    campaigns: (Array.isArray(j.campaigns) ? j.campaigns : []).filter((c) => c && typeof c === "object").map((c) => ({
+      id: c.id || "",
+      enabled: c.enabled !== false,
+      title: c.title || "",
+      memo: c.memo || "",
+      promotes: c.promotes || "",
+      image: asMap(c.image),
+      aspectRatio: typeof c.aspectRatio === "number" ? c.aspectRatio : DEFAULT_RATIO,
+      link: asMap(c.link),
+      apps: Array.isArray(c.apps) ? [...c.apps] : ["*"],
+      excludeApps: Array.isArray(c.excludeApps) ? [...c.excludeApps] : [],
+      start: c.start || "",
+      end: c.end || "",
+      maxPerDay: Number.isInteger(c.maxPerDay) ? c.maxPerDay : 1,
+      maxTotal: Number.isInteger(c.maxTotal) ? c.maxTotal : null,
+      priority: Number.isInteger(c.priority) ? c.priority : 0,
+      extra: pick(c, KNOWN_CAMPAIGN), // 이 페이지가 모르는 필드는 그대로 보존
+    })),
+    extra: pick(j, KNOWN_TOP),
+  };
+}
+
+function toJsonText(m) {
+  const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== "" && v != null));
+  const out = {
+    version: 1,
+    minIntervalHours: m.minIntervalHours,
+    ...m.extra,
+    appCatalog: m.appCatalog.filter((a) => a.id.trim()).map((a) => clean({ id: a.id.trim(), name: a.name.trim(), ios: a.ios.trim(), android: a.android.trim() })),
+    campaigns: m.campaigns.map((c) => {
+      const o = { id: c.id.trim() };
+      if (!c.enabled) o.enabled = false;
+      if (c.title.trim()) o.title = c.title.trim();
+      if (c.promotes) o.promotes = c.promotes;
+      o.image = clean(Object.fromEntries(Object.entries(c.image).map(([k, v]) => [k, (v || "").trim()])));
+      o.aspectRatio = Math.round(c.aspectRatio * 1000) / 1000;
+      o.link = clean(Object.fromEntries(Object.entries(c.link).map(([k, v]) => [k, (v || "").trim()])));
+      o.apps = c.apps.length ? c.apps : ["*"];
+      if (c.excludeApps.length) o.excludeApps = c.excludeApps;
+      if (c.start) o.start = c.start;
+      if (c.end) o.end = c.end;
+      o.maxPerDay = c.maxPerDay;
+      if (c.maxTotal) o.maxTotal = c.maxTotal;
+      o.priority = c.priority;
+      if (c.memo.trim()) o.memo = c.memo.trim();
+      return { ...o, ...c.extra };
+    }),
+  };
+  return JSON.stringify(out, null, 2) + "\n";
+}
+
+// ───────── 검사 (promo_banner 패키지와 같은 규칙) ─────────
+function problemsOf(c, all) {
+  const errors = [], warnings = [];
+  const id = c.id.trim();
+  if (!id) errors.push("ID가 비어 있습니다.");
+  else if (!/^[a-z0-9][a-z0-9._-]*$/.test(id)) errors.push("ID는 영어 소문자·숫자·- _ . 만 쓸 수 있습니다.");
+  else if (all.filter((o) => o.id.trim() === id).length > 1) errors.push("같은 ID의 배너가 또 있습니다.");
+  const images = Object.entries(c.image).filter(([, v]) => v);
+  if (!images.length) errors.push("배너 이미지가 하나도 없습니다.");
+  for (const [k, v] of images) if (!isHttps(v)) errors.push(`이미지(${k}) 주소가 https가 아닙니다.`);
+  const links = Object.entries(c.link).filter(([, v]) => v && v.trim());
+  if (!links.length) errors.push("탭했을 때 열 링크가 하나도 없습니다.");
+  for (const [k, v] of links) if (!isHttps(v.trim())) errors.push(`링크(${k})가 https 주소가 아닙니다.`);
+  if (c.start && !isDate(c.start)) errors.push("시작일 형식이 잘못됐습니다.");
+  if (c.end && !isDate(c.end)) errors.push("종료일 형식이 잘못됐습니다.");
+  if (c.start && c.end && c.end < c.start) errors.push("종료일이 시작일보다 앞입니다.");
+  if (!(c.maxPerDay >= 1)) errors.push("하루 최대 노출은 1 이상이어야 합니다.");
+
+  if (images.length && !c.image.ko) warnings.push("한국어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
+  if (images.length && !c.image.en) warnings.push("영어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
+  if (!c.link.ios && !c.link.default) warnings.push("iOS 링크와 웹 링크가 모두 없어 아이폰에는 뜨지 않습니다.");
+  if (!c.link.android && !c.link.default) warnings.push("Android 링크와 웹 링크가 모두 없어 안드로이드에는 뜨지 않습니다.");
+  if (c.promotes && !c.excludeApps.includes(c.promotes)) warnings.push(`홍보하는 앱(${appName(c.promotes)}) 자신에게도 뜹니다.`);
+  if (!c.apps.includes("*") && !c.apps.length) warnings.push("띄울 앱이 선택되지 않았습니다.");
+  if (c.end && c.end < today()) warnings.push("종료일이 지나 더는 뜨지 않습니다.");
+  for (const [k, v] of images) { const p = pending.get(fileOf(v)); if (p && p.bytes > MAX_IMAGE_BYTES) warnings.push(`이미지(${k})가 ${kb(p.bytes)}로 큽니다(권장 200KB 이하).`); }
+  return { errors, warnings };
+}
+const fileOf = (url) => (url && url.startsWith(PUBLIC_IMAGE_PREFIX) ? url.slice(PUBLIC_IMAGE_PREFIX.length) : null);
+
+function statusOf(c) {
+  const p = problemsOf(c, model.campaigns);
+  if (p.errors.length) return ["오류", "err"];
+  if (!c.enabled) return ["꺼짐", ""];
+  const t = today();
+  if (c.end && c.end < t) return ["종료", ""];
+  if (c.start && c.start > t) return [`예정 ${c.start.slice(5).replace("-", "/")}`, "soon"];
+  return ["진행 중", "on"];
+}
+
+// ───────── 앱에서 무엇이 뜨나 (selector.dart와 같은 순서) ─────────
+function simulate(appId, platform, lang, date) {
+  return model.campaigns
+    .map((c, i) => ({ c, i }))
+    .filter(({ c }) => !problemsOf(c, model.campaigns).errors.length)
+    .filter(({ c }) => c.enabled)
+    .filter(({ c }) => !c.excludeApps.includes(appId) && (c.apps.includes("*") || c.apps.includes(appId)))
+    .filter(({ c }) => (!c.start || date >= c.start) && (!c.end || date <= c.end))
+    .filter(({ c }) => c.link[platform] || c.link.default)
+    .sort((a, b) => b.c.priority - a.c.priority || a.i - b.i)
+    .map(({ c }) => ({ c, image: c.image[lang] || c.image.default || Object.values(c.image).find(Boolean), link: c.link[platform] || c.link.default }));
+}
+
+// ───────── 이미지 올리기 ─────────
+function loadImage(src) {
+  return new Promise((ok, fail) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => fail(new Error("이미지를 읽을 수 없습니다.")); im.src = src; });
+}
+function blobToBase64(blob) {
+  return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
+}
+/** 1080px보다 넓거나 200KB보다 크면 줄여서 webp(안 되면 jpg)로 바꾼다. 그 밖에는 원본 그대로. */
+async function prepareImage(file) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error("png, jpg, webp 이미지만 올릴 수 있습니다.");
+  const url = URL.createObjectURL(file);
+  const im = await loadImage(url);
+  URL.revokeObjectURL(url);
+  let blob = file, width = im.naturalWidth, height = im.naturalHeight;
+  if (width > MAX_IMAGE_WIDTH || file.size > MAX_IMAGE_BYTES) {
+    const scale = Math.min(1, MAX_IMAGE_WIDTH / width);
+    width = Math.round(width * scale); height = Math.round(height * scale);
+    const canvas = Object.assign(document.createElement("canvas"), { width, height });
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, width, height); // jpg로 갈 때 투명 부분이 검게 되지 않게
+    ctx.drawImage(im, 0, 0, width, height);
+    const encode = (type, q) => new Promise((ok) => canvas.toBlob(ok, type, q));
+    let out = await encode("image/webp", 0.86);
+    if (!out || out.type !== "image/webp") out = await encode("image/jpeg", 0.88);
+    if (out && (out.size < file.size * 1.05 || width !== im.naturalWidth)) blob = out;
+  }
+  const ext = { "image/webp": "webp", "image/png": "png", "image/jpeg": "jpg" }[blob.type];
+  return { blob, ext, width, height, bytes: blob.size, base64: await blobToBase64(blob), objectUrl: URL.createObjectURL(blob) };
+}
+
+async function addImage(c, lang, file) {
+  try {
+    if (!c.id.trim()) throw new Error("이미지를 올리기 전에 ID를 먼저 정해 주세요.");
+    const img = await prepareImage(file);
+    const stamp = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
+    // 이름에 시각을 넣어 바꿀 때마다 새 주소가 되게 한다(앱·CDN이 옛 이미지를 계속 보여 주지 않게).
+    const name = `${c.id.trim()}_${lang}_${stamp}.${img.ext}`;
+    pending.set(name, img);
+    const url = PUBLIC_IMAGE_PREFIX + name;
+    localPreview.set(url, img.objectUrl);
+    c.image[lang] = url;
+    const ratio = img.width / img.height;
+    const others = Object.entries(c.image).filter(([k, v]) => k !== lang && v);
+    if (!others.length) c.aspectRatio = Math.round(ratio * 1000) / 1000;
+    else if (Math.abs(ratio - c.aspectRatio) > 0.02) toast(`이 이미지 비율(${ratio.toFixed(2)})이 다른 언어 이미지(${c.aspectRatio})와 다릅니다. 앱에서는 ${c.aspectRatio} 비율로 잘려 보입니다.`, true, 7000);
+    if (img.bytes > MAX_IMAGE_BYTES) toast(`줄였는데도 ${kb(img.bytes)}입니다. 더 단순한 이미지를 권장합니다.`, true);
+    renderAll();
+  } catch (e) { toast(e.message, true); }
+}
+
+// ───────── 화면 그리기 ─────────
+function renderAll() { renderList(); renderEditor(); renderCatalog(); renderPreview(); renderSim(); refreshHeader(); }
+
+function refreshHeader() {
+  if (!model) return;
+  const dirty = toJsonText(model) !== savedJson || pending.size > 0;
+  $("dirty").hidden = !dirty;
+  const hasErrors = model.campaigns.some((c) => problemsOf(c, model.campaigns).errors.length);
+  $("btnSave").disabled = !dirty || !canWrite || hasErrors;
+  $("btnSave").title = !canWrite ? "GitHub를 연결해야 저장할 수 있습니다." : hasErrors ? "오류가 있는 배너를 먼저 고쳐 주세요." : "";
+  $("interval").value = model.minIntervalHours;
+}
+
+function renderList() {
+  const list = $("list"); list.replaceChildren();
+  if (!model.campaigns.length) list.append(h("div", { class: "empty" }, "아직 배너가 없습니다."));
+  model.campaigns.forEach((c, i) => {
+    const [label, cls] = statusOf(c);
+    const img = c.image.ko || c.image.en || Object.values(c.image).find(Boolean);
+    const targets = c.apps.includes("*") ? "모든 앱" : c.apps.map(appName).join(", ") || "선택 없음";
+    list.append(h("button", { class: "item" + (i === selected ? " sel" : ""), onclick: () => { selected = i; renderAll(); } },
+      h("div", { class: "thumb", style: img ? `background-image:url("${previewSrc(img)}")` : "" }),
+      h("div", { class: "meta" },
+        h("div", { class: "name" }, c.title || c.id || "(이름 없음)"),
+        h("div", { class: "sub" }, `${targets} · ${c.start || "지금"} ~ ${c.end || "계속"}`)),
+      h("span", { class: "badge " + cls }, label)));
+  });
+}
+
+function setAndRefresh(fn, full = false) { return (e) => { fn(e); if (full) renderAll(); else { renderList(); renderPreview(); renderSim(); refreshHeader(); renderProblems(); } }; }
+
+let problemsBox = null;
+function renderProblems() {
+  const c = model.campaigns[selected];
+  if (!problemsBox || !c) return;
+  const { errors, warnings } = problemsOf(c, model.campaigns);
+  problemsBox.replaceChildren(
+    errors.length ? h("div", { class: "problems err" }, h("b", {}, "저장하기 전에 고쳐야 할 것"), h("ul", {}, errors.map((t) => h("li", {}, t)))) : "",
+    warnings.length ? h("div", { class: "problems warn" }, h("b", {}, "확인해 볼 것"), h("ul", {}, warnings.map((t) => h("li", {}, t)))) : "");
+}
+
+function renderEditor() {
+  const box = $("editor"); box.replaceChildren();
+  const c = model.campaigns[selected];
+  if (!c) { box.append(h("div", { class: "empty" }, "왼쪽에서 배너를 고르거나 새 배너를 만드세요.")); problemsBox = null; return; }
+  const input = (attrs, get, set, full) => { const el = h("input", attrs); el.value = get() ?? ""; el.addEventListener("input", setAndRefresh(() => set(el.value), false)); if (full) el.addEventListener("change", () => renderAll()); return el; };
+  const num = (get, set, attrs = {}) => { const el = h("input", { type: "number", step: "1", ...attrs }); el.value = get() ?? ""; el.addEventListener("input", setAndRefresh(() => set(el.value === "" ? null : parseInt(el.value, 10)))); return el; };
+
+  problemsBox = h("div");
+  const enabled = h("input", { type: "checkbox", checked: c.enabled, onchange: setAndRefresh((e) => (c.enabled = e.target.checked)) });
+
+  // 홍보할 앱: 고르면 링크를 채우고 그 앱 자신은 제외한다.
+  const promotes = h("select", {}, h("option", { value: "" }, "— 직접 입력 —"), model.appCatalog.filter((a) => a.id).map((a) => h("option", { value: a.id }, a.name || a.id)));
+  promotes.value = c.promotes;
+  promotes.addEventListener("change", () => {
+    const prev = c.promotes;
+    c.promotes = promotes.value;
+    const a = model.appCatalog.find((x) => x.id === c.promotes);
+    if (a) {
+      if (a.ios) c.link.ios = a.ios;
+      if (a.android) c.link.android = a.android;
+      if (prev && prev !== a.id) c.excludeApps = c.excludeApps.filter((x) => x !== prev);
+      if (!c.excludeApps.includes(a.id)) c.excludeApps.push(a.id);
+      c.apps = c.apps.filter((x) => x !== a.id);
+      if (!c.apps.length) c.apps = ["*"];
+      if (!c.title) c.title = `${a.name} 홍보`;
+    }
+    renderAll();
+  });
+
+  // 띄울 앱
+  const allApps = h("input", { type: "checkbox", checked: c.apps.includes("*"), onchange: (e) => { c.apps = e.target.checked ? ["*"] : []; renderAll(); } });
+  const appChecks = h("div", { class: "apps" }, model.appCatalog.filter((a) => a.id).map((a) => {
+    const self = a.id === c.promotes;
+    const on = self ? false : c.apps.includes("*") ? !c.excludeApps.includes(a.id) : c.apps.includes(a.id) && !c.excludeApps.includes(a.id);
+    const cb = h("input", { type: "checkbox", checked: on, disabled: self, onchange: (e) => {
+      if (c.apps.includes("*")) {
+        c.excludeApps = e.target.checked ? c.excludeApps.filter((x) => x !== a.id) : [...new Set([...c.excludeApps, a.id])];
+      } else {
+        c.apps = e.target.checked ? [...new Set([...c.apps, a.id])] : c.apps.filter((x) => x !== a.id);
+        if (e.target.checked) c.excludeApps = c.excludeApps.filter((x) => x !== a.id);
+      }
+      renderAll();
+    } });
+    return h("label", { class: self ? "self" : "", title: a.id }, cb, a.name || a.id, self ? " (홍보 대상)" : "");
+  }));
+  const unknownTargets = [...c.apps, ...c.excludeApps].filter((x) => x !== "*" && !model.appCatalog.some((a) => a.id === x));
+
+  // 이미지
+  const images = h("div", { class: "images" }, LANGS.map(([lang, name]) => {
+    const url = c.image[lang];
+    const file = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp", hidden: true, onchange: (e) => e.target.files[0] && addImage(c, lang, e.target.files[0]) });
+    const p = pending.get(fileOf(url));
+    const drop = h("div", { class: "drop", onclick: (e) => { if (!e.target.closest(".rm")) file.click(); } },
+      h("span", { class: "lang" }, name),
+      url ? h("img", { src: previewSrc(url), alt: "", style: `aspect-ratio:${c.aspectRatio}; object-fit:cover` }) : h("div", { class: "ph" }, "이미지를 끌어다 놓거나 눌러서 고르기"),
+      url ? h("button", { class: "rm", onclick: () => { delete c.image[lang]; renderAll(); } }, "빼기") : "",
+      h("div", { class: "info" }, p ? `${p.width}×${p.height} · ${kb(p.bytes)} · 저장 전` : url ? (fileOf(url) || url) : "1080×720 권장"),
+      file);
+    drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
+    drop.addEventListener("dragleave", () => drop.classList.remove("over"));
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) addImage(c, lang, f); });
+    return drop;
+  }));
+
+  box.append(
+    h("h2", {}, c.title || c.id || "새 배너", h("span", { class: "spacer" }),
+      h("label", { class: "switch" }, enabled, h("i"), "켜기")),
+    problemsBox,
+    h("div", { class: "row" },
+      h("label", { class: "field" }, h("span", {}, "이름 (관리용)"), input({ type: "text", placeholder: "예: 슬립 바이블 연말 홍보" }, () => c.title, (v) => (c.title = v))),
+      h("label", { class: "field" }, h("span", {}, "ID"), input({ type: "text", placeholder: "sleepbible-2026-12" }, () => c.id, (v) => (c.id = v.trim().toLowerCase()), true),
+        h("div", { class: "hint" }, "노출 횟수를 이 이름으로 셉니다. 바꾸면 새 배너로 취급합니다."))),
+    h("label", { class: "field" }, h("span", {}, "홍보할 앱"), promotes,
+      h("div", { class: "hint" }, "고르면 스토어 링크를 채우고, 그 앱 자신에게는 띄우지 않습니다.")),
+    h("div", { class: "field" }, h("span", { class: "field-title" }, "배너 이미지"), images,
+      h("div", { class: "hint" }, `가로:세로 ${c.aspectRatio} · 1080px보다 크면 자동으로 줄입니다 · 오른쪽 위 모서리는 닫기 버튼이 가립니다.`)),
+    h("div", { class: "field-title" }, "누르면 열 링크"),
+    h("div", { class: "row" },
+      h("label", { class: "field" }, h("span", {}, "iOS (앱스토어)"), input({ type: "url", placeholder: "https://apps.apple.com/app/id…" }, () => c.link.ios, (v) => (c.link.ios = v))),
+      h("label", { class: "field" }, h("span", {}, "Android (플레이스토어)"), input({ type: "url", placeholder: "https://play.google.com/store/apps/details?id=…" }, () => c.link.android, (v) => (c.link.android = v)))),
+    h("label", { class: "field" }, h("span", {}, "그 밖 (웹페이지)"), input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => c.link.default, (v) => (c.link.default = v)),
+      h("div", { class: "hint" }, "iOS·Android 링크가 없는 기기에서 엽니다.")),
+    h("div", { class: "field" }, h("span", { class: "field-title" }, "띄울 앱"),
+      h("label", { style: "display:flex;gap:6px;align-items:center;margin-bottom:6px;font-size:13px" }, allApps, "모든 앱 (새로 추가되는 앱 포함)"),
+      appChecks,
+      unknownTargets.length ? h("div", { class: "hint" }, "목록에 없는 앱 ID: " + unknownTargets.join(", ")) : ""),
+    h("div", { class: "row" },
+      h("label", { class: "field" }, h("span", {}, "시작일"), input({ type: "date" }, () => c.start, (v) => (c.start = v)), h("div", { class: "hint" }, "비우면 바로")),
+      h("label", { class: "field" }, h("span", {}, "종료일 (그날 포함)"), input({ type: "date" }, () => c.end, (v) => (c.end = v)), h("div", { class: "hint" }, "비우면 계속"))),
+    h("div", { class: "row" },
+      h("label", { class: "field" }, h("span", {}, "하루 최대 노출"), num(() => c.maxPerDay, (v) => (c.maxPerDay = v), { min: "1" })),
+      h("label", { class: "field" }, h("span", {}, "기기당 총 노출"), num(() => c.maxTotal, (v) => (c.maxTotal = v && v > 0 ? v : null), { min: "0", placeholder: "제한 없음" })),
+      h("label", { class: "field" }, h("span", {}, "우선순위"), num(() => c.priority, (v) => (c.priority = v ?? 0)), h("div", { class: "hint" }, "클수록 먼저"))),
+    h("label", { class: "field" }, h("span", {}, "메모 (관리용)"), (() => { const t = h("textarea", {}); t.value = c.memo; t.addEventListener("input", setAndRefresh(() => (c.memo = t.value))); return t; })()),
+    h("div", { class: "row", style: "margin-top:8px" },
+      h("button", { onclick: () => duplicate(c) }, "복제"),
+      h("span"),
+      h("button", { class: "danger", onclick: () => remove(selected) }, "배너 삭제")),
+  );
+  renderProblems();
+}
+
+function renderCatalog() {
+  $("catalogCount").textContent = model.appCatalog.length;
+  const body = $("catalog"); body.replaceChildren();
+  model.appCatalog.forEach((a, i) => {
+    const f = (key, ph) => { const el = h("input", { type: "text", placeholder: ph }); el.value = a[key]; el.addEventListener("input", setAndRefresh(() => (a[key] = el.value))); el.addEventListener("change", () => renderAll()); return el; };
+    body.append(
+      h("tr", {}, h("td", {}, f("name", "앱 이름")), h("td", {}, f("id", "번들 ID")),
+        h("td", { rowspan: 2, style: "width:1%;vertical-align:middle" }, h("button", { class: "ghost danger", title: "목록에서 빼기", onclick: () => { model.appCatalog.splice(i, 1); renderAll(); } }, "✕"))),
+      h("tr", {}, h("td", {}, f("ios", "앱스토어 링크")), h("td", { style: "padding-bottom:10px" }, f("android", "플레이스토어 링크"))));
+  });
+}
+
+function renderPreview() {
+  const phone = $("phone");
+  phone.className = "phone" + ($("pvDark").checked ? " dark" : "");
+  const c = model.campaigns[selected];
+  const lang = $("pvLang").value;
+  const img = c && (c.image[lang] || c.image.default || Object.values(c.image).find(Boolean));
+  phone.replaceChildren(h("div", { class: "app" }, h("div", { style: "width:60%" }), h("div"), h("div", { style: "width:80%" }), h("div"), h("div", { style: "width:40%" })));
+  if (!img) { phone.append(h("div", { class: "nothing" }, c ? "이미지를 올리면 여기에 보입니다." : "")); return; }
+  phone.append(h("div", { class: "dim" }), h("div", { class: "sheet" }, h("div", { class: "handle" }),
+    h("div", { class: "banner", style: `aspect-ratio:${c.aspectRatio}` }, h("img", { src: previewSrc(img), alt: "" }), h("div", { class: "x" }, "✕"))));
+}
+
+function renderSim() {
+  const sel = $("simApp"), prev = sel.value;
+  sel.replaceChildren(...model.appCatalog.filter((a) => a.id).map((a) => h("option", { value: a.id }, a.name || a.id)));
+  if (prev && model.appCatalog.some((a) => a.id === prev)) sel.value = prev;
+  if (!$("simDate").value) $("simDate").value = today();
+  const out = $("simResult"); out.replaceChildren();
+  if (!sel.value) { out.append(h("span", { class: "muted" }, "앱 목록에 앱을 추가하세요.")); return; }
+  const r = simulate(sel.value, $("simPlatform").value, $("simLang").value, $("simDate").value);
+  if (!r.length) { out.append(h("span", { class: "muted" }, "이 조건에서는 아무 배너도 뜨지 않습니다.")); return; }
+  out.append(h("b", {}, "처음 켜면: ", r[0].c.title || r[0].c.id),
+    h("div", { class: "muted", style: "word-break:break-all" }, "누르면 → " + r[0].link),
+    r.length > 1 ? h("ol", { start: 2 }, r.slice(1).map((x) => h("li", {}, x.c.title || x.c.id))) : "",
+    r.length > 1 ? h("div", { class: "hint" }, "앞 배너를 오늘 다 보면 다음 배너가 뜹니다(간격 규칙은 따름).") : "");
+}
+
+// ───────── 동작 ─────────
+function newCampaign() {
+  const base = `promo-${today().replace(/-/g, "")}`;
+  let id = base, n = 2;
+  while (model.campaigns.some((c) => c.id === id)) id = `${base}-${n++}`;
+  return { id, enabled: true, title: "", memo: "", promotes: "", image: {}, aspectRatio: DEFAULT_RATIO, link: {}, apps: ["*"], excludeApps: [], start: "", end: "", maxPerDay: 1, maxTotal: null, priority: 0, extra: {} };
+}
+function duplicate(c) {
+  const copy = JSON.parse(JSON.stringify(c));
+  copy.id = newCampaign().id; copy.title = (c.title || c.id) + " 복사본"; copy.enabled = false;
+  model.campaigns.splice(selected + 1, 0, copy); selected++; renderAll();
+  toast("복제했습니다. 복사본은 꺼진 상태입니다.");
+}
+function remove(i) {
+  const c = model.campaigns[i];
+  if (!confirm(`'${c.title || c.id}' 배너를 지울까요?\n저장해야 실제로 반영됩니다. 잠시 끄려면 삭제 대신 '켜기'를 끄세요.`)) return;
+  model.campaigns.splice(i, 1); selected = Math.max(0, Math.min(selected, model.campaigns.length - 1)); renderAll();
+}
+
+async function load() {
+  $("btnReload").disabled = true;
+  try {
+    // 배포를 기다리지 않도록 사이트가 아닌 저장소에서 바로 읽는다.
+    const file = await gh(repoPath(`/contents/${MANIFEST_PATH}?ref=${BRANCH}`));
+    let json = { version: 1, minIntervalHours: DEFAULT_INTERVAL, appCatalog: [], campaigns: [] };
+    if (file) json = JSON.parse(b64ToText(file.content));
+    loadedSha = file ? file.sha : null;
+    model = fromJson(json);
+    savedJson = file ? toJsonText(model) : "";
+    pending.clear();
+    selected = Math.min(selected, Math.max(0, model.campaigns.length - 1));
+    renderAll();
+  } catch (e) {
+    toast("불러오지 못했습니다: " + e.message, true, 8000);
+  } finally { $("btnReload").disabled = false; }
+}
+
+async function save() {
+  const btn = $("btnSave");
+  btn.disabled = true; btn.textContent = "저장 중…";
+  try {
+    const text = toJsonText(model);
+    // 1. 그사이 다른 곳(다른 브라우저, 직접 push)에서 promo.json이 바뀌었으면 멈춘다.
+    const ref = await gh(repoPath(`/git/ref/heads/${BRANCH}`));
+    const head = ref.object.sha;
+    const current = await gh(repoPath(`/contents/${MANIFEST_PATH}?ref=${head}`));
+    if ((current?.sha || null) !== loadedSha) throw new Error("그사이 다른 곳에서 promo.json이 바뀌었습니다. '새로고침'으로 다시 불러온 뒤 고쳐 주세요. (지금 고친 내용은 사라집니다)");
+    const commit = await gh(repoPath(`/git/commits/${head}`));
+
+    // 2. 새 이미지와 promo.json을 한 커밋으로 올린다(배포가 한 번만 돌게).
+    const used = new Set(model.campaigns.flatMap((c) => Object.values(c.image).map(fileOf).filter(Boolean)));
+    const tree = [];
+    for (const [name, img] of pending) {
+      if (!used.has(name)) continue; // 올렸다가 다시 뺀 이미지
+      const blob = await gh(repoPath("/git/blobs"), { method: "POST", body: { content: img.base64, encoding: "base64" } });
+      tree.push({ path: `${IMAGE_DIR}/${name}`, mode: "100644", type: "blob", sha: blob.sha });
+    }
+    // 3. 더는 어느 배너도 쓰지 않는 이미지는 지운다(이전 promo.json이 쓰던 것만).
+    const before = savedJson ? fromJson(JSON.parse(savedJson)) : { campaigns: [] };
+    const removed = new Set(before.campaigns.flatMap((c) => Object.values(c.image).map(fileOf).filter(Boolean)).filter((n) => !used.has(n)));
+    for (const name of removed) tree.push({ path: `${IMAGE_DIR}/${name}`, mode: "100644", type: "blob", sha: null });
+    tree.push({ path: MANIFEST_PATH, mode: "100644", type: "blob", content: text });
+
+    const newTree = await gh(repoPath("/git/trees"), { method: "POST", body: { base_tree: commit.tree.sha, tree } });
+    const names = model.campaigns.filter((c) => c.enabled).map((c) => c.title || c.id);
+    const message = `promo: 홍보 배너 갱신 (켜진 배너 ${names.length}개)\n\n${names.map((n) => "- " + n).join("\n")}\n\n관리 페이지(/promo/admin/)에서 저장함`;
+    const newCommit = await gh(repoPath("/git/commits"), { method: "POST", body: { message, tree: newTree.sha, parents: [head] } });
+    await gh(repoPath(`/git/refs/heads/${BRANCH}`), { method: "PATCH", body: { sha: newCommit.sha, force: false } });
+
+    pending.clear();
+    await load();
+    toast("저장했습니다. 1~2분 뒤 사이트에 배포되고, 앱에는 늦어도 10분 안에 반영됩니다.", false, 7000);
+  } catch (e) {
+    toast("저장하지 못했습니다: " + e.message, true, 9000);
+  } finally {
+    btn.textContent = "저장하고 배포";
+    refreshHeader();
+  }
+}
+
+// ───────── 연결 ─────────
+$("btnAdd").onclick = () => { model.campaigns.unshift(newCampaign()); selected = 0; renderAll(); };
+$("btnAddApp").onclick = () => { model.appCatalog.push({ id: "", name: "", ios: "", android: "" }); renderAll(); $("catalogBox").open = true; };
+$("btnSave").onclick = save;
+$("btnReload").onclick = () => {
+  if (!$("dirty").hidden && !confirm("저장하지 않은 변경이 사라집니다. 다시 불러올까요?")) return;
+  load();
+};
+$("interval").oninput = setAndRefresh(() => { const v = parseInt($("interval").value, 10); model.minIntervalHours = Number.isInteger(v) && v >= 0 ? v : DEFAULT_INTERVAL; });
+for (const id of ["pvLang", "pvDark"]) $(id).onchange = renderPreview;
+for (const id of ["simApp", "simPlatform", "simLang", "simDate"]) $(id).onchange = renderSim;
+$("btnToken").onclick = () => { $("tokenInput").value = token; $("tokenDialog").showModal(); };
+$("tokenCancel").onclick = () => $("tokenDialog").close();
+$("tokenOk").onclick = async () => {
+  token = $("tokenInput").value.trim();
+  localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+  if (token) ($("tokenRemember").checked ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
+  $("tokenDialog").close();
+  await checkToken();
+  if (canWrite) toast("연결했습니다.");
+};
+$("tokenForget").onclick = async () => {
+  token = ""; localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+  $("tokenDialog").close(); await checkToken(); toast("연결을 해제했습니다.");
+};
+window.addEventListener("beforeunload", (e) => { if (model && !$("dirty").hidden) { e.preventDefault(); e.returnValue = ""; } });
+
+checkToken().then(load);
+</script>
+</body>
+</html>

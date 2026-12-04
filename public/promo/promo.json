@@ -4,7 +4,8 @@
   "appCatalog": [
     {
       "id": "com.xbible.xbible",
-      "name": "Amen X"
+      "name": "Amen X",
+      "ios": "6838712440"
     },
     {
       "id": "com.hckb.sleepbible",

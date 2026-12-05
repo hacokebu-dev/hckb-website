@@ -1,0 +1,91 @@
+{
+  "version": 2,
+  "placements": {
+    "com.hckb.sleepbible": "promo-20261206"
+  },
+  "banners": [
+    {
+      "id": "promo-20261206",
+      "title": "Amen X 홍보",
+      "promotes": "com.xbible.xbible",
+      "image": {
+        "en": "https://hacokebu.com/promo/images/promo-20261206_en_20261205225213.webp",
+        "ko": "https://hacokebu.com/promo/images/promo-20261206_ko_20261205225408.webp"
+      },
+      "aspectRatio": 1.5,
+      "link": {
+        "ios": "https://apps.apple.com/app/id6838712440"
+      },
+      "dismissButton": "week"
+    }
+  ],
+  "appCatalog": [
+    {
+      "id": "com.xbible.xbible",
+      "name": "Amen X",
+      "ios": "https://apps.apple.com/app/id6838712440",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e8/e1/2e/e8e12e68-c60e-f3f2-064a-6925a5aa9241/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.sleepbible",
+      "name": "슬립 바이블",
+      "ios": "https://apps.apple.com/app/id6760937136",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/fa/2c/2cfa2cfc-70da-8598-712d-cc9fb769926b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.breathe.breathe",
+      "name": "브레스 보이",
+      "ios": "https://apps.apple.com/app/id6774436081",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ae/b0/8d/aeb08d76-69a3-9412-e993-abc559282991/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.crocotooth",
+      "name": "두근두근 악어",
+      "ios": "https://apps.apple.com/app/id6760696705",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e7/8a/86/e78a86f0-42be-c867-22f5-18df516ba20d/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.decibelmaster",
+      "name": "데시벨 마스터 X",
+      "ios": "https://apps.apple.com/app/id6760926108",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/6b/c0/f3/6bc0f36d-fe2f-d28e-e017-ffc438e2736a/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.liedetector",
+      "name": "거짓말 탐지기 3.0",
+      "ios": "https://apps.apple.com/app/id6760927424",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/87/31/69/87316961-77ad-339d-d4aa-b0661682eb17/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.momentlog",
+      "name": "모먼트 로그",
+      "ios": "https://apps.apple.com/app/id6760744698",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/91/5c/e9/915ce937-57f6-40d7-6905-dbd56fc8c340/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.snapslot",
+      "name": "SNAP DOCK",
+      "ios": "https://apps.apple.com/app/id6764703914",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7c/7b/00/7c7b0017-95b8-a531-e9c4-7e7ecfc07f5e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.streakdial",
+      "name": "스트릭 다이얼",
+      "ios": "https://apps.apple.com/app/id6760454698",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/1b/3a/e5/1b3ae500-c94c-e842-952c-ac0766056616/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.tabledice3d",
+      "name": "Table Dice 3D",
+      "ios": "https://apps.apple.com/app/id6760736354",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/fe/67/0c/fe670cb7-7668-fed5-64dd-52ed545d6053/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.smile-copy-box",
+      "name": "스마일 카피 박스",
+      "ios": "https://apps.apple.com/app/id6760682006",
+      "android": "https://play.google.com/store/apps/details?id=com.hckb.smilecopybox",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bb/b1/72/bbb172c6-978d-11f4-af64-8d9a0311e1a4/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    }
+  ]
+}

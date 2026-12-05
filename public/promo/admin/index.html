@@ -93,13 +93,16 @@
   .phone .app div { height: 14px; border-radius: 7px; background: #dee2e6; margin-bottom: 12px; }
   .phone.dark .app div { background: #25272c; }
   .phone .dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
-  .phone .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 20px 20px 0 0; padding: 8px 12px 26px; }
+  .phone .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 20px 20px 0 0; overflow: hidden; padding-bottom: 18px; }
+  .phone .sheet.has-actions { padding-bottom: 0; }
   .phone.dark .sheet { background: #16181c; }
-  .phone .handle { width: 30px; height: 4px; border-radius: 2px; background: rgba(0,0,0,.25); margin: 0 auto 10px; }
-  .phone.dark .handle { background: rgba(255,255,255,.25); }
-  .phone .banner { position: relative; border-radius: 11px; overflow: hidden; background: #e9ecef; }
+  .phone .banner { position: relative; overflow: hidden; background: #e9ecef; }
   .phone .banner img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .phone .banner .x { position: absolute; top: 9px; right: 9px; width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; display: grid; place-items: center; font-size: 13px; }
+  .phone .actions { display: flex; justify-content: space-between; padding: 12px 14px 20px; font-size: 12px; color: #6b7280; }
+  .phone .actions b { color: #16181c; font-weight: 600; }
+  .phone.dark .actions { color: rgba(255,255,255,.6); }
+  .phone.dark .actions b { color: #fff; }
   .phone .nothing { position: absolute; left: 16px; right: 16px; bottom: 40px; text-align: center; color: var(--sub); font-size: 13px; }
 
   .sim-result { margin-top: 10px; font-size: 13px; }
@@ -218,6 +221,8 @@ const LANGS = [["ko", "한국어"], ["en", "English"]];
 const MAX_IMAGE_WIDTH = 1080;
 const MAX_IMAGE_BYTES = 200 * 1024;
 const DEFAULT_RATIO = 1.5;
+const DISMISS = [["none", "없음 (이미지 위 ✕로만 닫기)"], ["today", "오늘 그만 보기"], ["week", "일주일간 열지 않기"]];
+const DISMISS_LABEL = { today: { ko: "오늘 그만 보기", en: "Not today" }, week: { ko: "일주일간 열지 않기", en: "Hide for a week" } };
 const DEFAULT_INTERVAL = 24;
 
 // ───────── 상태 ─────────
@@ -311,7 +316,7 @@ async function checkToken() {
 
 // ───────── promo.json ↔ 모델 ─────────
 const KNOWN_TOP = ["version", "minIntervalHours", "appCatalog", "campaigns"];
-const KNOWN_CAMPAIGN = ["id", "enabled", "title", "memo", "promotes", "image", "aspectRatio", "link", "apps", "excludeApps", "start", "end", "maxPerDay", "maxTotal", "priority"];
+const KNOWN_CAMPAIGN = ["id", "enabled", "title", "memo", "promotes", "image", "aspectRatio", "link", "apps", "excludeApps", "start", "end", "maxPerDay", "maxTotal", "priority", "dismissButton"];
 
 function fromJson(j) {
   const pick = (o, keys) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !keys.includes(k)));
@@ -335,6 +340,7 @@ function fromJson(j) {
       maxPerDay: Number.isInteger(c.maxPerDay) ? c.maxPerDay : 1,
       maxTotal: Number.isInteger(c.maxTotal) ? c.maxTotal : null,
       priority: Number.isInteger(c.priority) ? c.priority : 0,
+      dismissButton: ["today", "week"].includes(c.dismissButton) ? c.dismissButton : "none",
       extra: pick(c, KNOWN_CAMPAIGN), // 이 페이지가 모르는 필드는 그대로 보존
     })),
     extra: pick(j, KNOWN_TOP),
@@ -363,6 +369,7 @@ function toJsonText(m) {
       o.maxPerDay = c.maxPerDay;
       if (c.maxTotal) o.maxTotal = c.maxTotal;
       o.priority = c.priority;
+      if (c.dismissButton !== "none") o.dismissButton = c.dismissButton;
       if (c.memo.trim()) o.memo = c.memo.trim();
       return { ...o, ...c.extra };
     }),
@@ -593,7 +600,7 @@ function renderEditor() {
       h("div", { class: "hint" }, `가로:세로 ${c.aspectRatio} · 1080px보다 크면 자동으로 줄입니다 · 오른쪽 위 모서리는 닫기 버튼이 가립니다.`)),
     h("div", { class: "field-title" }, "누르면 열 링크"),
     h("div", { class: "row" },
-      h("label", { class: "field" }, h("span", {}, "iOS 앱스토어 ID"), input({ type: "text", inputmode: "numeric", placeholder: "6760937136" }, () => appStoreId(c.link.ios), (v) => (c.link.ios = appStoreUrl(v))),
+      h("label", { class: "field" }, h("span", {}, "iOS 앱스토어 ID"), input({ type: "text", inputmode: "numeric", placeholder: "6760937136" }, () => appStoreId(c.link.ios), (v) => (c.link.ios = appStoreUrl(v)), true),
         h("div", { class: "hint" }, "App Store Connect → 앱 정보의 Apple ID 숫자")),
       h("label", { class: "field" }, h("span", {}, "Android (플레이스토어)"), input({ type: "url", placeholder: "https://play.google.com/store/apps/details?id=…" }, () => c.link.android, (v) => (c.link.android = v)))),
     h("label", { class: "field" }, h("span", {}, "그 밖 (웹페이지)"), input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => c.link.default, (v) => (c.link.default = v)),
@@ -609,6 +616,12 @@ function renderEditor() {
       h("label", { class: "field" }, h("span", {}, "하루 최대 노출"), num(() => c.maxPerDay, (v) => (c.maxPerDay = v), { min: "1" })),
       h("label", { class: "field" }, h("span", {}, "기기당 총 노출"), num(() => c.maxTotal, (v) => (c.maxTotal = v && v > 0 ? v : null), { min: "0", placeholder: "제한 없음" })),
       h("label", { class: "field" }, h("span", {}, "우선순위"), num(() => c.priority, (v) => (c.priority = v ?? 0)), h("div", { class: "hint" }, "클수록 먼저"))),
+    h("label", { class: "field" }, h("span", {}, "닫기 옆 버튼"), (() => {
+      const el = h("select", {}, DISMISS.map(([v, label]) => h("option", { value: v }, label)));
+      el.value = c.dismissButton;
+      el.addEventListener("change", setAndRefresh(() => (c.dismissButton = el.value)));
+      return el;
+    })(), h("div", { class: "hint" }, "'오늘 그만 보기'는 그날 자정까지, '일주일간 열지 않기'는 오늘 포함 7일 동안 그 기기에서 이 배너만 숨깁니다. 앱 언어가 한국어가 아니면 영어로 보입니다.")),
     h("label", { class: "field" }, h("span", {}, "메모 (관리용)"), (() => { const t = h("textarea", {}); t.value = c.memo; t.addEventListener("input", setAndRefresh(() => (c.memo = t.value))); return t; })()),
     h("div", { class: "row", style: "margin-top:8px" },
       h("button", { onclick: () => duplicate(c) }, "복제"),
@@ -645,8 +658,9 @@ function renderPreview() {
   const img = c && (c.image[lang] || c.image.default || Object.values(c.image).find(Boolean));
   phone.replaceChildren(h("div", { class: "app" }, h("div", { style: "width:60%" }), h("div"), h("div", { style: "width:80%" }), h("div"), h("div", { style: "width:40%" })));
   if (!img) { phone.append(h("div", { class: "nothing" }, c ? "이미지를 올리면 여기에 보입니다." : "")); return; }
-  phone.append(h("div", { class: "dim" }), h("div", { class: "sheet" }, h("div", { class: "handle" }),
-    h("div", { class: "banner", style: `aspect-ratio:${c.aspectRatio}` }, h("img", { src: previewSrc(img), alt: "" }), h("div", { class: "x" }, "✕"))));
+  phone.append(h("div", { class: "dim" }), h("div", { class: "sheet" + (c.dismissButton === "none" ? "" : " has-actions") },
+    h("div", { class: "banner", style: `aspect-ratio:${c.aspectRatio}` }, h("img", { src: previewSrc(img), alt: "" }), c.dismissButton === "none" ? h("div", { class: "x" }, "✕") : ""),
+    c.dismissButton === "none" ? "" : h("div", { class: "actions" }, h("span", {}, DISMISS_LABEL[c.dismissButton][lang]), h("b", {}, lang === "ko" ? "닫기" : "Close"))));
 }
 
 function renderSim() {
@@ -669,7 +683,7 @@ function newCampaign() {
   const base = `promo-${today().replace(/-/g, "")}`;
   let id = base, n = 2;
   while (model.campaigns.some((c) => c.id === id)) id = `${base}-${n++}`;
-  return { id, enabled: true, title: "", memo: "", promotes: "", image: {}, aspectRatio: DEFAULT_RATIO, link: {}, apps: ["*"], excludeApps: [], start: "", end: "", maxPerDay: 1, maxTotal: null, priority: 0, extra: {} };
+  return { id, enabled: true, title: "", memo: "", promotes: "", image: {}, aspectRatio: DEFAULT_RATIO, link: {}, apps: ["*"], excludeApps: [], start: "", end: "", maxPerDay: 1, maxTotal: null, priority: 0, dismissButton: "week", extra: {} };
 }
 function duplicate(c) {
   const copy = JSON.parse(JSON.stringify(c));

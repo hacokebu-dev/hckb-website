@@ -30,7 +30,8 @@
       "id": "com.hckb.sleepbible",
       "name": "슬립 바이블",
       "ios": "https://apps.apple.com/app/id6760937136",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/fa/2c/2cfa2cfc-70da-8598-712d-cc9fb769926b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/fa/2c/2cfa2cfc-70da-8598-712d-cc9fb769926b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+      "integrated": true
     },
     {
       "id": "com.hckb.breathe.breathe",

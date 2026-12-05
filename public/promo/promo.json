@@ -1,7 +1,24 @@
 {
   "version": 2,
-  "placements": {},
-  "banners": [],
+  "placements": {
+    "com.hckb.sleepbible": "promo-20261206"
+  },
+  "banners": [
+    {
+      "id": "promo-20261206",
+      "title": "Amen X 홍보",
+      "promotes": "com.xbible.xbible",
+      "image": {
+        "en": "https://hacokebu.com/promo/images/promo-20261206_en_20261205225213.webp",
+        "ko": "https://hacokebu.com/promo/images/promo-20261206_ko_20261205225408.webp"
+      },
+      "aspectRatio": 1.5,
+      "link": {
+        "ios": "https://apps.apple.com/app/id6838712440"
+      },
+      "dismissButton": "week"
+    }
+  ],
   "appCatalog": [
     {
       "id": "com.xbible.xbible",
@@ -13,7 +30,8 @@
       "id": "com.hckb.sleepbible",
       "name": "슬립 바이블",
       "ios": "https://apps.apple.com/app/id6760937136",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/fa/2c/2cfa2cfc-70da-8598-712d-cc9fb769926b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/2c/fa/2c/2cfa2cfc-70da-8598-712d-cc9fb769926b/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg",
+      "integrated": true
     },
     {
       "id": "com.hckb.breathe.breathe",

@@ -6,27 +6,27 @@
 <meta name="robots" content="noindex, nofollow">
 <title>홍보 배너 관리</title>
 <!--
-  hacokebu.com/promo/promo.json과 배너 이미지를 고치는 관리 페이지.
-  서버가 없어서(GitHub Pages) 저장은 GitHub API로 hckb-website 저장소에 직접 커밋한다.
-  토큰이 없으면 보기만 된다. 형식은 hacokebu-dev/promo_banner의 README "promo.json 형식"을 따른다.
-  이 파일은 사이트(React) 코드와 떨어져 있다. Vite가 public/을 그대로 복사한다.
+  hacokebu.com/promo/의 홍보 배너를 고치는 관리 페이지. 형식은 hacokebu-dev/promo_banner README "promo.json 형식"(2판).
+  - promo.json: 라이브. 앱들이 읽는다.
+  - draft.json: 초안. 앱은 읽지 않는다(테스트 앱만 주소를 바꿔 읽을 수 있다).
+  서버가 없어서(GitHub Pages) 임시 저장·배포는 GitHub API로 hckb-website 저장소에 직접 커밋한다.
+  토큰이 없으면 보기만 된다. 이 파일은 사이트(React) 코드와 떨어져 있고, Vite가 public/을 그대로 복사한다.
 -->
 <style>
   :root {
     --bg: #f5f6f8; --card: #fff; --line: #e3e5e9; --text: #16181c; --sub: #6b7280;
     --accent: #3b5bdb; --accent-weak: #edf1ff; --danger: #d6336c; --ok: #2b8a3e; --warn: #e67700;
-    --radius: 12px;
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", system-ui, sans-serif; background: var(--bg); color: var(--text); }
   button, input, select, textarea { font: inherit; color: inherit; }
-  button { cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; }
+  button { cursor: pointer; border: 1px solid var(--line); background: var(--card); border-radius: 8px; padding: 7px 12px; white-space: nowrap; }
   button:hover:not(:disabled) { border-color: #c5c9d0; }
   button:disabled { opacity: .45; cursor: default; }
   button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
   button.danger { color: var(--danger); }
   button.ghost { border-color: transparent; background: transparent; }
-  input[type=text], input[type=url], input[type=number], input[type=date], input[type=password], select, textarea {
+  input[type=text], input[type=url], input[type=date], input[type=password], select, textarea {
     width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff;
   }
   input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent-weak); border-color: var(--accent); }
@@ -34,27 +34,47 @@
   .field { display: block; margin-bottom: 12px; }
   .field > span, .field-title { display: block; font-size: 12px; color: var(--sub); margin-bottom: 4px; font-weight: 600; }
   .hint { font-size: 12px; color: var(--sub); margin-top: 3px; }
-  .row { display: flex; gap: 10px; }
+  .row { display: flex; gap: 10px; align-items: flex-start; }
   .row > * { flex: 1; min-width: 0; }
+  .muted { color: var(--sub); }
 
-  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
-  header h1 { font-size: 17px; margin: 0; }
+  header { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 10px; padding: 10px 20px; background: rgba(255,255,255,.94); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0 6px 0 0; }
   header .spacer { flex: 1; }
   .badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #f1f3f5; color: var(--sub); white-space: nowrap; }
   .badge.on { background: #ebfbee; color: var(--ok); }
-  .badge.soon { background: #fff4e6; color: var(--warn); }
+  .badge.soon, .badge.warn { background: #fff4e6; color: var(--warn); }
   .badge.err { background: #fff0f6; color: var(--danger); }
-  .badge.dirty { background: #fff4e6; color: var(--warn); }
+  .badge.info { background: var(--accent-weak); color: var(--accent); }
 
-  main { display: grid; grid-template-columns: 320px minmax(0, 1fr) 340px; gap: 16px; padding: 16px 20px 40px; max-width: 1400px; margin: 0 auto; }
-  @media (max-width: 1100px) { main { grid-template-columns: 1fr; } }
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+  nav.tabs { display: flex; gap: 4px; padding: 12px 20px 0; max-width: 1400px; margin: 0 auto; }
+  nav.tabs button { border: none; background: transparent; padding: 8px 14px; border-radius: 8px 8px 0 0; color: var(--sub); font-weight: 600; }
+  nav.tabs button.sel { background: var(--card); color: var(--text); box-shadow: 0 -1px 0 var(--line) inset; }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; padding: 0 20px 40px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 1000px) { main { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   .card + .card { margin-top: 16px; }
   .card h2 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
   .card h2 .spacer { flex: 1; }
 
+  /* 앱별 배너 표 */
+  table.grid { width: 100%; border-collapse: collapse; }
+  table.grid th { text-align: left; font-size: 12px; color: var(--sub); font-weight: 600; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  table.grid td { padding: 8px; border-bottom: 1px solid #f1f3f5; vertical-align: middle; }
+  table.grid tr.sel td { background: #f8f9ff; }
+  table.grid tr.default td { background: #fafbfc; }
+  table.grid tr { cursor: pointer; }
+  .app { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .app img, .app .noicon { width: 32px; height: 32px; border-radius: 8px; flex: none; background: #eef0f3; object-fit: cover; }
+  .app .name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .app .sub { font-size: 11px; color: var(--sub); }
+  .result { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; }
+
+  /* 배너 탭 */
+  .split { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 1250px) { .split { grid-template-columns: 1fr; } }
   .list { display: flex; flex-direction: column; gap: 8px; }
-  .item { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: #fff; text-align: left; width: 100%; }
+  .item { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; background: #fff; text-align: left; width: 100%; white-space: normal; }
   .item.sel { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-weak); }
   .item .thumb { width: 66px; height: 44px; border-radius: 6px; background: #eef0f3 center/cover no-repeat; flex: none; }
   .item .meta { min-width: 0; flex: 1; }
@@ -62,36 +82,33 @@
   .item .sub { font-size: 12px; color: var(--sub); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .empty { color: var(--sub); text-align: center; padding: 20px 0; }
 
-  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+  .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; font-size: 13px; font-weight: 400; }
   .switch input { display: none; }
   .switch i { width: 36px; height: 20px; border-radius: 10px; background: #ced4da; position: relative; transition: .15s; }
   .switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: .15s; }
   .switch input:checked + i { background: var(--ok); }
   .switch input:checked + i::after { left: 18px; }
 
-  .apps { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 4px 12px; }
-  .apps label { display: flex; gap: 6px; align-items: center; font-size: 13px; }
-  .apps label.self { color: var(--sub); }
-
   .images { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .drop { border: 1.5px dashed #c5c9d0; border-radius: 10px; padding: 8px; text-align: center; cursor: pointer; position: relative; background: #fafbfc; }
   .drop.over { border-color: var(--accent); background: var(--accent-weak); }
   .drop img { display: block; width: 100%; border-radius: 6px; background: #eef0f3; }
   .drop .ph { padding: 26px 0; color: var(--sub); font-size: 13px; }
-  .drop .info { font-size: 11px; color: var(--sub); margin-top: 4px; }
+  .drop .info { font-size: 11px; color: var(--sub); margin-top: 4px; word-break: break-all; }
   .drop .lang { position: absolute; top: 12px; left: 12px; background: rgba(0,0,0,.6); color: #fff; font-size: 11px; padding: 1px 7px; border-radius: 6px; }
   .drop .rm { position: absolute; top: 8px; right: 8px; padding: 2px 8px; font-size: 12px; }
-
   .problems { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
   .problems.err { background: #fff0f6; color: var(--danger); }
   .problems.warn { background: #fff9db; color: #8f5b00; }
   .problems ul { margin: 0; padding-left: 18px; }
+  .usage { font-size: 13px; padding: 8px 12px; border-radius: 10px; background: #f8f9fa; margin-bottom: 12px; }
 
+  /* 미리보기 */
   .phone { width: 280px; height: 590px; margin: 0 auto; border-radius: 40px; border: 10px solid #1c1d21; position: relative; overflow: hidden; background: #f8f9fa; }
   .phone.dark { background: #0b0c0e; }
-  .phone .app { padding: 48px 16px; }
-  .phone .app div { height: 14px; border-radius: 7px; background: #dee2e6; margin-bottom: 12px; }
-  .phone.dark .app div { background: #25272c; }
+  .phone .appbg { padding: 48px 16px; }
+  .phone .appbg div { height: 14px; border-radius: 7px; background: #dee2e6; margin-bottom: 12px; }
+  .phone.dark .appbg div { background: #25272c; }
   .phone .dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); }
   .phone .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: #fff; border-radius: 20px 20px 0 0; overflow: hidden; padding-bottom: 18px; }
   .phone .sheet.has-actions { padding-bottom: 0; }
@@ -105,81 +122,54 @@
   .phone.dark .actions b { color: #fff; }
   .phone .nothing { position: absolute; left: 16px; right: 16px; bottom: 40px; text-align: center; color: var(--sub); font-size: 13px; }
 
-  .sim-result { margin-top: 10px; font-size: 13px; }
-  .sim-result ol { margin: 6px 0 0; padding-left: 20px; }
-  .muted { color: var(--sub); }
+  /* 앱 목록 */
   table.catalog { width: 100%; border-collapse: collapse; font-size: 13px; }
-  table.catalog td { padding: 4px 4px; vertical-align: top; }
-  table.catalog input { padding: 5px 7px; font-size: 12px; }
-  dialog { border: none; border-radius: 14px; padding: 20px; width: min(520px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  table.catalog th { text-align: left; font-size: 12px; color: var(--sub); font-weight: 600; padding: 6px; border-bottom: 1px solid var(--line); }
+  table.catalog td { padding: 6px; border-bottom: 1px solid #f1f3f5; vertical-align: middle; }
+  table.catalog input[type=text] { padding: 5px 7px; font-size: 12px; }
+  table.catalog img, table.catalog .noicon { width: 32px; height: 32px; border-radius: 8px; display: block; background: #eef0f3; }
+
+  dialog { border: none; border-radius: 14px; padding: 20px; width: min(560px, 92vw); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
   dialog::backdrop { background: rgba(0,0,0,.35); }
   dialog h3 { margin: 0 0 12px; }
-  dialog ol { padding-left: 18px; margin: 0 0 12px; font-size: 13px; }
+  dialog ol, dialog ul { padding-left: 18px; margin: 0 0 12px; font-size: 13px; }
+  .diff h4 { margin: 12px 0 4px; font-size: 13px; }
+  .diff li { margin-bottom: 2px; }
   .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #1c1d21; color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; z-index: 20; max-width: 90vw; }
   .toast.err { background: var(--danger); }
-  details summary { cursor: pointer; font-weight: 600; font-size: 13px; }
   code { background: #f1f3f5; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
 </style>
 </head>
 <body>
 <header>
   <h1>홍보 배너 관리</h1>
-  <span id="dirty" class="badge dirty" hidden>저장 안 한 변경 있음</span>
+  <span id="stDraft" class="badge"></span>
+  <span id="stLive" class="badge"></span>
   <span class="spacer"></span>
   <span id="conn" class="badge">보기 전용</span>
   <button id="btnToken">GitHub 연결</button>
   <button id="btnReload" title="저장소에서 다시 불러오기">새로고침</button>
-  <button id="btnSave" class="primary" disabled>저장하고 배포</button>
+  <button id="btnDraft">임시 저장</button>
+  <button id="btnPublish" class="primary">배포</button>
 </header>
 
+<nav class="tabs">
+  <button data-tab="placements">앱별 배너</button>
+  <button data-tab="banners">배너</button>
+  <button data-tab="catalog">앱 목록</button>
+</nav>
+
 <main>
-  <section>
-    <div class="card">
-      <h2>배너 <span class="spacer"></span><button id="btnAdd">+ 새 배너</button></h2>
-      <div id="list" class="list"></div>
-    </div>
-    <div class="card">
-      <h2>공통 설정</h2>
-      <label class="field"><span>배너 사이 최소 간격(시간)</span>
-        <input id="interval" type="number" min="0" step="1">
-        <div class="hint">어떤 배너든 한 번 뜬 뒤 이 시간 동안은 다른 배너도 뜨지 않습니다.</div>
-      </label>
-    </div>
-    <div class="card">
-      <details id="catalogBox">
-        <summary>앱 목록 (<span id="catalogCount">0</span>)</summary>
-        <p class="hint">배너를 띄울 앱과 홍보할 앱을 고를 때 쓰는 목록입니다. 앱은 이 목록을 읽지 않습니다.</p>
-        <table class="catalog"><tbody id="catalog"></tbody></table>
-        <button id="btnAddApp" style="margin-top:8px">+ 앱 추가</button>
-      </details>
-    </div>
-  </section>
-
-  <section>
-    <div class="card" id="editor"></div>
-  </section>
-
+  <section id="content"></section>
   <section>
     <div class="card">
       <h2>미리보기 <span class="spacer"></span>
         <select id="pvLang" style="width:auto"><option value="ko">한국어</option><option value="en">English</option></select>
         <label class="switch" title="다크 모드"><input id="pvDark" type="checkbox"><i></i></label>
       </h2>
+      <div id="pvTitle" class="hint" style="text-align:center;margin:-4px 0 8px"></div>
       <div id="phone" class="phone"></div>
-      <p class="hint" style="text-align:center">선택한 배너가 앱에서 뜨는 모양입니다.</p>
-    </div>
-    <div class="card">
-      <h2>앱에서 지금 뜨는 배너</h2>
-      <div class="row">
-        <select id="simApp"></select>
-        <select id="simPlatform" style="flex:0 0 96px"><option value="ios">iOS</option><option value="android">Android</option></select>
-      </div>
-      <div class="row" style="margin-top:8px">
-        <input id="simDate" type="date">
-        <select id="simLang" style="flex:0 0 96px"><option value="ko">ko</option><option value="en">en</option></select>
-      </div>
-      <div id="simResult" class="sim-result"></div>
-      <p class="hint">기기마다 이미 본 횟수는 반영하지 않습니다. 같은 우선순위라면 덜 본 배너가 먼저 뜹니다.</p>
+      <p class="hint" style="text-align:center">시트 배경과 글자색은 앱의 라이트·다크 테마를 따릅니다.</p>
     </div>
   </section>
 </main>
@@ -197,10 +187,21 @@
   <label style="display:flex;gap:6px;align-items:center;font-size:13px"><input id="tokenRemember" type="checkbox" checked> 이 브라우저에 기억하기</label>
   <p class="hint">토큰은 이 브라우저에만 저장되고 GitHub 말고는 어디에도 보내지 않습니다. 공용 컴퓨터에서는 기억하지 마세요.</p>
   <div class="row" style="margin-top:14px">
-    <button id="tokenForget" class="danger">연결 해제</button>
+    <button id="tokenForget" class="danger" style="flex:0">연결 해제</button>
     <span></span>
-    <button id="tokenCancel">취소</button>
-    <button id="tokenOk" class="primary">연결</button>
+    <button id="tokenCancel" style="flex:0">취소</button>
+    <button id="tokenOk" class="primary" style="flex:0">연결</button>
+  </div>
+</dialog>
+
+<dialog id="publishDialog">
+  <h3>배포할까요?</h3>
+  <p class="hint" style="margin-top:0">임시 저장한 초안을 라이브로 올립니다. 1~2분 뒤 사이트에 배포되고, 앱에는 늦어도 10분 안에 반영됩니다.</p>
+  <div id="diff" class="diff"></div>
+  <div class="row" style="margin-top:16px">
+    <span></span>
+    <button id="publishCancel" style="flex:0">취소</button>
+    <button id="publishOk" class="primary" style="flex:0">배포</button>
   </div>
 </dialog>
 
@@ -211,29 +212,33 @@
 const OWNER = "hacokebu-dev";
 const REPO = "hckb-website";
 const BRANCH = "main";
-const MANIFEST_PATH = "public/promo/promo.json";
+const LIVE_PATH = "public/promo/promo.json";
+const DRAFT_PATH = "public/promo/draft.json";
 const IMAGE_DIR = "public/promo/images";
 const SITE = "https://hacokebu.com";
 const PUBLIC_IMAGE_PREFIX = SITE + "/promo/images/";
 const RAW_PREFIX = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${IMAGE_DIR}/`;
 const TOKEN_KEY = "promoAdmin.token";
+const AUTOSAVE_KEY = "promoAdmin.autosave.v2";
 const LANGS = [["ko", "한국어"], ["en", "English"]];
 const MAX_IMAGE_WIDTH = 1080;
 const MAX_IMAGE_BYTES = 200 * 1024;
 const DEFAULT_RATIO = 1.5;
+const DEFAULT_KEY = "*";
 const DISMISS = [["none", "없음 (이미지 위 ✕로만 닫기)"], ["today", "오늘 그만 보기"], ["week", "일주일간 열지 않기"]];
 const DISMISS_LABEL = { today: { ko: "오늘 그만 보기", en: "Not today" }, week: { ko: "일주일간 열지 않기", en: "Hide for a week" } };
-const DEFAULT_INTERVAL = 24;
 
 // ───────── 상태 ─────────
 let token = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || "";
 let canWrite = false;
-let model = null;        // { minIntervalHours, appCatalog: [...], campaigns: [...], extra: {...} }
-let savedJson = "";      // 마지막으로 불러온/저장한 promo.json 문자열(변경 여부 판단)
-let loadedSha = null;    // 불러온 promo.json의 blob sha(null이면 파일 없음). 저장 때 남이 바꿨는지 확인
-let selected = 0;
-const pending = new Map(); // 파일 이름 → { base64, objectUrl, bytes, width, height } (아직 커밋 안 한 이미지)
-const localPreview = new Map(); // 공개 주소 → objectUrl (방금 올려 아직 배포 전인 이미지)
+let live = { sha: null, text: "" };   // 저장소의 promo.json
+let draft = { sha: null, text: "" };  // 저장소의 draft.json (없으면 sha null, text는 라이브와 같게)
+let model = null;                     // 지금 고치는 내용
+let tab = "placements";
+let selBanner = 0;                    // 배너 탭에서 고른 배너
+let selApp = DEFAULT_KEY;             // 앱별 탭에서 고른 줄
+const pending = new Map();            // 파일 이름 → { base64, ext, width, height, bytes } (아직 커밋 안 한 이미지)
+const localPreview = new Map();       // 공개 주소 → 이 브라우저에서 보여 줄 주소(배포 전 이미지)
 
 // ───────── 작은 도우미 ─────────
 const $ = (id) => document.getElementById(id);
@@ -255,14 +260,20 @@ function toast(msg, isErr = false, ms = 3500) {
   document.body.append(t);
   setTimeout(() => t.remove(), ms);
 }
-const today = () => { const d = new Date(); return ymd(d); };
 function ymd(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
+const today = () => ymd(new Date());
 function isHttps(s) { try { const u = new URL(s); return u.protocol === "https:" && !!u.hostname; } catch { return false; } }
 function isDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) && ymd(new Date(s + "T00:00:00")) === s; }
 function b64ToText(b64) { const bin = atob(b64.replace(/\s/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); }
 function kb(n) { return n < 1024 ? n + "B" : Math.round(n / 1024) + "KB"; }
-/** 앱스토어 링크는 숫자(Apple ID)만 입력받고, promo.json에는 앱이 열 수 있는 전체 주소로 저장한다.
- *  전체 주소를 붙여 넣어도 숫자를 뽑아 쓴다. 숫자가 아니면 입력 그대로 둬서 검사에 걸리게 한다. */
+const fileOf = (url) => (url && url.startsWith(PUBLIC_IMAGE_PREFIX) ? url.slice(PUBLIC_IMAGE_PREFIX.length) : null);
+function previewSrc(url) {
+  if (!url) return "";
+  if (localPreview.has(url)) return localPreview.get(url);
+  if (url.startsWith(PUBLIC_IMAGE_PREFIX)) return RAW_PREFIX + url.slice(PUBLIC_IMAGE_PREFIX.length);
+  return url;
+}
+/** 앱스토어 링크는 숫자(Apple ID)만 입력받고, 파일에는 앱이 열 수 있는 전체 주소로 저장한다. */
 function appStoreUrl(v) {
   v = String(v || "").trim();
   if (!v) return "";
@@ -271,19 +282,15 @@ function appStoreUrl(v) {
 }
 function appStoreId(url) { return String(url || "").match(/^https:\/\/apps\.apple\.com\/app\/id(\d+)$/)?.[1] ?? (url || ""); }
 const isAppStoreUrl = (url) => /^https:\/\/apps\.apple\.com\/app\/id\d{6,12}$/.test(url);
-function appName(id) { return model.appCatalog.find((a) => a.id === id)?.name || id; }
-/** 미리보기에 쓸 이미지 주소. 배포 전 이미지는 이 브라우저의 사본, 그다음은 GitHub 원본(배포를 기다리지 않게). */
-function previewSrc(url) {
-  if (!url) return "";
-  if (localPreview.has(url)) return localPreview.get(url);
-  if (url.startsWith(PUBLIC_IMAGE_PREFIX)) return RAW_PREFIX + url.slice(PUBLIC_IMAGE_PREFIX.length);
-  return url;
-}
+const appOf = (id) => model.appCatalog.find((a) => a.id === id);
+const appName = (id) => appOf(id)?.name || id;
+const bannerOf = (m, id) => (id == null ? null : m.banners.find((b) => b.id === id) || null);
+const bannerName = (b) => (b ? b.title || b.id : "없음");
 
 // ───────── GitHub API ─────────
-async function gh(path, { method = "GET", body, auth = true } = {}) {
+async function gh(path, { method = "GET", body } = {}) {
   const headers = { Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
-  if (auth && token) headers.Authorization = "Bearer " + token;
+  if (token) headers.Authorization = "Bearer " + token;
   if (body) headers["Content-Type"] = "application/json";
   const res = await fetch("https://api.github.com" + path, { method, headers, body: body ? JSON.stringify(body) : undefined, cache: "no-store" });
   if (res.status === 404 && method === "GET") return null;
@@ -298,6 +305,10 @@ async function gh(path, { method = "GET", body, auth = true } = {}) {
   return res.status === 204 ? null : res.json();
 }
 const repoPath = (p) => `/repos/${OWNER}/${REPO}${p}`;
+async function readFile(path, ref = BRANCH) {
+  const f = await gh(repoPath(`/contents/${path}?ref=${ref}`));
+  return f ? { sha: f.sha, text: b64ToText(f.content) } : { sha: null, text: "" };
+}
 
 async function checkToken() {
   canWrite = false;
@@ -314,130 +325,125 @@ async function checkToken() {
   refreshHeader();
 }
 
-// ───────── promo.json ↔ 모델 ─────────
-const KNOWN_TOP = ["version", "minIntervalHours", "appCatalog", "campaigns"];
-const KNOWN_CAMPAIGN = ["id", "enabled", "title", "memo", "promotes", "image", "aspectRatio", "link", "apps", "excludeApps", "start", "end", "maxPerDay", "maxTotal", "priority", "dismissButton"];
+// ───────── 파일 ↔ 모델 ─────────
+const KNOWN_TOP = ["version", "placements", "banners", "appCatalog", "campaigns", "minIntervalHours"];
+const KNOWN_BANNER = ["id", "enabled", "title", "memo", "promotes", "image", "aspectRatio", "link", "start", "end", "dismissButton"];
+const omit = (o, keys) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !keys.includes(k)));
+const asMap = (v) => (typeof v === "string" ? { default: v } : v && typeof v === "object" ? { ...v } : {});
 
-function fromJson(j) {
-  const pick = (o, keys) => Object.fromEntries(Object.entries(o || {}).filter(([k]) => !keys.includes(k)));
-  const asMap = (v) => (typeof v === "string" ? { default: v } : v && typeof v === "object" ? { ...v } : {});
+function parseModel(text) {
+  let j = {};
+  try { j = text ? JSON.parse(text) : {}; } catch { j = {}; }
+  // 1판(campaigns)은 배너만 옮기고 배치는 비운다(앱에 걸려 있던 적이 없다).
+  const list = Array.isArray(j.banners) ? j.banners : Array.isArray(j.campaigns) ? j.campaigns : [];
   return {
-    minIntervalHours: Number.isInteger(j.minIntervalHours) ? j.minIntervalHours : DEFAULT_INTERVAL,
-    appCatalog: (Array.isArray(j.appCatalog) ? j.appCatalog : []).map((a) => ({ id: a.id || "", name: a.name || "", ios: appStoreUrl(a.ios), android: a.android || "" })),
-    campaigns: (Array.isArray(j.campaigns) ? j.campaigns : []).filter((c) => c && typeof c === "object").map((c) => ({
-      id: c.id || "",
-      enabled: c.enabled !== false,
-      title: c.title || "",
-      memo: c.memo || "",
-      promotes: c.promotes || "",
-      image: asMap(c.image),
-      aspectRatio: typeof c.aspectRatio === "number" ? c.aspectRatio : DEFAULT_RATIO,
-      link: asMap(c.link),
-      apps: Array.isArray(c.apps) ? [...c.apps] : ["*"],
-      excludeApps: Array.isArray(c.excludeApps) ? [...c.excludeApps] : [],
-      start: c.start || "",
-      end: c.end || "",
-      maxPerDay: Number.isInteger(c.maxPerDay) ? c.maxPerDay : 1,
-      maxTotal: Number.isInteger(c.maxTotal) ? c.maxTotal : null,
-      priority: Number.isInteger(c.priority) ? c.priority : 0,
-      dismissButton: ["today", "week"].includes(c.dismissButton) ? c.dismissButton : "none",
-      extra: pick(c, KNOWN_CAMPAIGN), // 이 페이지가 모르는 필드는 그대로 보존
+    appCatalog: (Array.isArray(j.appCatalog) ? j.appCatalog : []).map((a) => ({
+      id: a.id || "", name: a.name || "", ios: appStoreUrl(a.ios), android: a.android || "", icon: a.icon || "", integrated: a.integrated === true,
     })),
-    extra: pick(j, KNOWN_TOP),
+    banners: list.filter((b) => b && typeof b === "object").map((b) => ({
+      id: b.id || "",
+      enabled: b.enabled !== false,
+      title: b.title || "",
+      memo: b.memo || "",
+      promotes: b.promotes || "",
+      image: asMap(b.image),
+      aspectRatio: typeof b.aspectRatio === "number" ? b.aspectRatio : DEFAULT_RATIO,
+      link: asMap(b.link),
+      start: b.start || "",
+      end: b.end || "",
+      dismissButton: ["today", "week"].includes(b.dismissButton) ? b.dismissButton : "none",
+      extra: omit(b, KNOWN_BANNER),
+    })),
+    placements: j.version === 2 && j.placements && typeof j.placements === "object" ? { ...j.placements } : {},
+    extra: omit(j, KNOWN_TOP),
   };
 }
 
-function toJsonText(m) {
-  const clean = (o) => Object.fromEntries(Object.entries(o).filter(([, v]) => v !== "" && v != null));
+function toText(m) {
+  const clean = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "string" ? v.trim() : v]).filter(([, v]) => v !== "" && v != null));
+  const placements = {};
+  // 기본값을 먼저, 그다음 앱 목록 순서로(파일을 읽기 쉽게)
+  const keys = [DEFAULT_KEY, ...m.appCatalog.map((a) => a.id), ...Object.keys(m.placements)];
+  for (const k of keys) if (k in m.placements && !(k in placements)) placements[k] = m.placements[k];
   const out = {
-    version: 1,
-    minIntervalHours: m.minIntervalHours,
+    version: 2,
     ...m.extra,
-    appCatalog: m.appCatalog.filter((a) => a.id.trim()).map((a) => clean({ id: a.id.trim(), name: a.name.trim(), ios: a.ios.trim(), android: a.android.trim() })),
-    campaigns: m.campaigns.map((c) => {
-      const o = { id: c.id.trim() };
-      if (!c.enabled) o.enabled = false;
-      if (c.title.trim()) o.title = c.title.trim();
-      if (c.promotes) o.promotes = c.promotes;
-      o.image = clean(Object.fromEntries(Object.entries(c.image).map(([k, v]) => [k, (v || "").trim()])));
-      o.aspectRatio = Math.round(c.aspectRatio * 1000) / 1000;
-      o.link = clean(Object.fromEntries(Object.entries(c.link).map(([k, v]) => [k, (v || "").trim()])));
-      o.apps = c.apps.length ? c.apps : ["*"];
-      if (c.excludeApps.length) o.excludeApps = c.excludeApps;
-      if (c.start) o.start = c.start;
-      if (c.end) o.end = c.end;
-      o.maxPerDay = c.maxPerDay;
-      if (c.maxTotal) o.maxTotal = c.maxTotal;
-      o.priority = c.priority;
-      if (c.dismissButton !== "none") o.dismissButton = c.dismissButton;
-      if (c.memo.trim()) o.memo = c.memo.trim();
-      return { ...o, ...c.extra };
+    placements,
+    banners: m.banners.map((b) => {
+      const o = { id: b.id.trim() };
+      if (!b.enabled) o.enabled = false;
+      if (b.title.trim()) o.title = b.title.trim();
+      if (b.promotes) o.promotes = b.promotes;
+      o.image = clean(b.image);
+      o.aspectRatio = Math.round(b.aspectRatio * 1000) / 1000;
+      o.link = clean(b.link);
+      if (b.start) o.start = b.start;
+      if (b.end) o.end = b.end;
+      if (b.dismissButton !== "none") o.dismissButton = b.dismissButton;
+      if (b.memo.trim()) o.memo = b.memo.trim();
+      return { ...o, ...b.extra };
     }),
+    appCatalog: m.appCatalog.filter((a) => a.id.trim()).map((a) => clean({ id: a.id.trim(), name: a.name, ios: a.ios, android: a.android, icon: a.icon, integrated: a.integrated || null })),
   };
   return JSON.stringify(out, null, 2) + "\n";
 }
 
-// ───────── 검사 (promo_banner 패키지와 같은 규칙) ─────────
-function problemsOf(c, all) {
+// ───────── 규칙 (promo_banner 패키지와 같게) ─────────
+/** 이 앱에 걸린 배너 ID. 배치표에 앱이 있으면 그 값(null은 없음), 없으면 기본값. */
+function placedId(m, appId) {
+  return appId !== DEFAULT_KEY && appId in m.placements ? m.placements[appId] : m.placements[DEFAULT_KEY] ?? null;
+}
+function problemsOf(b) {
   const errors = [], warnings = [];
-  const id = c.id.trim();
+  const id = b.id.trim();
   if (!id) errors.push("ID가 비어 있습니다.");
   else if (!/^[a-z0-9][a-z0-9._-]*$/.test(id)) errors.push("ID는 영어 소문자·숫자·- _ . 만 쓸 수 있습니다.");
-  else if (all.filter((o) => o.id.trim() === id).length > 1) errors.push("같은 ID의 배너가 또 있습니다.");
-  const images = Object.entries(c.image).filter(([, v]) => v);
+  else if (model.banners.filter((o) => o.id.trim() === id).length > 1) errors.push("같은 ID의 배너가 또 있습니다.");
+  const images = Object.entries(b.image).filter(([, v]) => v);
   if (!images.length) errors.push("배너 이미지가 하나도 없습니다.");
   for (const [k, v] of images) if (!isHttps(v)) errors.push(`이미지(${k}) 주소가 https가 아닙니다.`);
-  const links = Object.entries(c.link).filter(([, v]) => v && v.trim());
-  if (!links.length) errors.push("탭했을 때 열 링크가 하나도 없습니다.");
+  const links = Object.entries(b.link).filter(([, v]) => v && v.trim());
+  if (!links.length) errors.push("누르면 열 링크가 하나도 없습니다.");
+  if (b.link.ios && !isAppStoreUrl(b.link.ios)) errors.push("iOS 앱스토어 ID는 숫자만 넣어 주세요 (예: 6760937136).");
   for (const [k, v] of links) if (k !== "ios" && !isHttps(v.trim())) errors.push(`링크(${k})가 https 주소가 아닙니다.`);
-  if (c.link.ios && !isAppStoreUrl(c.link.ios)) errors.push("iOS 앱스토어 ID는 숫자만 넣어 주세요 (예: 6760937136).");
-  if (c.start && !isDate(c.start)) errors.push("시작일 형식이 잘못됐습니다.");
-  if (c.end && !isDate(c.end)) errors.push("종료일 형식이 잘못됐습니다.");
-  if (c.start && c.end && c.end < c.start) errors.push("종료일이 시작일보다 앞입니다.");
-  if (!(c.maxPerDay >= 1)) errors.push("하루 최대 노출은 1 이상이어야 합니다.");
+  if (b.start && !isDate(b.start)) errors.push("시작일 형식이 잘못됐습니다.");
+  if (b.end && !isDate(b.end)) errors.push("종료일 형식이 잘못됐습니다.");
+  if (b.start && b.end && b.end < b.start) errors.push("종료일이 시작일보다 앞입니다.");
 
-  if (images.length && !c.image.ko) warnings.push("한국어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
-  if (images.length && !c.image.en) warnings.push("영어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
-  if (!c.link.ios && !c.link.default) warnings.push("iOS 링크와 웹 링크가 모두 없어 아이폰에는 뜨지 않습니다.");
-  if (!c.link.android && !c.link.default) warnings.push("Android 링크와 웹 링크가 모두 없어 안드로이드에는 뜨지 않습니다.");
-  if (c.promotes && !c.excludeApps.includes(c.promotes)) warnings.push(`홍보하는 앱(${appName(c.promotes)}) 자신에게도 뜹니다.`);
-  if (!c.apps.includes("*") && !c.apps.length) warnings.push("띄울 앱이 선택되지 않았습니다.");
-  if (c.end && c.end < today()) warnings.push("종료일이 지나 더는 뜨지 않습니다.");
+  if (images.length && !b.image.ko) warnings.push("한국어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
+  if (images.length && !b.image.en) warnings.push("영어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
+  if (!b.link.ios && !b.link.default) warnings.push("iOS 링크와 웹 링크가 모두 없어 아이폰에는 뜨지 않습니다.");
+  if (!b.link.android && !b.link.default) warnings.push("Android 링크와 웹 링크가 모두 없어 안드로이드에는 뜨지 않습니다.");
+  if (b.end && b.end < today()) warnings.push("종료일이 지나 더는 뜨지 않습니다.");
   for (const [k, v] of images) { const p = pending.get(fileOf(v)); if (p && p.bytes > MAX_IMAGE_BYTES) warnings.push(`이미지(${k})가 ${kb(p.bytes)}로 큽니다(권장 200KB 이하).`); }
   return { errors, warnings };
 }
-const fileOf = (url) => (url && url.startsWith(PUBLIC_IMAGE_PREFIX) ? url.slice(PUBLIC_IMAGE_PREFIX.length) : null);
-
-function statusOf(c) {
-  const p = problemsOf(c, model.campaigns);
-  if (p.errors.length) return ["오류", "err"];
-  if (!c.enabled) return ["꺼짐", ""];
-  const t = today();
-  if (c.end && c.end < t) return ["종료", ""];
-  if (c.start && c.start > t) return [`예정 ${c.start.slice(5).replace("-", "/")}`, "soon"];
+/** 배너 자체의 상태. [글자, 색]. */
+function bannerStatus(b) {
+  if (!b) return ["없음", ""];
+  if (problemsOf(b).errors.length) return ["오류", "err"];
+  if (!b.enabled) return ["꺼짐", ""];
+  if (b.end && b.end < today()) return ["종료", ""];
+  if (b.start && b.start > today()) return [`예정 ${b.start.slice(5).replace("-", "/")}`, "soon"];
   return ["진행 중", "on"];
 }
-
-// ───────── 앱에서 무엇이 뜨나 (selector.dart와 같은 순서) ─────────
-function simulate(appId, platform, lang, date) {
-  return model.campaigns
-    .map((c, i) => ({ c, i }))
-    .filter(({ c }) => !problemsOf(c, model.campaigns).errors.length)
-    .filter(({ c }) => c.enabled)
-    .filter(({ c }) => !c.excludeApps.includes(appId) && (c.apps.includes("*") || c.apps.includes(appId)))
-    .filter(({ c }) => (!c.start || date >= c.start) && (!c.end || date <= c.end))
-    .filter(({ c }) => c.link[platform] || c.link.default)
-    .sort((a, b) => b.c.priority - a.c.priority || a.i - b.i)
-    .map(({ c }) => ({ c, image: c.image[lang] || c.image.default || Object.values(c.image).find(Boolean), link: c.link[platform] || c.link.default }));
+/** 이 앱에서 실제로 어떻게 되는지. 자기 자신 홍보는 뜨지 않는다. */
+function appStatus(appId) {
+  const b = bannerOf(model, placedId(model, appId));
+  if (!b) return { b, label: "안 띄움", cls: "" };
+  if (appId !== DEFAULT_KEY && b.promotes === appId) return { b, label: "자기 앱 홍보라 안 뜸", cls: "warn" };
+  const [label, cls] = bannerStatus(b);
+  return { b, label, cls };
+}
+/** 이 배너를 실제로 따르는 앱들. */
+function usageOf(id) {
+  const apps = model.appCatalog.filter((a) => a.id && placedId(model, a.id) === id).map((a) => a.id);
+  return { apps, isDefault: model.placements[DEFAULT_KEY] === id };
 }
 
 // ───────── 이미지 올리기 ─────────
-function loadImage(src) {
-  return new Promise((ok, fail) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => fail(new Error("이미지를 읽을 수 없습니다.")); im.src = src; });
-}
-function blobToBase64(blob) {
-  return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
-}
+function loadImage(src) { return new Promise((ok, fail) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => fail(new Error("이미지를 읽을 수 없습니다.")); im.src = src; }); }
+function blobToBase64(blob) { return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(",")[1]); r.readAsDataURL(blob); }); }
 /** 1080px보다 넓거나 200KB보다 크면 줄여서 webp(안 되면 jpg)로 바꾼다. 그 밖에는 원본 그대로. */
 async function prepareImage(file) {
   if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error("png, jpg, webp 이미지만 올릴 수 있습니다.");
@@ -458,317 +464,505 @@ async function prepareImage(file) {
     if (out && (out.size < file.size * 1.05 || width !== im.naturalWidth)) blob = out;
   }
   const ext = { "image/webp": "webp", "image/png": "png", "image/jpeg": "jpg" }[blob.type];
-  return { blob, ext, width, height, bytes: blob.size, base64: await blobToBase64(blob), objectUrl: URL.createObjectURL(blob) };
+  return { ext, mime: blob.type, width, height, bytes: blob.size, base64: await blobToBase64(blob) };
 }
-
-async function addImage(c, lang, file) {
+function registerPending(name, img) {
+  pending.set(name, img);
+  localPreview.set(PUBLIC_IMAGE_PREFIX + name, `data:${img.mime};base64,${img.base64}`);
+}
+async function addImage(b, lang, file) {
   try {
-    if (!c.id.trim()) throw new Error("이미지를 올리기 전에 ID를 먼저 정해 주세요.");
+    if (!b.id.trim()) throw new Error("이미지를 올리기 전에 ID를 먼저 정해 주세요.");
     const img = await prepareImage(file);
     const stamp = new Date().toISOString().replace(/\D/g, "").slice(0, 14);
     // 이름에 시각을 넣어 바꿀 때마다 새 주소가 되게 한다(앱·CDN이 옛 이미지를 계속 보여 주지 않게).
-    const name = `${c.id.trim()}_${lang}_${stamp}.${img.ext}`;
-    pending.set(name, img);
-    const url = PUBLIC_IMAGE_PREFIX + name;
-    localPreview.set(url, img.objectUrl);
-    c.image[lang] = url;
+    const name = `${b.id.trim()}_${lang}_${stamp}.${img.ext}`;
+    registerPending(name, img);
+    b.image[lang] = PUBLIC_IMAGE_PREFIX + name;
     const ratio = img.width / img.height;
-    const others = Object.entries(c.image).filter(([k, v]) => k !== lang && v);
-    if (!others.length) c.aspectRatio = Math.round(ratio * 1000) / 1000;
-    else if (Math.abs(ratio - c.aspectRatio) > 0.02) toast(`이 이미지 비율(${ratio.toFixed(2)})이 다른 언어 이미지(${c.aspectRatio})와 다릅니다. 앱에서는 ${c.aspectRatio} 비율로 잘려 보입니다.`, true, 7000);
+    const others = Object.entries(b.image).filter(([k, v]) => k !== lang && v);
+    if (!others.length) b.aspectRatio = Math.round(ratio * 1000) / 1000;
+    else if (Math.abs(ratio - b.aspectRatio) > 0.02) toast(`이 이미지 비율(${ratio.toFixed(2)})이 다른 언어 이미지(${b.aspectRatio})와 다릅니다. 앱에서는 ${b.aspectRatio} 비율로 잘려 보입니다.`, true, 7000);
     if (img.bytes > MAX_IMAGE_BYTES) toast(`줄였는데도 ${kb(img.bytes)}입니다. 더 단순한 이미지를 권장합니다.`, true);
-    renderAll();
+    changed(true);
   } catch (e) { toast(e.message, true); }
 }
 
-// ───────── 화면 그리기 ─────────
-function renderAll() { renderList(); renderEditor(); renderCatalog(); renderPreview(); renderSim(); refreshHeader(); }
+// ───────── 변경 추적·자동 보관 ─────────
+let autosaveTimer = null;
+const isDirty = () => !!model && (toText(model) !== draft.text || pending.size > 0);
+const draftDiffersFromLive = () => draft.text !== live.text;
+function changed(full = false) {
+  if (full) renderAll(); else { renderSide(); refreshHeader(); }
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(autosave, 400);
+}
+function autosave() {
+  if (!model) return;
+  if (!isDirty()) { localStorage.removeItem(AUTOSAVE_KEY); return; }
+  try {
+    localStorage.setItem(AUTOSAVE_KEY, JSON.stringify({ baseDraftSha: draft.sha, baseLiveSha: live.sha, text: toText(model), pending: [...pending] , at: Date.now() }));
+  } catch {
+    toast("이 브라우저에 자동 보관하지 못했습니다(이미지가 너무 큼). 임시 저장을 눌러 주세요.", true);
+  }
+}
 
 function refreshHeader() {
   if (!model) return;
-  const dirty = toJsonText(model) !== savedJson || pending.size > 0;
-  $("dirty").hidden = !dirty;
-  const hasErrors = model.campaigns.some((c) => problemsOf(c, model.campaigns).errors.length);
-  $("btnSave").disabled = !dirty || !canWrite || hasErrors;
-  $("btnSave").title = !canWrite ? "GitHub를 연결해야 저장할 수 있습니다." : hasErrors ? "오류가 있는 배너를 먼저 고쳐 주세요." : "";
-  $("interval").value = model.minIntervalHours;
+  const dirty = isDirty();
+  const hasErrors = model.banners.some((b) => problemsOf(b).errors.length) || brokenPlacements().length > 0;
+  $("stDraft").textContent = dirty ? "임시 저장 안 한 변경 있음" : "초안 저장됨";
+  $("stDraft").className = "badge " + (dirty ? "warn" : "on");
+  $("stLive").textContent = draftDiffersFromLive() ? "초안이 라이브와 다름 (배포 전)" : "라이브와 같음";
+  $("stLive").className = "badge " + (draftDiffersFromLive() ? "info" : "");
+  $("btnDraft").disabled = !dirty || !canWrite || hasErrors;
+  $("btnDraft").title = !canWrite ? "GitHub를 연결해야 저장할 수 있습니다." : hasErrors ? "오류를 먼저 고쳐 주세요." : "";
+  $("btnPublish").disabled = !canWrite || dirty || !draftDiffersFromLive();
+  $("btnPublish").title = !canWrite ? "GitHub를 연결해야 배포할 수 있습니다." : dirty ? "먼저 임시 저장해 주세요." : !draftDiffersFromLive() ? "라이브와 같아 배포할 것이 없습니다." : "";
+}
+/** 없는 배너를 가리키는 배치. */
+function brokenPlacements() { return Object.entries(model.placements).filter(([, id]) => id != null && !bannerOf(model, id)); }
+
+// ───────── 화면 ─────────
+function renderAll() {
+  for (const b of document.querySelectorAll("nav.tabs button")) b.classList.toggle("sel", b.dataset.tab === tab);
+  const box = $("content"); box.replaceChildren();
+  if (tab === "placements") renderPlacements(box);
+  if (tab === "banners") renderBanners(box);
+  if (tab === "catalog") renderCatalog(box);
+  renderSide();
+  refreshHeader();
+}
+function renderSide() { renderPreview(); }
+
+function appCell(a, sub) {
+  return h("div", { class: "app" },
+    a?.icon ? h("img", { src: a.icon, alt: "" }) : h("div", { class: "noicon" }),
+    h("div", { style: "min-width:0" }, h("div", { class: "name" }, a ? a.name || a.id : "기본값"), h("div", { class: "sub" }, sub)));
 }
 
-function renderList() {
-  const list = $("list"); list.replaceChildren();
-  if (!model.campaigns.length) list.append(h("div", { class: "empty" }, "아직 배너가 없습니다."));
-  model.campaigns.forEach((c, i) => {
-    const [label, cls] = statusOf(c);
-    const img = c.image.ko || c.image.en || Object.values(c.image).find(Boolean);
-    const targets = c.apps.includes("*") ? "모든 앱" : c.apps.map(appName).join(", ") || "선택 없음";
-    list.append(h("button", { class: "item" + (i === selected ? " sel" : ""), onclick: () => { selected = i; renderAll(); } },
+function renderPlacements(box) {
+  const options = (isDefault) => [
+    ...(isDefault ? [] : [h("option", { value: "__default" }, "기본값 따름")]),
+    h("option", { value: "__none" }, "띄우지 않음"),
+    ...model.banners.map((b) => h("option", { value: "b:" + b.id }, `${bannerName(b)}${b.enabled ? "" : " (꺼짐)"}`)),
+  ];
+  const valueOf = (key) => {
+    if (key !== DEFAULT_KEY && !(key in model.placements)) return "__default";
+    const id = model.placements[key];
+    return id == null ? "__none" : "b:" + id;
+  };
+  const setValue = (key, v) => {
+    if (v === "__default") delete model.placements[key];
+    else if (v === "__none") { if (key === DEFAULT_KEY) delete model.placements[key]; else model.placements[key] = null; }
+    else model.placements[key] = v.slice(2);
+    selApp = key;
+    changed(true);
+  };
+  const rowFor = (key) => {
+    const a = key === DEFAULT_KEY ? null : appOf(key);
+    const sel = h("select", { onclick: (e) => e.stopPropagation(), onchange: (e) => setValue(key, e.target.value) }, options(key === DEFAULT_KEY));
+    sel.value = valueOf(key);
+    const st = appStatus(key);
+    const inherits = key !== DEFAULT_KEY && !(key in model.placements);
+    const sub = key === DEFAULT_KEY ? "아래에서 '기본값 따름'인 앱, 새로 추가되는 앱" : a.integrated ? a.id : a.id + " · 아직 배너 기능 없음";
+    return h("tr", { class: (key === DEFAULT_KEY ? "default " : "") + (selApp === key ? "sel" : ""), onclick: () => { selApp = key; renderAll(); } },
+      h("td", { style: "width:38%" }, appCell(a, sub)),
+      h("td", { style: "width:32%" }, sel),
+      h("td", {}, h("div", { class: "result" },
+        st.b ? h("span", {}, (inherits ? "→ " : "") + bannerName(st.b)) : "",
+        h("span", { class: "badge " + st.cls }, st.label))));
+  };
+  const broken = brokenPlacements();
+  box.append(h("div", { class: "card" },
+    h("h2", {}, "앱별 배너", h("span", { class: "spacer" }), h("span", { class: "hint", style: "margin:0;font-weight:400" }, "앱마다 배너는 하나만 뜹니다 · 하루 1번")),
+    broken.length ? h("div", { class: "problems err" }, "없는 배너를 가리키는 앱이 있습니다: ", broken.map(([k]) => k === DEFAULT_KEY ? "기본값" : appName(k)).join(", ")) : "",
+    h("table", { class: "grid" },
+      h("thead", {}, h("tr", {}, h("th", {}, "앱"), h("th", {}, "띄울 배너"), h("th", {}, "지금 상태"))),
+      h("tbody", {}, rowFor(DEFAULT_KEY), model.appCatalog.filter((a) => a.id).map((a) => rowFor(a.id)))),
+    model.banners.length ? "" : h("p", { class: "hint" }, "아직 배너가 없습니다. '배너' 탭에서 먼저 만드세요."),
+    h("p", { class: "hint" }, "'아직 배너 기능 없음'은 promo_banner 패키지를 넣은 업데이트가 나가기 전인 앱입니다. 미리 골라 둘 수 있고, 업데이트가 나가면 그때부터 뜹니다. 앱 목록 탭에서 표시를 바꿉니다.")));
+}
+
+function renderBanners(box) {
+  const list = h("div", { class: "list" });
+  if (!model.banners.length) list.append(h("div", { class: "empty" }, "아직 배너가 없습니다."));
+  model.banners.forEach((b, i) => {
+    const [label, cls] = bannerStatus(b);
+    const img = b.image.ko || b.image.en || Object.values(b.image).find(Boolean);
+    const u = usageOf(b.id);
+    const usage = u.isDefault ? `기본값 · 앱 ${u.apps.length}개` : u.apps.length ? `앱 ${u.apps.length}개에 사용 중` : "아무 앱에도 안 걸림";
+    list.append(h("button", { class: "item" + (i === selBanner ? " sel" : ""), onclick: () => { selBanner = i; renderAll(); } },
       h("div", { class: "thumb", style: img ? `background-image:url("${previewSrc(img)}")` : "" }),
-      h("div", { class: "meta" },
-        h("div", { class: "name" }, c.title || c.id || "(이름 없음)"),
-        h("div", { class: "sub" }, `${targets} · ${c.start || "지금"} ~ ${c.end || "계속"}`)),
+      h("div", { class: "meta" }, h("div", { class: "name" }, bannerName(b) || "(이름 없음)"), h("div", { class: "sub" }, `${b.start || "지금"} ~ ${b.end || "계속"} · ${usage}`)),
       h("span", { class: "badge " + cls }, label)));
   });
+  const editor = h("div", { class: "card" });
+  renderEditor(editor);
+  box.append(h("div", { class: "split" },
+    h("div", { class: "card" }, h("h2", {}, "배너", h("span", { class: "spacer" }), h("button", { onclick: addBanner }, "+ 새 배너")), list),
+    editor));
 }
 
-function setAndRefresh(fn, full = false) { return (e) => { fn(e); if (full) renderAll(); else { renderList(); renderPreview(); renderSim(); refreshHeader(); renderProblems(); } }; }
-
 let problemsBox = null;
-function renderProblems() {
-  const c = model.campaigns[selected];
-  if (!problemsBox || !c) return;
-  const { errors, warnings } = problemsOf(c, model.campaigns);
+function renderProblems(b) {
+  if (!problemsBox) return;
+  const { errors, warnings } = problemsOf(b);
   problemsBox.replaceChildren(
     errors.length ? h("div", { class: "problems err" }, h("b", {}, "저장하기 전에 고쳐야 할 것"), h("ul", {}, errors.map((t) => h("li", {}, t)))) : "",
     warnings.length ? h("div", { class: "problems warn" }, h("b", {}, "확인해 볼 것"), h("ul", {}, warnings.map((t) => h("li", {}, t)))) : "");
 }
 
-function renderEditor() {
-  const box = $("editor"); box.replaceChildren();
-  const c = model.campaigns[selected];
-  if (!c) { box.append(h("div", { class: "empty" }, "왼쪽에서 배너를 고르거나 새 배너를 만드세요.")); problemsBox = null; return; }
-  const input = (attrs, get, set, full) => { const el = h("input", attrs); el.value = get() ?? ""; el.addEventListener("input", setAndRefresh(() => set(el.value), false)); if (full) el.addEventListener("change", () => renderAll()); return el; };
-  const num = (get, set, attrs = {}) => { const el = h("input", { type: "number", step: "1", ...attrs }); el.value = get() ?? ""; el.addEventListener("input", setAndRefresh(() => set(el.value === "" ? null : parseInt(el.value, 10)))); return el; };
-
+function renderEditor(box) {
+  const b = model.banners[selBanner];
+  if (!b) { box.append(h("div", { class: "empty" }, "왼쪽에서 배너를 고르거나 새 배너를 만드세요.")); problemsBox = null; return; }
+  const soft = () => { renderProblems(b); changed(false); };
+  const input = (attrs, get, set, rerender) => {
+    const el = h("input", attrs); el.value = get() ?? "";
+    el.addEventListener("input", () => { set(el.value); soft(); });
+    if (rerender) el.addEventListener("change", () => changed(true));
+    return el;
+  };
   problemsBox = h("div");
-  const enabled = h("input", { type: "checkbox", checked: c.enabled, onchange: setAndRefresh((e) => (c.enabled = e.target.checked)) });
 
-  // 홍보할 앱: 고르면 링크를 채우고 그 앱 자신은 제외한다.
-  const promotes = h("select", {}, h("option", { value: "" }, "— 직접 입력 —"), model.appCatalog.filter((a) => a.id).map((a) => h("option", { value: a.id }, a.name || a.id)));
-  promotes.value = c.promotes;
+  // ID를 바꾸면 그 배너를 가리키던 배치도 함께 바꾼다.
+  let idBefore = b.id;
+  const idInput = input({ type: "text", placeholder: "sleepbible-2026-12" }, () => b.id, (v) => {
+    b.id = v.trim().toLowerCase();
+    for (const [k, id] of Object.entries(model.placements)) if (id === idBefore) model.placements[k] = b.id;
+    idBefore = b.id;
+  }, true);
+
+  const promotes = h("select", {}, h("option", { value: "" }, "— 앱이 아님 (직접 입력) —"), model.appCatalog.filter((a) => a.id).map((a) => h("option", { value: a.id }, a.name || a.id)));
+  promotes.value = b.promotes;
   promotes.addEventListener("change", () => {
-    const prev = c.promotes;
-    c.promotes = promotes.value;
-    const a = model.appCatalog.find((x) => x.id === c.promotes);
+    b.promotes = promotes.value;
+    const a = appOf(b.promotes);
     if (a) {
-      if (a.ios) c.link.ios = a.ios;
-      if (a.android) c.link.android = a.android;
-      if (prev && prev !== a.id) c.excludeApps = c.excludeApps.filter((x) => x !== prev);
-      if (!c.excludeApps.includes(a.id)) c.excludeApps.push(a.id);
-      c.apps = c.apps.filter((x) => x !== a.id);
-      if (!c.apps.length) c.apps = ["*"];
-      if (!c.title) c.title = `${a.name} 홍보`;
+      if (a.ios) b.link.ios = a.ios;
+      if (a.android) b.link.android = a.android;
+      if (!b.title) b.title = `${a.name} 홍보`;
     }
-    renderAll();
+    changed(true);
   });
 
-  // 띄울 앱
-  const allApps = h("input", { type: "checkbox", checked: c.apps.includes("*"), onchange: (e) => { c.apps = e.target.checked ? ["*"] : []; renderAll(); } });
-  const appChecks = h("div", { class: "apps" }, model.appCatalog.filter((a) => a.id).map((a) => {
-    const self = a.id === c.promotes;
-    const on = self ? false : c.apps.includes("*") ? !c.excludeApps.includes(a.id) : c.apps.includes(a.id) && !c.excludeApps.includes(a.id);
-    const cb = h("input", { type: "checkbox", checked: on, disabled: self, onchange: (e) => {
-      if (c.apps.includes("*")) {
-        c.excludeApps = e.target.checked ? c.excludeApps.filter((x) => x !== a.id) : [...new Set([...c.excludeApps, a.id])];
-      } else {
-        c.apps = e.target.checked ? [...new Set([...c.apps, a.id])] : c.apps.filter((x) => x !== a.id);
-        if (e.target.checked) c.excludeApps = c.excludeApps.filter((x) => x !== a.id);
-      }
-      renderAll();
-    } });
-    return h("label", { class: self ? "self" : "", title: a.id }, cb, a.name || a.id, self ? " (홍보 대상)" : "");
-  }));
-  const unknownTargets = [...c.apps, ...c.excludeApps].filter((x) => x !== "*" && !model.appCatalog.some((a) => a.id === x));
-
-  // 이미지
   const images = h("div", { class: "images" }, LANGS.map(([lang, name]) => {
-    const url = c.image[lang];
-    const file = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp", hidden: true, onchange: (e) => e.target.files[0] && addImage(c, lang, e.target.files[0]) });
+    const url = b.image[lang];
+    const file = h("input", { type: "file", accept: "image/png,image/jpeg,image/webp", hidden: true, onchange: (e) => e.target.files[0] && addImage(b, lang, e.target.files[0]) });
     const p = pending.get(fileOf(url));
     const drop = h("div", { class: "drop", onclick: (e) => { if (!e.target.closest(".rm")) file.click(); } },
       h("span", { class: "lang" }, name),
-      url ? h("img", { src: previewSrc(url), alt: "", style: `aspect-ratio:${c.aspectRatio}; object-fit:cover` }) : h("div", { class: "ph" }, "이미지를 끌어다 놓거나 눌러서 고르기"),
-      url ? h("button", { class: "rm", onclick: () => { delete c.image[lang]; renderAll(); } }, "빼기") : "",
+      url ? h("img", { src: previewSrc(url), alt: "", style: `aspect-ratio:${b.aspectRatio}; object-fit:cover` }) : h("div", { class: "ph" }, "이미지를 끌어다 놓거나 눌러서 고르기"),
+      url ? h("button", { class: "rm", onclick: () => { delete b.image[lang]; changed(true); } }, "빼기") : "",
       h("div", { class: "info" }, p ? `${p.width}×${p.height} · ${kb(p.bytes)} · 저장 전` : url ? (fileOf(url) || url) : "1080×720 권장"),
       file);
     drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.add("over"); });
     drop.addEventListener("dragleave", () => drop.classList.remove("over"));
-    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) addImage(c, lang, f); });
+    drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer.files[0]; if (f) addImage(b, lang, f); });
     return drop;
   }));
 
+  const u = usageOf(b.id);
+  const usageText = [u.isDefault ? "기본값" : null, ...u.apps.map(appName)].filter(Boolean);
+  const dismiss = h("select", {}, DISMISS.map(([v, label]) => h("option", { value: v }, label)));
+  dismiss.value = b.dismissButton;
+  dismiss.addEventListener("change", () => { b.dismissButton = dismiss.value; soft(); });
+  const memo = h("textarea", {}); memo.value = b.memo; memo.addEventListener("input", () => { b.memo = memo.value; soft(); });
+  const enabled = h("input", { type: "checkbox", checked: b.enabled, onchange: (e) => { b.enabled = e.target.checked; changed(true); } });
+
   box.append(
-    h("h2", {}, c.title || c.id || "새 배너", h("span", { class: "spacer" }),
-      h("label", { class: "switch" }, enabled, h("i"), "켜기")),
+    h("h2", {}, bannerName(b) || "새 배너", h("span", { class: "spacer" }), h("label", { class: "switch" }, enabled, h("i"), "켜기")),
     problemsBox,
+    h("div", { class: "usage" }, usageText.length ? ["사용 중: ", h("b", {}, usageText.join(", "))] : "아직 어느 앱에도 걸려 있지 않습니다. '앱별 배너' 탭에서 고르세요."),
     h("div", { class: "row" },
-      h("label", { class: "field" }, h("span", {}, "이름 (관리용)"), input({ type: "text", placeholder: "예: 슬립 바이블 연말 홍보" }, () => c.title, (v) => (c.title = v))),
-      h("label", { class: "field" }, h("span", {}, "ID"), input({ type: "text", placeholder: "sleepbible-2026-12" }, () => c.id, (v) => (c.id = v.trim().toLowerCase()), true),
-        h("div", { class: "hint" }, "노출 횟수를 이 이름으로 셉니다. 바꾸면 새 배너로 취급합니다."))),
-    h("label", { class: "field" }, h("span", {}, "홍보할 앱"), promotes,
-      h("div", { class: "hint" }, "고르면 스토어 링크를 채우고, 그 앱 자신에게는 띄우지 않습니다.")),
+      h("label", { class: "field" }, h("span", {}, "이름 (관리용)"), input({ type: "text", placeholder: "예: 슬립 바이블 연말 홍보" }, () => b.title, (v) => (b.title = v), true)),
+      h("label", { class: "field" }, h("span", {}, "ID"), idInput, h("div", { class: "hint" }, "기기의 노출·숨김 기록을 이 이름으로 셉니다. 바꾸면 새 배너로 취급합니다."))),
+    h("label", { class: "field" }, h("span", {}, "홍보할 앱"), promotes, h("div", { class: "hint" }, "고르면 스토어 링크를 채우고, 그 앱 자신에게는 뜨지 않습니다.")),
     h("div", { class: "field" }, h("span", { class: "field-title" }, "배너 이미지"), images,
-      h("div", { class: "hint" }, `가로:세로 ${c.aspectRatio} · 1080px보다 크면 자동으로 줄입니다 · 오른쪽 위 모서리는 닫기 버튼이 가립니다.`)),
+      h("div", { class: "hint" }, `가로:세로 ${b.aspectRatio} · 1080px보다 크면 자동으로 줄입니다 · 이미지가 시트 폭을 꽉 채우고 위 두 모서리가 둥글게 잘립니다.`)),
     h("div", { class: "field-title" }, "누르면 열 링크"),
     h("div", { class: "row" },
-      h("label", { class: "field" }, h("span", {}, "iOS 앱스토어 ID"), input({ type: "text", inputmode: "numeric", placeholder: "6760937136" }, () => appStoreId(c.link.ios), (v) => (c.link.ios = appStoreUrl(v)), true),
+      h("label", { class: "field" }, h("span", {}, "iOS 앱스토어 ID"), input({ type: "text", inputmode: "numeric", placeholder: "6760937136" }, () => appStoreId(b.link.ios), (v) => (b.link.ios = appStoreUrl(v)), true),
         h("div", { class: "hint" }, "App Store Connect → 앱 정보의 Apple ID 숫자")),
-      h("label", { class: "field" }, h("span", {}, "Android (플레이스토어)"), input({ type: "url", placeholder: "https://play.google.com/store/apps/details?id=…" }, () => c.link.android, (v) => (c.link.android = v)))),
-    h("label", { class: "field" }, h("span", {}, "그 밖 (웹페이지)"), input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => c.link.default, (v) => (c.link.default = v)),
+      h("label", { class: "field" }, h("span", {}, "Android (플레이스토어)"), input({ type: "url", placeholder: "https://play.google.com/store/apps/details?id=…" }, () => b.link.android, (v) => (b.link.android = v)))),
+    h("label", { class: "field" }, h("span", {}, "그 밖 (웹페이지)"), input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => b.link.default, (v) => (b.link.default = v)),
       h("div", { class: "hint" }, "iOS·Android 링크가 없는 기기에서 엽니다.")),
-    h("div", { class: "field" }, h("span", { class: "field-title" }, "띄울 앱"),
-      h("label", { style: "display:flex;gap:6px;align-items:center;margin-bottom:6px;font-size:13px" }, allApps, "모든 앱 (새로 추가되는 앱 포함)"),
-      appChecks,
-      unknownTargets.length ? h("div", { class: "hint" }, "목록에 없는 앱 ID: " + unknownTargets.join(", ")) : ""),
     h("div", { class: "row" },
-      h("label", { class: "field" }, h("span", {}, "시작일"), input({ type: "date" }, () => c.start, (v) => (c.start = v)), h("div", { class: "hint" }, "비우면 바로")),
-      h("label", { class: "field" }, h("span", {}, "종료일 (그날 포함)"), input({ type: "date" }, () => c.end, (v) => (c.end = v)), h("div", { class: "hint" }, "비우면 계속"))),
-    h("div", { class: "row" },
-      h("label", { class: "field" }, h("span", {}, "하루 최대 노출"), num(() => c.maxPerDay, (v) => (c.maxPerDay = v), { min: "1" })),
-      h("label", { class: "field" }, h("span", {}, "기기당 총 노출"), num(() => c.maxTotal, (v) => (c.maxTotal = v && v > 0 ? v : null), { min: "0", placeholder: "제한 없음" })),
-      h("label", { class: "field" }, h("span", {}, "우선순위"), num(() => c.priority, (v) => (c.priority = v ?? 0)), h("div", { class: "hint" }, "클수록 먼저"))),
-    h("label", { class: "field" }, h("span", {}, "닫기 옆 버튼"), (() => {
-      const el = h("select", {}, DISMISS.map(([v, label]) => h("option", { value: v }, label)));
-      el.value = c.dismissButton;
-      el.addEventListener("change", setAndRefresh(() => (c.dismissButton = el.value)));
-      return el;
-    })(), h("div", { class: "hint" }, "'오늘 그만 보기'는 그날 자정까지, '일주일간 열지 않기'는 오늘 포함 7일 동안 그 기기에서 이 배너만 숨깁니다. 앱 언어가 한국어가 아니면 영어로 보입니다.")),
-    h("label", { class: "field" }, h("span", {}, "메모 (관리용)"), (() => { const t = h("textarea", {}); t.value = c.memo; t.addEventListener("input", setAndRefresh(() => (c.memo = t.value))); return t; })()),
+      h("label", { class: "field" }, h("span", {}, "시작일"), input({ type: "date" }, () => b.start, (v) => (b.start = v), true), h("div", { class: "hint" }, "비우면 바로")),
+      h("label", { class: "field" }, h("span", {}, "종료일 (그날 포함)"), input({ type: "date" }, () => b.end, (v) => (b.end = v), true), h("div", { class: "hint" }, "비우면 계속. 끝나면 이 배너를 고른 모든 앱에서 내려갑니다."))),
+    h("label", { class: "field" }, h("span", {}, "닫기 옆 버튼"), dismiss,
+      h("div", { class: "hint" }, "'오늘 그만 보기'는 그날 자정까지, '일주일간 열지 않기'는 오늘 포함 7일 동안 그 기기에서 이 배너를 숨깁니다. 앱 언어가 한국어가 아니면 영어로 보입니다.")),
+    h("label", { class: "field" }, h("span", {}, "메모 (관리용)"), memo),
     h("div", { class: "row", style: "margin-top:8px" },
-      h("button", { onclick: () => duplicate(c) }, "복제"),
+      h("button", { style: "flex:0", onclick: () => duplicate(b) }, "복제"),
       h("span"),
-      h("button", { class: "danger", onclick: () => remove(selected) }, "배너 삭제")),
-  );
-  renderProblems();
+      h("button", { class: "danger", style: "flex:0", onclick: () => removeBanner(selBanner) }, "배너 삭제")));
+  renderProblems(b);
 }
 
-function renderCatalog() {
-  $("catalogCount").textContent = model.appCatalog.length;
-  const body = $("catalog"); body.replaceChildren();
-  model.appCatalog.forEach((a, i) => {
-    const f = (key, ph) => { const el = h("input", { type: "text", placeholder: ph }); el.value = a[key]; el.addEventListener("input", setAndRefresh(() => (a[key] = el.value))); el.addEventListener("change", () => renderAll()); return el; };
-    const fId = () => {
-      const el = h("input", { type: "text", inputmode: "numeric", placeholder: "앱스토어 ID (숫자)" });
-      el.value = appStoreId(a.ios);
-      el.addEventListener("input", setAndRefresh(() => (a.ios = appStoreUrl(el.value))));
-      el.addEventListener("change", () => { if (a.ios && !isAppStoreUrl(a.ios)) toast(`${a.name || a.id}: 앱스토어 ID는 숫자만 넣어 주세요.`, true); renderAll(); });
-      return el;
-    };
-    body.append(
-      h("tr", {}, h("td", {}, f("name", "앱 이름")), h("td", {}, f("id", "번들 ID")),
-        h("td", { rowspan: 2, style: "width:1%;vertical-align:middle" }, h("button", { class: "ghost danger", title: "목록에서 빼기", onclick: () => { model.appCatalog.splice(i, 1); renderAll(); } }, "✕"))),
-      h("tr", {}, h("td", {}, fId()), h("td", { style: "padding-bottom:10px" }, f("android", "플레이스토어 링크"))));
-  });
+function renderCatalog(box) {
+  const idInput = h("input", { type: "text", inputmode: "numeric", placeholder: "앱스토어 ID 숫자 (예: 6760937136)", style: "max-width:280px" });
+  const addBtn = h("button", { class: "primary", style: "flex:0" }, "가져오기");
+  const doAdd = async () => {
+    const id = appStoreId(appStoreUrl(idInput.value));
+    if (!/^\d{6,12}$/.test(id)) { toast("앱스토어 ID 숫자를 넣어 주세요.", true); return; }
+    addBtn.disabled = true;
+    try {
+      const info = await lookupApp(id);
+      const existing = model.appCatalog.find((a) => a.id === info.bundleId);
+      if (existing) {
+        Object.assign(existing, { ios: info.ios, icon: info.icon, name: existing.name || info.name });
+        toast(`${existing.name}: 이미 있는 앱이라 스토어 링크와 아이콘만 갱신했습니다.`);
+      } else {
+        model.appCatalog.push({ id: info.bundleId, name: info.name, ios: info.ios, android: "", icon: info.icon, integrated: false });
+        toast(`${info.name}을(를) 추가했습니다.`);
+      }
+      idInput.value = "";
+      changed(true);
+    } catch (e) { toast(e.message, true, 6000); } finally { addBtn.disabled = false; }
+  };
+  addBtn.onclick = doAdd;
+  idInput.addEventListener("keydown", (e) => { if (e.key === "Enter") doAdd(); });
+
+  const field = (a, key, ph, map = (v) => v, show = (v) => v) => {
+    const el = h("input", { type: "text", placeholder: ph }); el.value = show(a[key]);
+    el.addEventListener("input", () => { a[key] = map(el.value); changed(false); });
+    el.addEventListener("change", () => changed(true));
+    return el;
+  };
+  const rows = model.appCatalog.map((a, i) => h("tr", {},
+    h("td", { style: "width:44px" }, a.icon ? h("img", { src: a.icon, alt: "" }) : h("div", { class: "noicon" })),
+    h("td", {}, field(a, "name", "앱 이름")),
+    h("td", {}, field(a, "id", "번들 ID")),
+    h("td", { style: "width:130px" }, field(a, "ios", "앱스토어 ID", appStoreUrl, appStoreId)),
+    h("td", {}, field(a, "android", "플레이스토어 링크")),
+    h("td", { style: "width:90px;text-align:center" }, h("input", { type: "checkbox", checked: a.integrated, title: "promo_banner 패키지를 넣은 버전이 출시됨", onchange: (e) => { a.integrated = e.target.checked; changed(true); } })),
+    h("td", { style: "width:1%;white-space:nowrap" },
+      a.ios ? h("button", { class: "ghost", title: "앱스토어에서 이름·아이콘 다시 가져오기", onclick: async () => {
+        try { const info = await lookupApp(appStoreId(a.ios)); a.icon = info.icon; if (!a.id) a.id = info.bundleId; changed(true); toast("아이콘을 갱신했습니다."); } catch (e) { toast(e.message, true); }
+      } }, "↻") : "",
+      h("button", { class: "ghost danger", title: "목록에서 빼기", onclick: () => {
+        if (!confirm(`'${a.name || a.id}'을(를) 앱 목록에서 뺄까요? 이 앱의 배너 설정도 함께 지워집니다.`)) return;
+        delete model.placements[a.id];
+        model.appCatalog.splice(i, 1); changed(true);
+      } }, "✕"))));
+
+  box.append(h("div", { class: "card" },
+    h("h2", {}, "앱 목록"),
+    h("div", { class: "row", style: "margin-bottom:6px" }, idInput, addBtn, h("span")),
+    h("p", { class: "hint", style: "margin-top:0" }, "앱스토어 ID만 넣으면 이름·번들 ID·아이콘을 앱스토어에서 가져옵니다. 출시 전 앱은 아래 '직접 추가'로 넣으세요."),
+    h("table", { class: "catalog" },
+      h("thead", {}, h("tr", {}, h("th"), h("th", {}, "이름"), h("th", {}, "번들 ID"), h("th", {}, "앱스토어 ID"), h("th", {}, "플레이스토어"), h("th", { style: "text-align:center" }, "배너 기능 출시"), h("th"))),
+      h("tbody", {}, rows)),
+    h("button", { style: "margin-top:10px", onclick: () => { model.appCatalog.push({ id: "", name: "", ios: "", android: "", icon: "", integrated: false }); changed(true); } }, "+ 직접 추가"),
+    h("p", { class: "hint" }, "'배너 기능 출시'는 promo_banner 패키지를 넣은 버전이 앱스토어에 나간 앱에 체크합니다. 체크하지 않아도 배너를 골라 둘 수 있습니다(표시용).")));
+}
+
+/** 애플 공개 조회. 출시된 앱만 나온다. */
+async function lookupApp(id) {
+  let r = null;
+  for (const country of ["kr", "us"]) {
+    const res = await fetch(`https://itunes.apple.com/lookup?id=${id}&country=${country}`);
+    const j = await res.json();
+    if (j.resultCount) { r = j.results[0]; break; }
+  }
+  if (!r) throw new Error(`앱스토어에서 ${id}를 찾지 못했습니다. 출시 전이면 '직접 추가'로 넣어 주세요.`);
+  return { bundleId: r.bundleId, name: String(r.trackName || "").split(/\s*[:：\-–]\s/)[0].trim(), ios: appStoreUrl(id), icon: r.artworkUrl100 || r.artworkUrl60 || "" };
 }
 
 function renderPreview() {
   const phone = $("phone");
   phone.className = "phone" + ($("pvDark").checked ? " dark" : "");
-  const c = model.campaigns[selected];
+  let b = null, title = "";
+  if (tab === "banners") { b = model.banners[selBanner]; title = b ? "" : ""; }
+  else if (tab === "placements") {
+    const st = appStatus(selApp);
+    b = st.b;
+    title = `${selApp === DEFAULT_KEY ? "기본값" : appName(selApp)}: ${b ? bannerName(b) : "띄우지 않음"}${st.b && st.cls !== "on" ? ` (${st.label})` : ""}`;
+  }
+  $("pvTitle").textContent = title;
   const lang = $("pvLang").value;
-  const img = c && (c.image[lang] || c.image.default || Object.values(c.image).find(Boolean));
-  phone.replaceChildren(h("div", { class: "app" }, h("div", { style: "width:60%" }), h("div"), h("div", { style: "width:80%" }), h("div"), h("div", { style: "width:40%" })));
-  if (!img) { phone.append(h("div", { class: "nothing" }, c ? "이미지를 올리면 여기에 보입니다." : "")); return; }
-  phone.append(h("div", { class: "dim" }), h("div", { class: "sheet" + (c.dismissButton === "none" ? "" : " has-actions") },
-    h("div", { class: "banner", style: `aspect-ratio:${c.aspectRatio}` }, h("img", { src: previewSrc(img), alt: "" }), c.dismissButton === "none" ? h("div", { class: "x" }, "✕") : ""),
-    c.dismissButton === "none" ? "" : h("div", { class: "actions" }, h("span", {}, DISMISS_LABEL[c.dismissButton][lang]), h("b", {}, lang === "ko" ? "닫기" : "Close"))));
+  const img = b && (b.image[lang] || b.image.default || Object.values(b.image).find(Boolean));
+  phone.replaceChildren(h("div", { class: "appbg" }, h("div", { style: "width:60%" }), h("div"), h("div", { style: "width:80%" }), h("div"), h("div", { style: "width:40%" })));
+  if (!img) { phone.append(h("div", { class: "nothing" }, b ? "이미지를 올리면 여기에 보입니다." : tab === "catalog" ? "" : "배너 없음")); return; }
+  const actions = b.dismissButton !== "none";
+  phone.append(h("div", { class: "dim" }), h("div", { class: "sheet" + (actions ? " has-actions" : "") },
+    h("div", { class: "banner", style: `aspect-ratio:${b.aspectRatio}` }, h("img", { src: previewSrc(img), alt: "" }), actions ? "" : h("div", { class: "x" }, "✕")),
+    actions ? h("div", { class: "actions" }, h("span", {}, DISMISS_LABEL[b.dismissButton][lang]), h("b", {}, lang === "ko" ? "닫기" : "Close")) : ""));
 }
 
-function renderSim() {
-  const sel = $("simApp"), prev = sel.value;
-  sel.replaceChildren(...model.appCatalog.filter((a) => a.id).map((a) => h("option", { value: a.id }, a.name || a.id)));
-  if (prev && model.appCatalog.some((a) => a.id === prev)) sel.value = prev;
-  if (!$("simDate").value) $("simDate").value = today();
-  const out = $("simResult"); out.replaceChildren();
-  if (!sel.value) { out.append(h("span", { class: "muted" }, "앱 목록에 앱을 추가하세요.")); return; }
-  const r = simulate(sel.value, $("simPlatform").value, $("simLang").value, $("simDate").value);
-  if (!r.length) { out.append(h("span", { class: "muted" }, "이 조건에서는 아무 배너도 뜨지 않습니다.")); return; }
-  out.append(h("b", {}, "처음 켜면: ", r[0].c.title || r[0].c.id),
-    h("div", { class: "muted", style: "word-break:break-all" }, "누르면 → " + r[0].link),
-    r.length > 1 ? h("ol", { start: 2 }, r.slice(1).map((x) => h("li", {}, x.c.title || x.c.id))) : "",
-    r.length > 1 ? h("div", { class: "hint" }, "앞 배너를 오늘 다 보면 다음 배너가 뜹니다(간격 규칙은 따름).") : "");
-}
-
-// ───────── 동작 ─────────
-function newCampaign() {
+// ───────── 배너 추가·복제·삭제 ─────────
+function newBannerId() {
   const base = `promo-${today().replace(/-/g, "")}`;
   let id = base, n = 2;
-  while (model.campaigns.some((c) => c.id === id)) id = `${base}-${n++}`;
-  return { id, enabled: true, title: "", memo: "", promotes: "", image: {}, aspectRatio: DEFAULT_RATIO, link: {}, apps: ["*"], excludeApps: [], start: "", end: "", maxPerDay: 1, maxTotal: null, priority: 0, dismissButton: "week", extra: {} };
+  while (model.banners.some((b) => b.id === id)) id = `${base}-${n++}`;
+  return id;
 }
-function duplicate(c) {
-  const copy = JSON.parse(JSON.stringify(c));
-  copy.id = newCampaign().id; copy.title = (c.title || c.id) + " 복사본"; copy.enabled = false;
-  model.campaigns.splice(selected + 1, 0, copy); selected++; renderAll();
-  toast("복제했습니다. 복사본은 꺼진 상태입니다.");
+function addBanner() {
+  model.banners.unshift({ id: newBannerId(), enabled: true, title: "", memo: "", promotes: "", image: {}, aspectRatio: DEFAULT_RATIO, link: {}, start: "", end: "", dismissButton: "week", extra: {} });
+  selBanner = 0; changed(true);
 }
-function remove(i) {
-  const c = model.campaigns[i];
-  if (!confirm(`'${c.title || c.id}' 배너를 지울까요?\n저장해야 실제로 반영됩니다. 잠시 끄려면 삭제 대신 '켜기'를 끄세요.`)) return;
-  model.campaigns.splice(i, 1); selected = Math.max(0, Math.min(selected, model.campaigns.length - 1)); renderAll();
+function duplicate(b) {
+  const copy = JSON.parse(JSON.stringify(b));
+  copy.id = newBannerId(); copy.title = bannerName(b) + " 복사본";
+  model.banners.splice(selBanner + 1, 0, copy); selBanner++; changed(true);
+  toast("복제했습니다. 복사본은 아직 어느 앱에도 걸려 있지 않습니다.");
+}
+function removeBanner(i) {
+  const b = model.banners[i];
+  const u = usageOf(b.id);
+  const using = [u.isDefault ? "기본값" : null, ...u.apps.filter((id) => id in model.placements).map(appName)].filter(Boolean);
+  if (!confirm(`'${bannerName(b)}' 배너를 지울까요?${using.length ? `\n이 배너를 고른 곳(${using.join(", ")})은 '띄우지 않음'이 됩니다.` : ""}\n잠시 내리려면 삭제 대신 '켜기'를 끄세요.`)) return;
+  for (const [k, id] of Object.entries(model.placements)) if (id === b.id) { if (k === DEFAULT_KEY) delete model.placements[k]; else model.placements[k] = null; }
+  model.banners.splice(i, 1); selBanner = Math.max(0, Math.min(selBanner, model.banners.length - 1)); changed(true);
 }
 
-async function load() {
+// ───────── 불러오기·저장 ─────────
+async function load({ quiet = false } = {}) {
   $("btnReload").disabled = true;
   try {
     // 배포를 기다리지 않도록 사이트가 아닌 저장소에서 바로 읽는다.
-    const file = await gh(repoPath(`/contents/${MANIFEST_PATH}?ref=${BRANCH}`));
-    let json = { version: 1, minIntervalHours: DEFAULT_INTERVAL, appCatalog: [], campaigns: [] };
-    if (file) json = JSON.parse(b64ToText(file.content));
-    loadedSha = file ? file.sha : null;
-    model = fromJson(json);
-    savedJson = file ? toJsonText(model) : "";
+    const [l, d] = await Promise.all([readFile(LIVE_PATH), readFile(DRAFT_PATH)]);
+    live = { sha: l.sha, text: l.sha ? toText(parseModel(l.text)) : "" };
+    draft = d.sha ? { sha: d.sha, text: toText(parseModel(d.text)) } : { sha: null, text: live.text };
+    model = parseModel(draft.text);
     pending.clear();
-    selected = Math.min(selected, Math.max(0, model.campaigns.length - 1));
+    // 이 브라우저에 남은 고치던 내용
+    const saved = JSON.parse(localStorage.getItem(AUTOSAVE_KEY) || "null");
+    if (saved && saved.text !== draft.text) {
+      const same = saved.baseDraftSha === draft.sha && saved.baseLiveSha === live.sha;
+      if (same || confirm("이 브라우저에 저장하지 않고 고치던 내용이 있습니다. 그사이 다른 곳에서 초안이 바뀌었는데, 고치던 내용을 되살릴까요?\n(취소하면 버립니다)")) {
+        model = parseModel(saved.text);
+        for (const [name, img] of saved.pending || []) registerPending(name, img);
+        if (!quiet) toast("임시 저장하지 않은 고치던 내용을 되살렸습니다.");
+      } else localStorage.removeItem(AUTOSAVE_KEY);
+    }
+    selBanner = Math.min(selBanner, Math.max(0, model.banners.length - 1));
     renderAll();
   } catch (e) {
     toast("불러오지 못했습니다: " + e.message, true, 8000);
   } finally { $("btnReload").disabled = false; }
 }
 
-async function save() {
-  const btn = $("btnSave");
+const imagesIn = (text) => {
+  if (!text) return new Set();
+  const m = parseModel(text);
+  return new Set(m.banners.flatMap((b) => Object.values(b.image).map(fileOf).filter(Boolean)));
+};
+
+/** 여러 파일을 한 커밋으로 올린다. 그사이 다른 곳에서 promo.json·draft.json이 바뀌었으면 멈춘다. */
+async function commit({ files, images = [], message, oldTexts, newTexts }) {
+  const ref = await gh(repoPath(`/git/ref/heads/${BRANCH}`));
+  const head = ref.object.sha;
+  const [l, d] = await Promise.all([readFile(LIVE_PATH, head), readFile(DRAFT_PATH, head)]);
+  if (l.sha !== live.sha || d.sha !== draft.sha) {
+    throw new Error("그사이 다른 곳에서 배너 파일이 바뀌었습니다. 고치던 내용은 이 브라우저에 보관돼 있으니 '새로고침'으로 다시 불러와 확인해 주세요.");
+  }
+  const commitObj = await gh(repoPath(`/git/commits/${head}`));
+  const tree = [];
+  for (const [name, img] of images) {
+    const blob = await gh(repoPath("/git/blobs"), { method: "POST", body: { content: img.base64, encoding: "base64" } });
+    tree.push({ path: `${IMAGE_DIR}/${name}`, mode: "100644", type: "blob", sha: blob.sha });
+  }
+  // 라이브·초안 어디에서도 더는 쓰지 않게 된 이미지는 지운다(전에 쓰던 것만. 모르는 파일은 건드리지 않는다).
+  const before = new Set(oldTexts.flatMap((t) => [...imagesIn(t)]));
+  const after = new Set(newTexts.flatMap((t) => [...imagesIn(t)]));
+  for (const name of before) if (!after.has(name)) tree.push({ path: `${IMAGE_DIR}/${name}`, mode: "100644", type: "blob", sha: null });
+  for (const [path, content] of Object.entries(files)) tree.push({ path, mode: "100644", type: "blob", content });
+  const newTree = await gh(repoPath("/git/trees"), { method: "POST", body: { base_tree: commitObj.tree.sha, tree } });
+  const c = await gh(repoPath("/git/commits"), { method: "POST", body: { message, tree: newTree.sha, parents: [head] } });
+  await gh(repoPath(`/git/refs/heads/${BRANCH}`), { method: "PATCH", body: { sha: c.sha, force: false } });
+}
+
+async function saveDraft() {
+  const btn = $("btnDraft");
   btn.disabled = true; btn.textContent = "저장 중…";
   try {
-    const text = toJsonText(model);
-    // 1. 그사이 다른 곳(다른 브라우저, 직접 push)에서 promo.json이 바뀌었으면 멈춘다.
-    const ref = await gh(repoPath(`/git/ref/heads/${BRANCH}`));
-    const head = ref.object.sha;
-    const current = await gh(repoPath(`/contents/${MANIFEST_PATH}?ref=${head}`));
-    if ((current?.sha || null) !== loadedSha) throw new Error("그사이 다른 곳에서 promo.json이 바뀌었습니다. '새로고침'으로 다시 불러온 뒤 고쳐 주세요. (지금 고친 내용은 사라집니다)");
-    const commit = await gh(repoPath(`/git/commits/${head}`));
-
-    // 2. 새 이미지와 promo.json을 한 커밋으로 올린다(배포가 한 번만 돌게).
-    const used = new Set(model.campaigns.flatMap((c) => Object.values(c.image).map(fileOf).filter(Boolean)));
-    const tree = [];
-    for (const [name, img] of pending) {
-      if (!used.has(name)) continue; // 올렸다가 다시 뺀 이미지
-      const blob = await gh(repoPath("/git/blobs"), { method: "POST", body: { content: img.base64, encoding: "base64" } });
-      tree.push({ path: `${IMAGE_DIR}/${name}`, mode: "100644", type: "blob", sha: blob.sha });
-    }
-    // 3. 더는 어느 배너도 쓰지 않는 이미지는 지운다(이전 promo.json이 쓰던 것만).
-    const before = savedJson ? fromJson(JSON.parse(savedJson)) : { campaigns: [] };
-    const removed = new Set(before.campaigns.flatMap((c) => Object.values(c.image).map(fileOf).filter(Boolean)).filter((n) => !used.has(n)));
-    for (const name of removed) tree.push({ path: `${IMAGE_DIR}/${name}`, mode: "100644", type: "blob", sha: null });
-    tree.push({ path: MANIFEST_PATH, mode: "100644", type: "blob", content: text });
-
-    const newTree = await gh(repoPath("/git/trees"), { method: "POST", body: { base_tree: commit.tree.sha, tree } });
-    const names = model.campaigns.filter((c) => c.enabled).map((c) => c.title || c.id);
-    const message = `promo: 홍보 배너 갱신 (켜진 배너 ${names.length}개)\n\n${names.map((n) => "- " + n).join("\n")}\n\n관리 페이지(/promo/admin/)에서 저장함`;
-    const newCommit = await gh(repoPath("/git/commits"), { method: "POST", body: { message, tree: newTree.sha, parents: [head] } });
-    await gh(repoPath(`/git/refs/heads/${BRANCH}`), { method: "PATCH", body: { sha: newCommit.sha, force: false } });
-
-    pending.clear();
-    await load();
-    toast("저장했습니다. 1~2분 뒤 사이트에 배포되고, 앱에는 늦어도 10분 안에 반영됩니다.", false, 7000);
+    const text = toText(model);
+    const used = new Set(imagesIn(text));
+    await commit({
+      files: { [DRAFT_PATH]: text },
+      images: [...pending].filter(([name]) => used.has(name)),
+      message: "promo: 배너 초안 임시 저장\n\n관리 페이지(/promo/admin/)에서 저장함. 앱은 draft.json을 읽지 않는다.",
+      oldTexts: [live.text, draft.text], newTexts: [live.text, text],
+    });
+    localStorage.removeItem(AUTOSAVE_KEY);
+    await load({ quiet: true });
+    toast("임시 저장했습니다. 앱에는 아직 반영되지 않습니다. 준비되면 '배포'를 누르세요.", false, 5000);
   } catch (e) {
-    toast("저장하지 못했습니다: " + e.message, true, 9000);
-  } finally {
-    btn.textContent = "저장하고 배포";
-    refreshHeader();
+    toast("임시 저장하지 못했습니다: " + e.message, true, 9000);
+  } finally { btn.textContent = "임시 저장"; refreshHeader(); }
+}
+
+/** 라이브와 초안의 차이를 사람이 읽을 수 있게. */
+function diffSummary(oldText, newText) {
+  const a = parseModel(oldText), b = parseModel(newText);
+  const out = { placements: [], banners: [], catalog: [] };
+  const fields = { enabled: "켜기", title: "이름", image: "이미지", link: "링크", start: "시작일", end: "종료일", dismissButton: "닫기 옆 버튼", promotes: "홍보할 앱", aspectRatio: "비율" };
+  for (const nb of b.banners) {
+    const ob = a.banners.find((x) => x.id === nb.id);
+    if (!ob) { out.banners.push(`새 배너: ${bannerName(nb)}`); continue; }
+    const ch = Object.keys(fields).filter((k) => JSON.stringify(ob[k]) !== JSON.stringify(nb[k])).map((k) => fields[k]);
+    if (ch.length) out.banners.push(`${bannerName(nb)}: ${ch.join(", ")} 바뀜`);
   }
+  for (const ob of a.banners) if (!b.banners.some((x) => x.id === ob.id)) out.banners.push(`삭제: ${bannerName(ob)}`);
+  // 앱마다 실제로 뜨는 배너가 어떻게 바뀌는지(기본값 상속 포함)
+  const effective = (m, appId) => {
+    const bb = bannerOf(m, placedId(m, appId));
+    if (!bb) return "없음";
+    if (!bb.enabled) return `${bannerName(bb)} (꺼짐)`;
+    if (appId !== DEFAULT_KEY && bb.promotes === appId) return "없음"; // 자기 앱 홍보는 뜨지 않는다
+    return bannerName(bb);
+  };
+  const keys = [DEFAULT_KEY, ...new Set([...b.appCatalog, ...a.appCatalog].map((x) => x.id).filter(Boolean))];
+  for (const k of keys) {
+    const from = effective(a, k), to = effective(b, k);
+    if (from !== to) out.placements.push(`${k === DEFAULT_KEY ? "기본값" : (b.appCatalog.find((x) => x.id === k) || a.appCatalog.find((x) => x.id === k))?.name || k}: ${from} → ${to}`);
+  }
+  if (JSON.stringify(a.appCatalog) !== JSON.stringify(b.appCatalog)) out.catalog.push("앱 목록이 바뀌었습니다 (앱에는 영향 없음).");
+  return out;
+}
+
+function openPublish() {
+  const d = diffSummary(live.text, draft.text);
+  const sec = (title, items) => items.length ? [h("h4", {}, title), h("ul", {}, items.map((t) => h("li", {}, t)))] : [];
+  $("diff").replaceChildren(
+    ...sec("앱에서 뜨는 배너", d.placements),
+    ...sec("배너", d.banners),
+    ...sec("그 밖", d.catalog),
+    !d.placements.length && !d.banners.length && !d.catalog.length ? h("p", { class: "muted" }, "내용 차이는 없고 파일 형식만 정리됩니다.") : "");
+  $("publishDialog").showModal();
+}
+async function publish() {
+  $("publishDialog").close();
+  const btn = $("btnPublish");
+  btn.disabled = true; btn.textContent = "배포 중…";
+  try {
+    const d = diffSummary(live.text, draft.text);
+    const lines = [...d.placements, ...d.banners].map((t) => "- " + t).join("\n");
+    await commit({
+      files: { [LIVE_PATH]: draft.text },
+      message: `promo: 배너 배포\n\n${lines || "- 형식 정리"}\n\n관리 페이지(/promo/admin/)에서 배포함`,
+      oldTexts: [live.text, draft.text], newTexts: [draft.text, draft.text],
+    });
+    await load({ quiet: true });
+    toast("배포했습니다. 1~2분 뒤 사이트에 배포되고, 앱에는 늦어도 10분 안에 반영됩니다.", false, 7000);
+  } catch (e) {
+    toast("배포하지 못했습니다: " + e.message, true, 9000);
+  } finally { btn.textContent = "배포"; refreshHeader(); }
 }
 
 // ───────── 연결 ─────────
-$("btnAdd").onclick = () => { model.campaigns.unshift(newCampaign()); selected = 0; renderAll(); };
-$("btnAddApp").onclick = () => { model.appCatalog.push({ id: "", name: "", ios: "", android: "" }); renderAll(); $("catalogBox").open = true; };
-$("btnSave").onclick = save;
+for (const b of document.querySelectorAll("nav.tabs button")) b.onclick = () => { tab = b.dataset.tab; renderAll(); };
+$("btnDraft").onclick = saveDraft;
+$("btnPublish").onclick = openPublish;
+$("publishOk").onclick = publish;
+$("publishCancel").onclick = () => $("publishDialog").close();
 $("btnReload").onclick = () => {
-  if (!$("dirty").hidden && !confirm("저장하지 않은 변경이 사라집니다. 다시 불러올까요?")) return;
+  if (isDirty() && !confirm("임시 저장하지 않은 변경은 이 브라우저에 보관돼 있습니다. 저장소에서 다시 불러올까요?")) return;
   load();
 };
-$("interval").oninput = setAndRefresh(() => { const v = parseInt($("interval").value, 10); model.minIntervalHours = Number.isInteger(v) && v >= 0 ? v : DEFAULT_INTERVAL; });
 for (const id of ["pvLang", "pvDark"]) $(id).onchange = renderPreview;
-for (const id of ["simApp", "simPlatform", "simLang", "simDate"]) $(id).onchange = renderSim;
 $("btnToken").onclick = () => { $("tokenInput").value = token; $("tokenDialog").showModal(); };
 $("tokenCancel").onclick = () => $("tokenDialog").close();
 $("tokenOk").onclick = async () => {
@@ -783,9 +977,9 @@ $("tokenForget").onclick = async () => {
   token = ""; localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
   $("tokenDialog").close(); await checkToken(); toast("연결을 해제했습니다.");
 };
-window.addEventListener("beforeunload", (e) => { if (model && !$("dirty").hidden) { e.preventDefault(); e.returnValue = ""; } });
+window.addEventListener("beforeunload", () => { clearTimeout(autosaveTimer); autosave(); });
 
-checkToken().then(load);
+checkToken().then(() => load());
 </script>
 </body>
 </html>

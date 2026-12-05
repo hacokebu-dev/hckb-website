@@ -336,7 +336,7 @@ function parseModel(text) {
   try { j = text ? JSON.parse(text) : {}; } catch { j = {}; }
   // 1판(campaigns)은 배너만 옮기고 배치는 비운다(앱에 걸려 있던 적이 없다).
   const list = Array.isArray(j.banners) ? j.banners : Array.isArray(j.campaigns) ? j.campaigns : [];
-  return {
+  const m = {
     appCatalog: (Array.isArray(j.appCatalog) ? j.appCatalog : []).map((a) => ({
       id: a.id || "", name: a.name || "", ios: appStoreUrl(a.ios), android: a.android || "", icon: a.icon || "", integrated: a.integrated === true,
     })),
@@ -357,6 +357,12 @@ function parseModel(text) {
     placements: j.version === 2 && j.placements && typeof j.placements === "object" ? { ...j.placements } : {},
     extra: omit(j, KNOWN_TOP),
   };
+  for (const b of m.banners) {
+    if (b.promotes) continue;
+    const a = m.appCatalog.find((x) => (x.ios && x.ios === appStoreUrl(b.link.ios)) || (x.android && x.android === b.link.android));
+    if (a) b.promotes = a.id;
+  }
+  return m;
 }
 
 function toText(m) {
@@ -376,7 +382,7 @@ function toText(m) {
       if (b.promotes) o.promotes = b.promotes;
       o.image = clean(b.image);
       o.aspectRatio = Math.round(b.aspectRatio * 1000) / 1000;
-      o.link = clean(b.link);
+      o.link = clean(linkOf(b, m.appCatalog));
       if (b.start) o.start = b.start;
       if (b.end) o.end = b.end;
       if (b.dismissButton !== "none") o.dismissButton = b.dismissButton;
@@ -386,6 +392,12 @@ function toText(m) {
     appCatalog: m.appCatalog.filter((a) => a.id.trim()).map((a) => clean({ id: a.id.trim(), name: a.name, ios: a.ios, android: a.android, icon: a.icon, integrated: a.integrated || null })),
   };
   return JSON.stringify(out, null, 2) + "\n";
+}
+
+/** 배너를 누르면 열 링크. 앱을 고른 배너는 앱 목록의 스토어 링크를, 아니면 웹페이지만. */
+function linkOf(b, catalog) {
+  const a = b.promotes ? catalog.find((x) => x.id === b.promotes) : null;
+  return a ? { ios: a.ios || "", android: a.android || "", default: b.link.default || "" } : { default: b.link.default || "" };
 }
 
 // ───────── 규칙 (promo_banner 패키지와 같게) ─────────
@@ -402,18 +414,21 @@ function problemsOf(b) {
   const images = Object.entries(b.image).filter(([, v]) => v);
   if (!images.length) errors.push("배너 이미지가 하나도 없습니다.");
   for (const [k, v] of images) if (!isHttps(v)) errors.push(`이미지(${k}) 주소가 https가 아닙니다.`);
-  const links = Object.entries(b.link).filter(([, v]) => v && v.trim());
-  if (!links.length) errors.push("누르면 열 링크가 하나도 없습니다.");
-  if (b.link.ios && !isAppStoreUrl(b.link.ios)) errors.push("iOS 앱스토어 ID는 숫자만 넣어 주세요 (예: 6760937136).");
-  for (const [k, v] of links) if (k !== "ios" && !isHttps(v.trim())) errors.push(`링크(${k})가 https 주소가 아닙니다.`);
+  const L = linkOf(b, model.appCatalog);
+  const app = b.promotes ? appOf(b.promotes) : null;
+  if (b.promotes && !app) errors.push(`연결할 앱(${b.promotes})이 앱 목록에 없습니다. 앱 목록에 다시 넣거나 다른 앱을 고르세요.`);
+  if (!L.ios && !L.android && !L.default) errors.push(app ? `앱 목록에 ${app.name}의 스토어 링크가 없습니다. 앱 목록에서 넣거나 웹페이지 주소를 넣어 주세요.` : "연결할 앱을 고르거나 웹페이지 주소를 넣어 주세요.");
+  if (L.ios && !isAppStoreUrl(L.ios)) errors.push(`앱 목록의 ${app?.name || ""} 앱스토어 ID가 숫자가 아닙니다.`);
+  if (L.android && !isHttps(L.android)) errors.push(`앱 목록의 ${app?.name || ""} 플레이스토어 링크가 https 주소가 아닙니다.`);
+  if (L.default && !isHttps(L.default)) errors.push("웹페이지 주소가 https로 시작하지 않습니다.");
   if (b.start && !isDate(b.start)) errors.push("시작일 형식이 잘못됐습니다.");
   if (b.end && !isDate(b.end)) errors.push("종료일 형식이 잘못됐습니다.");
   if (b.start && b.end && b.end < b.start) errors.push("종료일이 시작일보다 앞입니다.");
 
   if (images.length && !b.image.ko) warnings.push("한국어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
   if (images.length && !b.image.en) warnings.push("영어 이미지가 없어 다른 언어 이미지가 대신 뜹니다.");
-  if (!b.link.ios && !b.link.default) warnings.push("iOS 링크와 웹 링크가 모두 없어 아이폰에는 뜨지 않습니다.");
-  if (!b.link.android && !b.link.default) warnings.push("Android 링크와 웹 링크가 모두 없어 안드로이드에는 뜨지 않습니다.");
+  if (L.android === "" && L.ios && !L.default) warnings.push("플레이스토어 링크와 웹페이지가 없어 안드로이드에는 뜨지 않습니다.");
+  if (L.ios === "" && L.android && !L.default) warnings.push("앱스토어 링크와 웹페이지가 없어 아이폰에는 뜨지 않습니다.");
   if (b.end && b.end < today()) warnings.push("종료일이 지나 더는 뜨지 않습니다.");
   for (const [k, v] of images) { const p = pending.get(fileOf(v)); if (p && p.bytes > MAX_IMAGE_BYTES) warnings.push(`이미지(${k})가 ${kb(p.bytes)}로 큽니다(권장 200KB 이하).`); }
   return { errors, warnings };
@@ -633,18 +648,30 @@ function renderEditor(box) {
     idBefore = b.id;
   }, true);
 
-  const promotes = h("select", {}, h("option", { value: "" }, "— 앱이 아님 (직접 입력) —"), model.appCatalog.filter((a) => a.id).map((a) => h("option", { value: a.id }, a.name || a.id)));
-  promotes.value = b.promotes;
-  promotes.addEventListener("change", () => {
-    b.promotes = promotes.value;
+  // 누르면 열 곳: 등록된 앱을 고르면 앱 목록의 스토어 링크를 쓰고, 아니면 웹페이지.
+  const target = h("select", {}, h("option", { value: "" }, "웹페이지로 연결"),
+    h("optgroup", { label: "등록된 앱 (스토어로 연결)" }, model.appCatalog.filter((a) => a.id).map((a) => h("option", { value: a.id }, a.name || a.id))));
+  target.value = b.promotes;
+  target.addEventListener("change", () => {
+    const prevApp = appOf(b.promotes);
+    b.promotes = target.value;
     const a = appOf(b.promotes);
-    if (a) {
-      if (a.ios) b.link.ios = a.ios;
-      if (a.android) b.link.android = a.android;
-      if (!b.title) b.title = `${a.name} 홍보`;
-    }
+    if (a && (!b.title || (prevApp && b.title === `${prevApp.name} 홍보`))) b.title = `${a.name} 홍보`;
     changed(true);
   });
+  const targetApp = appOf(b.promotes);
+  const storeLine = (label, url, name) => h("div", { class: "hint", style: "margin:0" }, `${label}: `, url ? h("a", { href: url, target: "_blank", rel: "noopener" }, name) : h("span", { style: "color:var(--warn)" }, "없음"));
+  const linkSection = targetApp
+    ? h("div", { class: "field" },
+        h("div", { class: "usage", style: "margin:6px 0 10px" },
+          storeLine("아이폰", targetApp.ios, "앱스토어 (id" + appStoreId(targetApp.ios) + ")"),
+          storeLine("안드로이드", targetApp.android, "플레이스토어"),
+          h("div", { class: "hint", style: "margin:4px 0 0" }, "링크는 앱 목록에서 가져옵니다. 그 앱 자신에게는 이 배너가 뜨지 않습니다.")),
+        h("label", { class: "field", style: "margin:0" }, h("span", {}, "그 밖 (웹페이지, 선택)"),
+          input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => b.link.default, (v) => (b.link.default = v)),
+          h("div", { class: "hint" }, "스토어 링크가 없는 기기에서 엽니다. 예: 플레이스토어에 없는 앱을 안드로이드에서 눌렀을 때.")))
+    : h("label", { class: "field" }, h("span", {}, "웹페이지 주소"),
+        input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => b.link.default, (v) => (b.link.default = v)));
 
   const images = h("div", { class: "images" }, LANGS.map(([lang, name]) => {
     const url = b.image[lang];
@@ -677,16 +704,10 @@ function renderEditor(box) {
     h("div", { class: "row" },
       h("label", { class: "field" }, h("span", {}, "이름 (관리용)"), input({ type: "text", placeholder: "예: 슬립 바이블 연말 홍보" }, () => b.title, (v) => (b.title = v), true)),
       h("label", { class: "field" }, h("span", {}, "ID"), idInput, h("div", { class: "hint" }, "기기의 노출·숨김 기록을 이 이름으로 셉니다. 바꾸면 새 배너로 취급합니다."))),
-    h("label", { class: "field" }, h("span", {}, "홍보할 앱"), promotes, h("div", { class: "hint" }, "고르면 스토어 링크를 채우고, 그 앱 자신에게는 뜨지 않습니다.")),
     h("div", { class: "field" }, h("span", { class: "field-title" }, "배너 이미지"), images,
       h("div", { class: "hint" }, `가로:세로 ${b.aspectRatio} · 1080px보다 크면 자동으로 줄입니다 · 이미지가 시트 폭을 꽉 채우고 위 두 모서리가 둥글게 잘립니다.`)),
-    h("div", { class: "field-title" }, "누르면 열 링크"),
-    h("div", { class: "row" },
-      h("label", { class: "field" }, h("span", {}, "iOS 앱스토어 ID"), input({ type: "text", inputmode: "numeric", placeholder: "6760937136" }, () => appStoreId(b.link.ios), (v) => (b.link.ios = appStoreUrl(v)), true),
-        h("div", { class: "hint" }, "App Store Connect → 앱 정보의 Apple ID 숫자")),
-      h("label", { class: "field" }, h("span", {}, "Android (플레이스토어)"), input({ type: "url", placeholder: "https://play.google.com/store/apps/details?id=…" }, () => b.link.android, (v) => (b.link.android = v)))),
-    h("label", { class: "field" }, h("span", {}, "그 밖 (웹페이지)"), input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => b.link.default, (v) => (b.link.default = v)),
-      h("div", { class: "hint" }, "iOS·Android 링크가 없는 기기에서 엽니다.")),
+    h("label", { class: "field", style: "margin-bottom:0" }, h("span", {}, "누르면 열 곳"), target),
+    linkSection,
     h("div", { class: "row" },
       h("label", { class: "field" }, h("span", {}, "시작일"), input({ type: "date" }, () => b.start, (v) => (b.start = v), true), h("div", { class: "hint" }, "비우면 바로")),
       h("label", { class: "field" }, h("span", {}, "종료일 (그날 포함)"), input({ type: "date" }, () => b.end, (v) => (b.end = v), true), h("div", { class: "hint" }, "비우면 계속. 끝나면 이 배너를 고른 모든 앱에서 내려갑니다."))),
@@ -898,7 +919,7 @@ async function saveDraft() {
 function diffSummary(oldText, newText) {
   const a = parseModel(oldText), b = parseModel(newText);
   const out = { placements: [], banners: [], catalog: [] };
-  const fields = { enabled: "켜기", title: "이름", image: "이미지", link: "링크", start: "시작일", end: "종료일", dismissButton: "닫기 옆 버튼", promotes: "홍보할 앱", aspectRatio: "비율" };
+  const fields = { enabled: "켜기", title: "이름", image: "이미지", link: "링크", start: "시작일", end: "종료일", dismissButton: "닫기 옆 버튼", promotes: "연결 앱", aspectRatio: "비율" };
   for (const nb of b.banners) {
     const ob = a.banners.find((x) => x.id === nb.id);
     if (!ob) { out.banners.push(`새 배너: ${bannerName(nb)}`); continue; }

@@ -256,6 +256,16 @@ function isHttps(s) { try { const u = new URL(s); return u.protocol === "https:"
 function isDate(s) { return /^\d{4}-\d{2}-\d{2}$/.test(s) && ymd(new Date(s + "T00:00:00")) === s; }
 function b64ToText(b64) { const bin = atob(b64.replace(/\s/g, "")); return new TextDecoder().decode(Uint8Array.from(bin, (c) => c.charCodeAt(0))); }
 function kb(n) { return n < 1024 ? n + "B" : Math.round(n / 1024) + "KB"; }
+/** 앱스토어 링크는 숫자(Apple ID)만 입력받고, promo.json에는 앱이 열 수 있는 전체 주소로 저장한다.
+ *  전체 주소를 붙여 넣어도 숫자를 뽑아 쓴다. 숫자가 아니면 입력 그대로 둬서 검사에 걸리게 한다. */
+function appStoreUrl(v) {
+  v = String(v || "").trim();
+  if (!v) return "";
+  const m = v.match(/^(\d{6,12})$/) || v.match(/apps\.apple\.com\/.*?id(\d{6,12})/);
+  return m ? `https://apps.apple.com/app/id${m[1]}` : v;
+}
+function appStoreId(url) { return String(url || "").match(/^https:\/\/apps\.apple\.com\/app\/id(\d+)$/)?.[1] ?? (url || ""); }
+const isAppStoreUrl = (url) => /^https:\/\/apps\.apple\.com\/app\/id\d{6,12}$/.test(url);
 function appName(id) { return model.appCatalog.find((a) => a.id === id)?.name || id; }
 /** 미리보기에 쓸 이미지 주소. 배포 전 이미지는 이 브라우저의 사본, 그다음은 GitHub 원본(배포를 기다리지 않게). */
 function previewSrc(url) {
@@ -308,7 +318,7 @@ function fromJson(j) {
   const asMap = (v) => (typeof v === "string" ? { default: v } : v && typeof v === "object" ? { ...v } : {});
   return {
     minIntervalHours: Number.isInteger(j.minIntervalHours) ? j.minIntervalHours : DEFAULT_INTERVAL,
-    appCatalog: (Array.isArray(j.appCatalog) ? j.appCatalog : []).map((a) => ({ id: a.id || "", name: a.name || "", ios: a.ios || "", android: a.android || "" })),
+    appCatalog: (Array.isArray(j.appCatalog) ? j.appCatalog : []).map((a) => ({ id: a.id || "", name: a.name || "", ios: appStoreUrl(a.ios), android: a.android || "" })),
     campaigns: (Array.isArray(j.campaigns) ? j.campaigns : []).filter((c) => c && typeof c === "object").map((c) => ({
       id: c.id || "",
       enabled: c.enabled !== false,
@@ -372,7 +382,8 @@ function problemsOf(c, all) {
   for (const [k, v] of images) if (!isHttps(v)) errors.push(`이미지(${k}) 주소가 https가 아닙니다.`);
   const links = Object.entries(c.link).filter(([, v]) => v && v.trim());
   if (!links.length) errors.push("탭했을 때 열 링크가 하나도 없습니다.");
-  for (const [k, v] of links) if (!isHttps(v.trim())) errors.push(`링크(${k})가 https 주소가 아닙니다.`);
+  for (const [k, v] of links) if (k !== "ios" && !isHttps(v.trim())) errors.push(`링크(${k})가 https 주소가 아닙니다.`);
+  if (c.link.ios && !isAppStoreUrl(c.link.ios)) errors.push("iOS 앱스토어 ID는 숫자만 넣어 주세요 (예: 6760937136).");
   if (c.start && !isDate(c.start)) errors.push("시작일 형식이 잘못됐습니다.");
   if (c.end && !isDate(c.end)) errors.push("종료일 형식이 잘못됐습니다.");
   if (c.start && c.end && c.end < c.start) errors.push("종료일이 시작일보다 앞입니다.");
@@ -582,7 +593,8 @@ function renderEditor() {
       h("div", { class: "hint" }, `가로:세로 ${c.aspectRatio} · 1080px보다 크면 자동으로 줄입니다 · 오른쪽 위 모서리는 닫기 버튼이 가립니다.`)),
     h("div", { class: "field-title" }, "누르면 열 링크"),
     h("div", { class: "row" },
-      h("label", { class: "field" }, h("span", {}, "iOS (앱스토어)"), input({ type: "url", placeholder: "https://apps.apple.com/app/id…" }, () => c.link.ios, (v) => (c.link.ios = v))),
+      h("label", { class: "field" }, h("span", {}, "iOS 앱스토어 ID"), input({ type: "text", inputmode: "numeric", placeholder: "6760937136" }, () => appStoreId(c.link.ios), (v) => (c.link.ios = appStoreUrl(v))),
+        h("div", { class: "hint" }, "App Store Connect → 앱 정보의 Apple ID 숫자")),
       h("label", { class: "field" }, h("span", {}, "Android (플레이스토어)"), input({ type: "url", placeholder: "https://play.google.com/store/apps/details?id=…" }, () => c.link.android, (v) => (c.link.android = v)))),
     h("label", { class: "field" }, h("span", {}, "그 밖 (웹페이지)"), input({ type: "url", placeholder: "https://hacokebu.com/…" }, () => c.link.default, (v) => (c.link.default = v)),
       h("div", { class: "hint" }, "iOS·Android 링크가 없는 기기에서 엽니다.")),
@@ -611,10 +623,17 @@ function renderCatalog() {
   const body = $("catalog"); body.replaceChildren();
   model.appCatalog.forEach((a, i) => {
     const f = (key, ph) => { const el = h("input", { type: "text", placeholder: ph }); el.value = a[key]; el.addEventListener("input", setAndRefresh(() => (a[key] = el.value))); el.addEventListener("change", () => renderAll()); return el; };
+    const fId = () => {
+      const el = h("input", { type: "text", inputmode: "numeric", placeholder: "앱스토어 ID (숫자)" });
+      el.value = appStoreId(a.ios);
+      el.addEventListener("input", setAndRefresh(() => (a.ios = appStoreUrl(el.value))));
+      el.addEventListener("change", () => { if (a.ios && !isAppStoreUrl(a.ios)) toast(`${a.name || a.id}: 앱스토어 ID는 숫자만 넣어 주세요.`, true); renderAll(); });
+      return el;
+    };
     body.append(
       h("tr", {}, h("td", {}, f("name", "앱 이름")), h("td", {}, f("id", "번들 ID")),
         h("td", { rowspan: 2, style: "width:1%;vertical-align:middle" }, h("button", { class: "ghost danger", title: "목록에서 빼기", onclick: () => { model.appCatalog.splice(i, 1); renderAll(); } }, "✕"))),
-      h("tr", {}, h("td", {}, f("ios", "앱스토어 링크")), h("td", { style: "padding-bottom:10px" }, f("android", "플레이스토어 링크"))));
+      h("tr", {}, h("td", {}, fId()), h("td", { style: "padding-bottom:10px" }, f("android", "플레이스토어 링크"))));
   });
 }
 

@@ -1,119 +1,32 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Seo from '@/components/Seo';
 import { LIST_DESCRIPTION } from '@/lib/siteCopy';
 import Layout from '@/components/Layout';
+import ListPagination from '@/components/ListPagination';
 import { getProjects } from '@/lib/content';
+import { listPageItems, listPagePath } from '@/lib/listPages';
 import { useLanguage } from '@/hooks/useLanguage';
-import {
-  Pagination,
-  PaginationContent,
-  PaginationEllipsis,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from '@/components/ui/pagination';
-
-const PROJECTS_PER_PAGE = 6;
+import { useListPage } from '@/hooks/useListPage';
+import NotFound from './NotFound';
 
 const ProjectList = () => {
   const { t } = useTranslation();
   const { getLocalizedPath, currentLang } = useLanguage();
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const currentPage = parseInt(searchParams.get('page') || '1', 10);
-
-  const allProjects = getProjects(currentLang as 'en' | 'ko');
-  const totalPages = Math.ceil(allProjects.length / PROJECTS_PER_PAGE);
-  const validPage = Math.max(1, Math.min(currentPage, totalPages || 1));
-
-  const paginatedProjects = allProjects.slice(
-    (validPage - 1) * PROJECTS_PER_PAGE,
-    validPage * PROJECTS_PER_PAGE
+  const allProjects = getProjects(currentLang);
+  const counts = { en: getProjects('en').length, ko: getProjects('ko').length };
+  const { page, canonical, alternates, totalPages, notFound, redirect } = useListPage(
+    'project', currentLang, counts, allProjects.length,
   );
+  const paginatedProjects = listPageItems('project', allProjects, page);
+  const hrefFor = (number: number) => listPagePath('project', currentLang, number);
 
-  const handlePageChange = (page: number) => {
-    if (page === 1) {
-      setSearchParams({});
-    } else {
-      setSearchParams({ page: page.toString() });
-    }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const renderPaginationItems = () => {
-    const items = [];
-    const showEllipsisStart = validPage > 3;
-    const showEllipsisEnd = validPage < totalPages - 2;
-
-    // Always show first page
-    items.push(
-      <PaginationItem key={1}>
-        <PaginationLink
-          onClick={() => handlePageChange(1)}
-          isActive={validPage === 1}
-          className="cursor-pointer"
-        >
-          1
-        </PaginationLink>
-      </PaginationItem>
-    );
-
-    if (showEllipsisStart) {
-      items.push(
-        <PaginationItem key="ellipsis-start">
-          <PaginationEllipsis />
-        </PaginationItem>
-      );
-    }
-
-    // Show pages around current page
-    for (let i = Math.max(2, validPage - 1); i <= Math.min(totalPages - 1, validPage + 1); i++) {
-      if (i <= 1 || i >= totalPages) continue;
-      items.push(
-        <PaginationItem key={i}>
-          <PaginationLink
-            onClick={() => handlePageChange(i)}
-            isActive={validPage === i}
-            className="cursor-pointer"
-          >
-            {i}
-          </PaginationLink>
-        </PaginationItem>
-      );
-    }
-
-    if (showEllipsisEnd) {
-      items.push(
-        <PaginationItem key="ellipsis-end">
-          <PaginationEllipsis />
-        </PaginationItem>
-      );
-    }
-
-    // Always show last page if more than 1 page
-    if (totalPages > 1) {
-      items.push(
-        <PaginationItem key={totalPages}>
-          <PaginationLink
-            onClick={() => handlePageChange(totalPages)}
-            isActive={validPage === totalPages}
-            className="cursor-pointer"
-          >
-            {totalPages}
-          </PaginationLink>
-        </PaginationItem>
-      );
-    }
-
-    return items;
-  };
-
+  if (notFound) return <NotFound />;
+  if (redirect) return <Navigate to={redirect} replace />;
 
   return (
-    <Layout>
-      <Seo title={currentLang === 'ko' ? '프로젝트 | HACO&KEBU' : 'Projects | HACO&KEBU'} description={LIST_DESCRIPTION.project[currentLang]} path={currentLang === 'ko' ? '/ko/project/' : '/project/'} />
+    <Layout alternatePaths={alternates}>
+      <Seo title={currentLang === 'ko' ? '프로젝트 | HACO&KEBU' : 'Projects | HACO&KEBU'} description={LIST_DESCRIPTION.project[currentLang]} path={canonical} />
       <div className="py-12 md:py-16">
         <div className="container-main">
           {paginatedProjects.length > 0 ? (
@@ -157,30 +70,7 @@ const ProjectList = () => {
             <p className="text-muted-foreground text-lg">{t('projectList.empty')}</p>
           )}
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <div className="mt-16">
-              <Pagination>
-                <PaginationContent>
-                  <PaginationItem>
-                    <PaginationPrevious
-                      onClick={() => handlePageChange(Math.max(1, validPage - 1))}
-                      className={`cursor-pointer ${validPage === 1 ? 'pointer-events-none opacity-50' : ''}`}
-                    />
-                  </PaginationItem>
-
-                  {renderPaginationItems()}
-
-                  <PaginationItem>
-                    <PaginationNext
-                      onClick={() => handlePageChange(Math.min(totalPages, validPage + 1))}
-                      className={`cursor-pointer ${validPage === totalPages ? 'pointer-events-none opacity-50' : ''}`}
-                    />
-                  </PaginationItem>
-                </PaginationContent>
-              </Pagination>
-            </div>
-          )}
+          <ListPagination page={page} totalPages={totalPages} hrefFor={hrefFor} className="mt-16" />
         </div>
       </div>
     </Layout>

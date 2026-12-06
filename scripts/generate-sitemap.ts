@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { contentDateToIso } from '../src/lib/frontmatter';
+import { listPageAlternates, listPageCount, type ListSection } from '../src/lib/listPages';
 import { readContentMeta, type Lang } from './lib/contentMeta';
 
 const SITE_URL = 'https://hacokebu.com';
@@ -49,6 +50,19 @@ ${alternates}${xDefault}${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</last
     .join('\n');
 }
 
+function listEntries(section: ListSection, items: UrlEntry[], firstPageLastmod?: string): UrlEntry[] {
+  const counts = {
+    en: items.filter((item) => item.paths.en).length,
+    ko: items.filter((item) => item.paths.ko).length,
+  };
+  const lastPage = listPageCount(section, Math.max(counts.en, counts.ko));
+  return Array.from({ length: lastPage }, (_, index) => ({
+    paths: listPageAlternates(section, counts, index + 1),
+    lastmod: index === 0 ? firstPageLastmod : undefined,
+    priority: '0.8',
+  }));
+}
+
 function generateSitemap(): string {
   const blog = contentEntries('blog', '0.6');
   const projects = contentEntries('projects', '0.7');
@@ -58,8 +72,8 @@ function generateSitemap(): string {
   // List pages change when their newest item changes; home shows both.
   const staticEntries: UrlEntry[] = [
     { paths: { en: '/', ko: '/ko/' }, lastmod: latest(newestBlog, newestProject), priority: '1.0' },
-    { paths: { en: '/project/', ko: '/ko/project/' }, lastmod: newestProject, priority: '0.8' },
-    { paths: { en: '/blog/', ko: '/ko/blog/' }, lastmod: newestBlog, priority: '0.8' },
+    ...listEntries('project', projects, newestProject),
+    ...listEntries('blog', blog, newestBlog),
   ];
 
   const urls = [...staticEntries, ...projects, ...blog].map(renderEntry).join('\n');

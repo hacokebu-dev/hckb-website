@@ -39,15 +39,19 @@ const App = () => (
               {/* English routes */}
               <Route path="/" element={<Index />} />
               <Route path="/project" element={<ProjectList />} />
+              <Route path="/project/page/:page" element={<ProjectList />} />
               <Route path="/project/:id" element={<ProjectDetail />} />
               <Route path="/blog" element={<BlogList />} />
+              <Route path="/blog/page/:page" element={<BlogList />} />
               <Route path="/blog/:id" element={<BlogDetail />} />
               
               {/* Korean routes */}
               <Route path="/ko" element={<Index />} />
               <Route path="/ko/project" element={<ProjectList />} />
+              <Route path="/ko/project/page/:page" element={<ProjectList />} />
               <Route path="/ko/project/:id" element={<ProjectDetail />} />
               <Route path="/ko/blog" element={<BlogList />} />
+              <Route path="/ko/blog/page/:page" element={<BlogList />} />
               <Route path="/ko/blog/:id" element={<BlogDetail />} />
               
               {/* Catch-all */}

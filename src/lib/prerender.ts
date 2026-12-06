@@ -1,6 +1,5 @@
-// Prerendered pages (scripts/generate-prerender-pages.ts) ship the article HTML inside #root
-// so crawlers that don't run JS (e.g. Naver) still see the full content. createRoot() replaces it,
-// so we snapshot it first and reuse it while the route chunk / markdown body are loading.
+// Prerendered list and article pages ship crawlable HTML inside #root. createRoot() replaces it,
+// so we snapshot it first and reuse it while the route chunk or Markdown body loads.
 
 interface Snapshot {
   path: string;

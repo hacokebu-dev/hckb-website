@@ -8,7 +8,11 @@ const normalizePath = (path: string) => {
   return path.endsWith('/') ? path : `${path}/`;
 };
 
-const HreflangTags = () => {
+interface HreflangTagsProps {
+  alternatePaths?: Partial<Record<'en' | 'ko', string>>;
+}
+
+const HreflangTags = ({ alternatePaths }: HreflangTagsProps) => {
   const location = useLocation();
   const pathname = location.pathname;
 
@@ -26,14 +30,18 @@ const HreflangTags = () => {
     koPath = pathname === '/' ? '/ko' : `/ko${pathname}`;
   }
 
-  const enUrl = `${SITE_URL}${normalizePath(enPath)}`;
-  const koUrl = `${SITE_URL}${normalizePath(koPath)}`;
+  if (alternatePaths) {
+    enPath = alternatePaths.en;
+    koPath = alternatePaths.ko;
+  }
+  const enUrl = enPath && `${SITE_URL}${normalizePath(enPath)}`;
+  const koUrl = koPath && `${SITE_URL}${normalizePath(koPath)}`;
 
   return (
     <Helmet>
-      <link rel="alternate" hrefLang="en" href={enUrl} />
-      <link rel="alternate" hrefLang="ko" href={koUrl} />
-      <link rel="alternate" hrefLang="x-default" href={enUrl} />
+      {enUrl && <link rel="alternate" hrefLang="en" href={enUrl} />}
+      {koUrl && <link rel="alternate" hrefLang="ko" href={koUrl} />}
+      {enUrl && <link rel="alternate" hrefLang="x-default" href={enUrl} />}
       <html lang={isKorean ? 'ko' : 'en'} />
     </Helmet>
   );

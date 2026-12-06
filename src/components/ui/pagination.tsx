@@ -1,6 +1,7 @@
 import * as React from "react";
 import { ChevronLeft, ChevronRight, MoreHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { Link } from "react-router-dom";
 
 import { cn } from "@/lib/utils";
 import { ButtonProps, buttonVariants } from "@/components/ui/button";
@@ -32,19 +33,18 @@ type PaginationLinkProps = {
 } & Pick<ButtonProps, "size"> &
   React.ComponentProps<"a">;
 
-const PaginationLink = ({ className, isActive, size = "icon", ...props }: PaginationLinkProps) => (
-  <a
-    aria-current={isActive ? "page" : undefined}
-    className={cn(
-      buttonVariants({
-        variant: isActive ? "outline" : "ghost",
-        size,
-      }),
-      className,
-    )}
-    {...props}
-  />
-);
+const PaginationLink = ({ className, isActive, size = "icon", href, children, ...props }: PaginationLinkProps) => {
+  const classes = cn(buttonVariants({ variant: isActive ? "outline" : "ghost", size }), className);
+  return href ? (
+    <Link to={href} aria-current={isActive ? "page" : undefined} className={classes} {...props}>
+      {children}
+    </Link>
+  ) : (
+    <span aria-disabled="true" aria-label={props["aria-label"]} className={cn(classes, "opacity-50")}>
+      {children}
+    </span>
+  );
+};
 PaginationLink.displayName = "PaginationLink";
 
 const PaginationPrevious = ({ className, ...props }: React.ComponentProps<typeof PaginationLink>) => {

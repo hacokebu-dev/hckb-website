@@ -7,12 +7,13 @@ import MarkdownBody from '../src/components/MarkdownBody';
 import { contentDateToTimestamp } from '../src/lib/frontmatter';
 import { SITE_URL, blogPostingJsonLd, projectJsonLd, toAbsoluteUrl } from '../src/lib/structuredData';
 import { LIST_DESCRIPTION, SITE_DESCRIPTION } from '../src/lib/siteCopy';
+import { listPageAlternates, listPageCount, listPageItems, listPagePath, type ListSection } from '../src/lib/listPages';
 import { readBody, readContentMeta, type Lang } from './lib/contentMeta';
 
 /**
  * Writes a static entry HTML (route.html + route/index.html) for every route, so GitHub Pages
- * answers 200 with route-specific SEO tags and — for blog/project detail pages — the full
- * article HTML (rendered with the same components the app uses), for crawlers that don't run JS.
+ * answers 200 with route-specific SEO tags, paginated lists and full article HTML for crawlers
+ * that don't run JS.
  * Head tags carry data-rh="true" so react-helmet-async replaces them after the app boots;
  * src/lib/prerender.ts reuses the article markup while the app loads.
  *
@@ -33,9 +34,9 @@ interface RouteEntry {
     image: string;
     alternates: Partial<Record<Lang, string>>;
     jsonLd?: object;
-    /** Markup placed inside #root (detail pages) */
+    /** Markup placed inside #root (list and detail pages) */
     rootHtml?: string;
-    /** Crawlable link list for home / list pages */
+    /** Crawlable link list for the home page */
     noscriptHtml?: string;
 }
 
@@ -60,9 +61,42 @@ for (const lang of LANGS) {
 }
 
 
-function linkList(lang: Lang, heading: string, items: { href: string; label: string }[]): string {
+type ListingItem = { href: string; label: string };
+
+function linkList(heading: string, items: ListingItem[]): string {
     const lis = items.map((i) => `<li><a href="${i.href}">${escapeHtml(i.label)}</a></li>`).join('');
     return `<section><h2>${escapeHtml(heading)}</h2><ul>${lis}</ul></section>`;
+}
+
+function listRoute(
+    section: ListSection, lang: Lang, page: number, heading: string, items: ListingItem[],
+): RouteEntry {
+    const routePath = listPagePath(section, lang, page);
+    const lastPage = listPageCount(section, items.length);
+    const source = section === 'project' ? content.projects : content.blog;
+    const counts = { en: source.en.length, ko: source.ko.length };
+    const links = listPageItems(section, items, page)
+        .map(({ href, label }) => `<li><a href="${href}">${escapeHtml(label)}</a></li>`).join('');
+    const previous = page > 1
+        ? `<a href="${listPagePath(section, lang, page - 1)}">${lang === 'ko' ? '이전' : 'Previous'}</a>`
+        : '';
+    const next = page < lastPage
+        ? `<a href="${listPagePath(section, lang, page + 1)}">${lang === 'ko' ? '다음' : 'Next'}</a>`
+        : '';
+    const pagination = previous || next
+        ? `<nav aria-label="pagination" class="flex justify-center gap-4 mt-12">${previous}${next}</nav>`
+        : '';
+
+    return {
+        path: routePath,
+        lang,
+        title: `${heading} | HACO&KEBU`,
+        description: LIST_DESCRIPTION[section][lang],
+        type: 'website',
+        image: DEFAULT_IMAGE,
+        alternates: listPageAlternates(section, counts, page),
+        rootHtml: `<div class="min-h-screen bg-background"><main class="container-main pt-28 py-12" data-prerender-path="${routePath}"><h1 class="text-3xl mb-6">${escapeHtml(heading)}</h1><ul class="space-y-4">${links}</ul>${pagination}</main></div>`,
+    };
 }
 
 function buildRoutes(): RouteEntry[] {
@@ -82,28 +116,16 @@ function buildRoutes(): RouteEntry[] {
             type: 'website',
             image: DEFAULT_IMAGE,
             alternates: { en: '/', ko: '/ko/' },
-            noscriptHtml: `<h1>HACO &amp; KEBU</h1><p>${escapeHtml(SITE_DESCRIPTION[lang])}</p>${linkList(lang, projectsHeading, projects)}${linkList(lang, blogHeading, posts.slice(0, 10))}`,
+            noscriptHtml: `<h1>HACO &amp; KEBU</h1><p>${escapeHtml(SITE_DESCRIPTION[lang])}</p>${linkList(projectsHeading, projects)}${linkList(blogHeading, posts.slice(0, 10))}`,
         });
-        routes.push({
-            path: withLang(lang, '/project/'),
-            lang,
-            title: lang === 'ko' ? '프로젝트 | HACO&KEBU' : 'Projects | HACO&KEBU',
-            description: LIST_DESCRIPTION.project[lang],
-            type: 'website',
-            image: DEFAULT_IMAGE,
-            alternates: { en: '/project/', ko: '/ko/project/' },
-            noscriptHtml: `<h1>${projectsHeading}</h1>${linkList(lang, projectsHeading, projects)}`,
-        });
-        routes.push({
-            path: withLang(lang, '/blog/'),
-            lang,
-            title: lang === 'ko' ? '블로그 | HACO&KEBU' : 'Blog | HACO&KEBU',
-            description: LIST_DESCRIPTION.blog[lang],
-            type: 'website',
-            image: DEFAULT_IMAGE,
-            alternates: { en: '/blog/', ko: '/ko/blog/' },
-            noscriptHtml: `<h1>${blogHeading}</h1>${linkList(lang, blogHeading, posts)}`,
-        });
+        for (const { section, heading, items } of [
+            { section: 'project', heading: projectsHeading, items: projects },
+            { section: 'blog', heading: blogHeading, items: posts },
+        ] as const) {
+            for (let page = 1; page <= listPageCount(section, items.length); page++) {
+                routes.push(listRoute(section, lang, page, heading, items));
+            }
+        }
     }
 
     for (const kind of ['blog', 'projects'] as const) {
@@ -183,7 +205,9 @@ function renderRoute(baseHtml: string, route: RouteEntry): string {
 
     const extra = [`<link data-rh="true" rel="canonical" href="${url}" />`];
     for (const [lang, altPath] of Object.entries(route.alternates)) {
-        extra.push(`<link data-rh="true" rel="alternate" hreflang="${lang}" href="${SITE_URL}${altPath}" />`);
+        if (altPath) {
+            extra.push(`<link data-rh="true" rel="alternate" hreflang="${lang}" href="${SITE_URL}${altPath}" />`);
+        }
     }
     if (route.alternates.en) {
         extra.push(`<link data-rh="true" rel="alternate" hreflang="x-default" href="${SITE_URL}${route.alternates.en}" />`);
@@ -232,7 +256,7 @@ function main(): void {
     for (const route of routes) {
         writeRoute(route.path, renderRoute(baseHtml, route));
     }
-    console.log(`✅ Prerendered ${routes.length} routes (${routes.filter((r) => r.rootHtml).length} with full article HTML).`);
+    console.log(`✅ Prerendered ${routes.length} routes (${routes.filter((r) => r.rootHtml).length} with HTML in the app root).`);
 }
 
 main();

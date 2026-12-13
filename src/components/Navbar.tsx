@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type ReactNode } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
@@ -6,7 +6,7 @@ import Logo from './Logo';
 import LanguageSelector from './LanguageSelector';
 import { useLanguage } from '@/hooks/useLanguage';
 
-const Navbar = () => {
+const Navbar = ({ background }: { background?: ReactNode }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const { getLocalizedPath } = useLanguage();
@@ -60,7 +60,8 @@ const Navbar = () => {
   return (
     <>
       <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md">
-        <div className="container-main">
+        {background}
+        <div className="container-main relative">
           <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-[60px]' : 'h-[100px]'}`}>
             <Logo />
 

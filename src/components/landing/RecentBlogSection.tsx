@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import BlogListItem from '@/components/BlogListItem';
 import { getBlogPosts } from '@/lib/content';
 import { useLanguage } from '@/hooks/useLanguage';
 
@@ -31,18 +32,12 @@ const RecentBlogSection = () => {
         {recentPosts.length > 0 ? (
           <div>
             {recentPosts.map((post) => (
-              <Link
+              <BlogListItem
                 key={post.id}
+                post={post}
                 to={getLocalizedPath(`/blog/${post.id}`)}
-                className="blog-item blog-item-bordered group"
-              >
-                <h3 className="blog-item-title">
-                  {post.title}
-                </h3>
-                <span className="blog-item-date">
-                  {post.date}
-                </span>
-              </Link>
+                heading="h3"
+              />
             ))}
           </div>
         ) : (

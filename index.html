@@ -5,6 +5,20 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+  <!-- Content Security Policy (inline script hashes must match this document) -->
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self';
+      base-uri 'self';
+      object-src 'none';
+      form-action 'self';
+      script-src 'self' 'sha256-qtp44mxGx5ATfzeTSoQU+qyej4LlXrylA4I44zQLCic=' 'sha256-t5ySHgzXEo49gatgsNBkAG2LA4kK6Zrh2z2H2rP2Hwg=' 'sha256-3L9Mqf32EEZ1e5b6VjWg8azSJanJEIFhCFczdU4OSVc=' https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://scripts.clarity.ms;
+      style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com;
+      font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com;
+      img-src 'self' data: blob: https://www.googletagmanager.com https://*.google-analytics.com https://www.google.com https://www.google.co.kr https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com;
+      connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://analytics.google.com https://www.google.com https://www.google.co.kr https://stats.g.doubleclick.net https://*.clarity.ms https://c.bing.com;
+      media-src 'self';
+      frame-src 'self';" />
+
   <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-E3T53JPNH5"></script>
   <script>
@@ -22,10 +36,6 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "x260obbjed");
   </script>
-
-  <!-- Content Security Policy -->
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://www.googletagmanager.com https://www.google-analytics.com https://www.clarity.ms https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://fonts.googleapis.com; font-src 'self' https://cdn.jsdelivr.net https://fonts.gstatic.com; img-src 'self' data: https: blob:; connect-src 'self' https: https://www.google-analytics.com https://analytics.google.com https://assets.unicorn.studio; frame-src 'self';" />
 
   <!-- Favicon -->
   <link rel="icon" href="/favicon.ico" sizes="32x32" />

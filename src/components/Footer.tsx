@@ -3,23 +3,18 @@ import Logo from './Logo';
 
 const Footer = () => {
   const { t } = useTranslation();
-  
+  const email = t('footer.email');
+
   return (
-    <footer className="bg-primary py-8">
-      <div className="container-main">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <Logo variant="red" />
-          <div className="flex flex-col md:flex-row items-center gap-2 md:gap-4 text-base font-semibold text-background/80">
-            <span>{t('footer.copyright')}</span>
-            <span className="hidden md:inline">|</span>
-            <a 
-              href={`mailto:${t('footer.email')}`}
-              className="hover:text-background transition-colors"
-            >
-              {t('footer.email')}
-            </a>
-          </div>
-        </div>
+    <footer className="flex flex-col gap-[3.75rem] bg-primary md:gap-[5.625rem]">
+      <div className="container-main flex items-start justify-between gap-3 pt-8 text-sm font-semibold text-background/80 md:gap-6 md:pt-10 md:text-base">
+        <span>{t('footer.copyright')}</span>
+        <a href={`mailto:${email}`} className="shrink-0 text-right transition-colors hover:text-background">
+          {email}
+        </a>
+      </div>
+      <div className="container-main overflow-hidden [&>a]:translate-y-1">
+        <Logo variant="red" fullWidth animateSymbol />
       </div>
     </footer>
   );

@@ -2,7 +2,10 @@ type Lang = 'en' | 'ko';
 export type ListSection = 'blog' | 'project';
 export type ListCounts = Record<Lang, number>;
 
-const PAGE_SIZE = { blog: 12, project: 6 };
+const PAGE_SIZE = { blog: 12, project: 20 };
+
+// These archive URLs were published when projects were listed six per page.
+export const LEGACY_PROJECT_PAGES = [2, 3];
 
 export const listPageCount = (section: ListSection, itemCount: number) =>
   Math.max(1, Math.ceil(itemCount / PAGE_SIZE[section]));

@@ -17,6 +17,8 @@ declare module 'virtual:content-meta' {
 
   export interface BlogPostMeta extends ContentMetaBase {
     category: string;
+    previewImage?: string;
+    previewVideo?: string;
   }
 
   export interface ProjectMeta extends ContentMetaBase {

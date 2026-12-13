@@ -6,13 +6,14 @@ import HreflangTags from './HreflangTags';
 interface LayoutProps {
   children: ReactNode;
   alternatePaths?: Partial<Record<'en' | 'ko', string>>;
+  navbarBackground?: ReactNode;
 }
 
-const Layout = ({ children, alternatePaths }: LayoutProps) => {
+const Layout = ({ children, alternatePaths, navbarBackground }: LayoutProps) => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <HreflangTags alternatePaths={alternatePaths} />
-      <Navbar />
+      <Navbar background={navbarBackground} />
       <main className="flex-1 pt-16">
         {children}
       </main>

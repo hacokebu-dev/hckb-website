@@ -24,19 +24,25 @@ export function readContentMeta(kind: ContentKind, lang: Lang) {
     .map((file) => {
       const filePath = path.join(dir, file);
       const { data, content } = parseFrontmatter(fs.readFileSync(filePath, 'utf-8'));
+      const bodyImage = firstImage(content);
       const base = {
         id: data.id || '',
         title: data.title || '',
         date: data.date || '',
         description: data.description,
         // og:image: explicit ogImage → project thumbnail → first image in the body
-        ogImage: shareableImage(data.ogImage || data.thumbnail || firstImage(content)),
+        ogImage: shareableImage(data.ogImage || data.thumbnail || bodyImage),
         excerpt: markdownExcerpt(content),
         modified: gitLastModified(filePath),
         file: `/src/content/${kind}/${lang}/${file}`,
       };
       return kind === 'blog'
-        ? { ...base, category: data.category || '' }
+        ? {
+            ...base,
+            category: data.category || '',
+            previewImage: webpVariant(bodyImage) || bodyImage,
+            previewVideo: bodyImage ? undefined : content.match(/<video\b[^>]*\s+src\s*=\s*["']([^"']+)["']/i)?.[1],
+          }
         : {
             ...base,
             number: data.number || '',

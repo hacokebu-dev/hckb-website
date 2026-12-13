@@ -4,6 +4,8 @@
 <head>
   <meta charset="utf-8">
   <title>Redirecting...</title>
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; script-src 'sha256-PeNcg/0f5rRJw1Mu04pjyeGemNIHgXt0dKc+XyLYJow='; connect-src 'self'; base-uri 'none'; form-action 'none';" />
   <script>
     (function () {
       var pathname = window.location.pathname;
@@ -64,6 +66,11 @@
           // Ignore storage errors and still attempt root fallback.
         }
         window.location.replace('/');
+      }
+
+      if (pathname === '/404.html' || pathname === '/404' || pathname === '/404/') {
+        fallbackToSpa();
+        return;
       }
 
       var current = pathname;

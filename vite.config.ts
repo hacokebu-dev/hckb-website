@@ -53,17 +53,30 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    rollupOptions: {
+    // Keep the browser baseline used by the previous production build.
+    target: ['chrome87', 'edge88', 'firefox78', 'safari14'],
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          'react-vendor': ['react', 'react-dom', 'react-router-dom'],
-          'ui-vendor': ['lucide-react', 'framer-motion', '@radix-ui/react-slot', 'tailwind-merge', 'clsx'],
-          'markdown-vendor': ['react-markdown', 'remark-gfm', 'rehype-raw']
-        }
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules\/(react|react-dom|react-router|react-router-dom)\// },
+            { name: 'ui-vendor', test: /node_modules\/(lucide-react|framer-motion|@radix-ui\/react-slot|tailwind-merge|clsx)\// },
+            { name: 'markdown-vendor', test: /node_modules\/(react-markdown|remark-gfm|rehype-raw)\// },
+          ],
+        },
       }
     }
   },
   plugins: [
+    {
+      name: 'dev-html-csp',
+      apply: 'serve',
+      transformIndexHtml: {
+        order: 'pre',
+        // The dev server injects inline React refresh code. Apply the production CSP in builds.
+        handler: (html: string) => html.replace(/<meta http-equiv="Content-Security-Policy"\s+content="[^"]*"\s*\/?>/, ''),
+      },
+    },
     contentMetaPlugin(),
     react(),
     mode === "development" && componentTagger(),

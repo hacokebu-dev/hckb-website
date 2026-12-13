@@ -7,7 +7,7 @@ import MarkdownBody from '../src/components/MarkdownBody';
 import { contentDateToTimestamp } from '../src/lib/frontmatter';
 import { SITE_URL, blogPostingJsonLd, projectJsonLd, toAbsoluteUrl } from '../src/lib/structuredData';
 import { LIST_DESCRIPTION, SITE_DESCRIPTION } from '../src/lib/siteCopy';
-import { listPageAlternates, listPageCount, listPageItems, listPagePath, type ListSection } from '../src/lib/listPages';
+import { LEGACY_PROJECT_PAGES, listPageAlternates, listPageCount, listPageItems, listPagePath, type ListSection } from '../src/lib/listPages';
 import { readBody, readContentMeta, type Lang } from './lib/contentMeta';
 
 /**
@@ -242,6 +242,29 @@ function writeRoute(routePath: string, html: string): void {
     fs.writeFileSync(indexPath, html, 'utf-8');
 }
 
+function writeLegacyProjectRedirects(routes: RouteEntry[]): void {
+    const activePaths = new Set(routes.map(({ path }) => path));
+    for (const lang of LANGS) {
+        const target = listPagePath('project', lang, 1);
+        const label = lang === 'ko' ? '프로젝트 목록' : 'Projects';
+        for (const page of LEGACY_PROJECT_PAGES) {
+            const legacyPath = listPagePath('project', lang, page);
+            if (activePaths.has(legacyPath)) continue;
+            writeRoute(legacyPath, `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="refresh" content="0; url=${target}">
+  <link rel="canonical" href="${SITE_URL}${target}">
+  <title>${label}</title>
+</head>
+<body><a href="${target}">${label}</a></body>
+</html>
+`);
+        }
+    }
+}
+
 function main(): void {
     const indexHtmlPath = path.join(DIST_DIR, 'index.html');
     if (!fs.existsSync(indexHtmlPath)) {
@@ -256,6 +279,7 @@ function main(): void {
     for (const route of routes) {
         writeRoute(route.path, renderRoute(baseHtml, route));
     }
+    writeLegacyProjectRedirects(routes);
     console.log(`✅ Prerendered ${routes.length} routes (${routes.filter((r) => r.rootHtml).length} with HTML in the app root).`);
 }
 

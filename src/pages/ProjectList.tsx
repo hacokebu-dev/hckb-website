@@ -4,8 +4,10 @@ import Seo from '@/components/Seo';
 import { LIST_DESCRIPTION } from '@/lib/siteCopy';
 import Layout from '@/components/Layout';
 import ListPagination from '@/components/ListPagination';
+import ProjectThumbnail from '@/components/ProjectThumbnail';
 import { getProjects } from '@/lib/content';
 import { listPageItems, listPagePath } from '@/lib/listPages';
+import { cn } from '@/lib/utils';
 import { useLanguage } from '@/hooks/useLanguage';
 import { useListPage } from '@/hooks/useListPage';
 import NotFound from './NotFound';
@@ -30,41 +32,38 @@ const ProjectList = () => {
       <div className="py-12 md:py-16">
         <div className="container-main">
           {paginatedProjects.length > 0 ? (
-            <div className="space-y-16">
-              {paginatedProjects.map((project) => (
-                <Link
-                  key={project.id}
-                  to={getLocalizedPath(`/project/${project.id}`)}
-                  className="block project-card group"
-                >
-                  <div
-                    className="w-full bg-muted mb-6"
-                    style={{ aspectRatio: '16 / 10' }}
+            <div className="grid items-start gap-x-8 gap-y-16 md:grid-cols-2">
+              {paginatedProjects.map((project, index) => {
+                const featured = page === 1 && index === 0;
+                return (
+                  <Link
+                    key={project.id}
+                    to={getLocalizedPath(`/project/${project.id}`)}
+                    className={cn('block project-card group', featured && 'md:col-span-2')}
                   >
-                    <img
-                      src={project.thumbnailWebp || project.thumbnail}
-                      alt={project.title}
-                      loading="lazy"
-                      width={1280}
-                      height={800}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="flex items-center gap-6">
-                    <span className="hidden md:block text-[6rem] font-extrabold text-ivory">
-                      {project.number}
-                    </span>
-                    <div>
-                      <h2 className="text-[2rem] text-ivory font-medium project-card-title transition-colors">
-                        {project.title}
-                      </h2>
-                      <p className="text-muted-foreground text-[1.2rem] mt-2">
-                        {project.date}
-                      </p>
+                    <ProjectThumbnail project={project} width={1280} featured={featured} className={featured ? 'mb-3' : 'mb-6'} />
+                    <div className={cn('flex items-start', featured ? 'gap-6' : 'gap-2')}>
+                      {featured ? (
+                        <span className="hidden shrink-0 text-[6rem] font-extrabold leading-none text-ivory md:block">
+                          {project.number}
+                        </span>
+                      ) : (
+                        <span className="hidden w-20 shrink-0 text-[3.8rem] font-extrabold leading-none text-ivory md:block lg:w-24 lg:text-[4.56rem] lg:leading-[0.9]">
+                          {project.number}
+                        </span>
+                      )}
+                      <div className={featured ? 'md:pt-1.5' : undefined}>
+                        <h2 className={cn('text-[2rem] text-ivory font-medium project-card-title transition-colors', !featured && 'md:text-2xl lg:text-[1.75rem]')}>
+                          {project.title}
+                        </h2>
+                        <p className="text-muted-foreground text-[1.2rem] mt-2">
+                          {project.date}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
-              ))}
+                  </Link>
+                );
+              })}
             </div>
           ) : (
             <p className="text-muted-foreground text-lg">{t('projectList.empty')}</p>

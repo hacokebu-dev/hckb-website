@@ -6,17 +6,9 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 import { useToast } from '@/hooks/use-toast';
-import { useLanguage } from '@/hooks/useLanguage';
-
-// 언어별 프로젝트 의뢰 버튼 URL 설정
-const PROJECT_REQUEST_URLS = {
-  en: 'https://docs.google.com/forms/d/e/1FAIpQLSesn46HUEYyT5UZWj-K5EugoBhY1lNq8eg9qj3zgay-EK7Mfg/viewform',
-  ko: 'https://docs.google.com/forms/d/e/1FAIpQLSdNsyQI5M_c5Vl7QpsVQRS8OswDWJkj6ihrQIQkXzSzIDk1Lg/viewform',
-};
 
 const IntroductionSection = () => {
   const { t } = useTranslation();
-  const { currentLang } = useLanguage();
   const { toast } = useToast();
 
   const email = 'hacokebu@gmail.com';
@@ -90,27 +82,12 @@ const IntroductionSection = () => {
             <div className="section-number shrink-0">03</div>
             <div className="flex-1 pt-[0.2rem] pb-2 space-y-4">
               <p className="text-[1.5rem] md:text-[2rem] leading-[2.2rem] md:leading-[2.8rem] text-secondary break-keep">
-                {t('intro.section3.description1')}
-              </p>
-              <p className="text-[1.5rem] md:text-[2rem] leading-[2.2rem] md:leading-[2.8rem] text-secondary break-keep">
+                {t('intro.section3.description1')}{' '}
                 {renderEmailText()}
-              </p>
-              <p className="text-[1.5rem] md:text-[2rem] leading-[2.2rem] md:leading-[2.8rem] text-secondary break-keep">
-                {t('intro.section3.description3')}
               </p>
               <p className="text-sm text-muted-foreground leading-relaxed break-keep">
                 {t('intro.section3.note')}
               </p>
-              <div className="pt-4">
-                <a
-                  href={PROJECT_REQUEST_URLS[currentLang]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-primary"
-                >
-                  {t('intro.section3.button')}
-                </a>
-              </div>
             </div>
           </div>
         </div>

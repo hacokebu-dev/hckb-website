@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { ArrowRight } from 'lucide-react';
+import ProjectThumbnail from '@/components/ProjectThumbnail';
 import { getProjects } from '@/lib/content';
 import { useLanguage } from '@/hooks/useLanguage';
 
@@ -34,21 +35,9 @@ const RecentProjectsSection = () => {
               <Link
                 key={project.id}
                 to={getLocalizedPath(`/project/${project.id}`)}
-                className={`project-card group ${index >= 3 ? 'hidden md:block' : ''}`}
+                className={`project-card ${index >= 3 ? 'hidden md:block' : ''}`}
               >
-                <div 
-                  className="w-full bg-muted"
-                  style={{ aspectRatio: '16 / 10' }}
-                >
-                  <img
-                    src={project.thumbnailWebp || project.thumbnail}
-                    alt={project.title}
-                    loading="lazy"
-                    width={640}
-                    height={400}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
+                <ProjectThumbnail project={project} />
               </Link>
             ))}
           </div>

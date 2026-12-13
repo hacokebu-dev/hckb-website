@@ -1,6 +1,6 @@
 ---
 id: making-of-amen-x
-title: "Making Amen X, a Fictional Social Feed for Bible Characters"
+title: "Making 〈Amen X〉, a Fictional Social Feed for Bible Characters"
 date: Dec 6, 2026
 category: Making Story
 description: "How a habit of scrolling led to Amen X, a social feed that adapts all 66 books of the Bible into nearly 10,000 posts and replies."

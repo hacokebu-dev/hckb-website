@@ -1,8 +1,9 @@
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import Seo from '@/components/Seo';
 import { LIST_DESCRIPTION } from '@/lib/siteCopy';
 import Layout from '@/components/Layout';
+import BlogListItem from '@/components/BlogListItem';
 import ListPagination from '@/components/ListPagination';
 import { getBlogPosts, categories } from '@/lib/content';
 import { listPageItems, listPagePath } from '@/lib/listPages';
@@ -57,18 +58,11 @@ const BlogList = () => {
           {paginatedPosts.length > 0 ? (
             <div>
               {paginatedPosts.map((post) => (
-                <Link
+                <BlogListItem
                   key={post.id}
+                  post={post}
                   to={getLocalizedPath(`/blog/${post.id}`)}
-                  className="blog-item blog-item-bordered group"
-                >
-                  <h2 className="blog-item-title">
-                    {post.title}
-                  </h2>
-                  <span className="blog-item-date">
-                    {post.date}
-                  </span>
-                </Link>
+                />
               ))}
             </div>
           ) : (

@@ -19,9 +19,7 @@
     "section3": {
       "description1": "We’re open to collaborations, including side projects, campaigns, and interviews.",
       "description2": "Reach out at {email}, and we’ll respond within three business days.",
-      "description3": "For project inquiries, we recommend using the form below — it helps us respond faster and more accurately. ",
       "note": "Please note that we do not respond to price comparison inquiries, competitive bidding proposals, or one-sentence messages.",
-      "button": "Start a Project",
       "emailTooltip": "Click to copy the address",
       "emailCopied": "Email address copied!"
     }
@@ -29,6 +27,7 @@
   "recentProjects": {
     "title": "Latest Projects",
     "more": "See more",
+    "open": "Open",
     "empty": "No projects yet."
   },
   "recentBlog": {

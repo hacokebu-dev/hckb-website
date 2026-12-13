@@ -1,5 +1,5 @@
 import { useParams, useSearchParams } from 'react-router-dom';
-import { listPageAlternates, listPageCount, listPagePath, type ListCounts, type ListSection } from '@/lib/listPages';
+import { LEGACY_PROJECT_PAGES, listPageAlternates, listPageCount, listPagePath, type ListCounts, type ListSection } from '@/lib/listPages';
 
 export function useListPage(section: ListSection, lang: 'en' | 'ko', counts: ListCounts, visibleCount: number) {
   const { page: pageParam } = useParams();
@@ -8,19 +8,21 @@ export function useListPage(section: ListSection, lang: 'en' | 'ko', counts: Lis
   const lastPage = listPageCount(section, counts[lang]);
   const totalPages = listPageCount(section, visibleCount);
   const canonical = listPagePath(section, lang, page);
-  const notFound = (pageParam !== undefined && !/^[1-9]\d*$/.test(pageParam)) || page > lastPage;
+  const legacyProjectPage = section === 'project' && page > lastPage && LEGACY_PROJECT_PAGES.includes(page);
+  const notFound = (pageParam !== undefined && !/^[1-9]\d*$/.test(pageParam)) || (page > lastPage && !legacyProjectPage);
   const alternates = listPageAlternates(section, counts, page);
 
-  // Keep inbound links to the old query-string pagination working via the SPA.
+  // Keep inbound links to legacy pagination working via the SPA.
   const legacyPage = searchParams.get('page');
   let redirect: string | undefined;
-  if (legacyPage !== null || pageParam === '1') {
+  if (legacyPage !== null || pageParam === '1' || legacyProjectPage) {
     const nextSearch = new URLSearchParams(searchParams);
     nextSearch.delete('page');
     const legacyNumber = Number(legacyPage);
-    const targetPage = pageParam === undefined && Number.isSafeInteger(legacyNumber)
-      ? Math.min(Math.max(legacyNumber, 1), lastPage)
-      : page;
+    let targetPage = legacyProjectPage ? 1 : page;
+    if (pageParam === undefined && Number.isSafeInteger(legacyNumber)) {
+      targetPage = Math.min(Math.max(legacyNumber, 1), lastPage);
+    }
     const query = nextSearch.toString();
     redirect = listPagePath(section, lang, targetPage) + (query ? `?${query}` : '');
   }

@@ -12,7 +12,6 @@ import RecentBlogSection from '@/components/landing/RecentBlogSection';
 const Index = () => {
   const { currentLang } = useLanguage();
   const isKo = currentLang === 'ko';
-  const navbarCanvasRef = useRef<HTMLCanvasElement>(null);
   const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -21,15 +20,9 @@ const Index = () => {
 
 
   return (
-    <Layout homeHeroRef={heroRef} navbarBackground={(
-      <canvas
-        ref={navbarCanvasRef}
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 block h-full w-full opacity-0 brightness-90 transition-opacity duration-300 motion-reduce:transition-none data-[active=true]:opacity-40"
-      />
-    )}>
+    <Layout homeHeroRef={heroRef}>
       <Seo title="HACO&KEBU" description={SITE_DESCRIPTION[isKo ? 'ko' : 'en']} path={isKo ? '/ko/' : '/'} />
-      <HeroSection sectionRef={heroRef} navbarCanvasRef={navbarCanvasRef} />
+      <HeroSection sectionRef={heroRef} />
       <IntroductionSection />
       <LogoRollingSection />
       <RecentProjectsSection />

@@ -75,7 +75,6 @@ precision highp float;
 in vec2 aPosition;
 uniform float uAspect;
 uniform float uSeconds;
-uniform float uVerticalSpan;
 out vec2 vWarpedUv;
 
 vec3 gradient(vec3 cell) {
@@ -103,7 +102,6 @@ float gradientNoise(vec3 p) {
 
 void main() {
   vec2 uv = aPosition * 0.5 + 0.5;
-  uv.y = 0.5 + (uv.y - 0.5) * uVerticalSpan;
   vec2 aspect = vec2(uAspect, 1.0);
   float frequency = 2.1 / (uAspect + 1.0);
   for (int stepIndex = 0; stepIndex < 8; ++stepIndex) {

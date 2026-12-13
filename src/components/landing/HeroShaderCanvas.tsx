@@ -1,4 +1,4 @@
-import { useEffect, useRef, type RefObject } from 'react';
+import { useEffect, useRef } from 'react';
 import { colorFragmentSource, colorVertexSource, flowFragmentSource, flowVertexSource } from './heroShaderSource';
 import desktopPoster from './hero-shader-poster.webp';
 import mobilePoster from './hero-shader-poster-mobile.webp';
@@ -54,7 +54,7 @@ function createFlowGrid() {
   return { positions, indices };
 }
 
-function mountShader(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, navbarCanvas: HTMLCanvasElement | null) {
+function mountShader(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext) {
   const colorProgram = createProgram(gl, colorVertexSource, colorFragmentSource);
   let flowProgram: WebGLProgram;
   try {
@@ -104,16 +104,13 @@ function mountShader(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, navb
   const colorPointer = gl.getUniformLocation(colorProgram, 'uPointer');
   const flowAspect = gl.getUniformLocation(flowProgram, 'uAspect');
   const flowSeconds = gl.getUniformLocation(flowProgram, 'uSeconds');
-  const flowVerticalSpan = gl.getUniformLocation(flowProgram, 'uVerticalSpan');
-  const navbarContext = navbarCanvas?.getContext('2d');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let destination: 'hero' | 'navbar' | null = 'hero';
+  let visible = true;
   let frame = 0;
   let previousTime: number | undefined;
   let seconds = 0;
   let aspect = 1;
   let colorWidth = 0;
-  let verticalSpan = 1;
   const pointer = { x: 0.5, y: 0.5 };
   const target = { ...pointer };
 
@@ -140,37 +137,24 @@ function mountShader(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, navb
     gl.useProgram(flowProgram);
     gl.uniform1f(flowAspect, aspect);
     gl.uniform1f(flowSeconds, seconds);
-    gl.uniform1f(flowVerticalSpan, verticalSpan);
     gl.bindVertexArray(flowArray);
     gl.drawElements(gl.TRIANGLES, grid.indices.length, gl.UNSIGNED_SHORT, 0);
     canvas.dataset.ready = 'true';
 
-    if (destination === 'navbar' && navbarCanvas && navbarContext) {
-      // Resize and draw together so changing the header height never exposes an empty canvas.
-      if (navbarCanvas.width !== canvas.width) navbarCanvas.width = canvas.width;
-      if (navbarCanvas.height !== canvas.height) navbarCanvas.height = canvas.height;
-      navbarContext.drawImage(canvas, 0, 0);
-      navbarCanvas.dataset.active = 'true';
-    }
-
-    if (destination && !document.hidden && !motion.matches) frame = requestAnimationFrame(render);
+    if (visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(render);
   };
 
   const syncPlayback = () => {
     cancelAnimationFrame(frame);
     frame = 0;
     previousTime = undefined;
-    if (destination && colorWidth && !document.hidden && !gl.isContextLost()) frame = requestAnimationFrame(render);
+    if (visible && colorWidth && !document.hidden && !gl.isContextLost()) frame = requestAnimationFrame(render);
   };
 
   const resize = () => {
-    const { clientWidth: heroWidth, clientHeight: heroHeight } = canvas;
-    if (!heroWidth || !heroHeight) return;
-    const output = destination === 'navbar' && navbarCanvas ? navbarCanvas : canvas;
-    const { clientWidth: width, clientHeight: height } = output;
+    const { clientWidth: width, clientHeight: height } = canvas;
     if (!width || !height) return;
-    aspect = heroWidth / heroHeight;
-    verticalSpan = Math.min(1, height / heroHeight);
+    aspect = width / height;
     const scale = Math.min(window.devicePixelRatio || 1, Math.sqrt(MAX_RENDER_PIXELS / (width * height)));
     const pixelWidth = Math.max(1, Math.round(width * scale));
     const pixelHeight = Math.max(1, Math.round(height * scale));
@@ -200,16 +184,11 @@ function mountShader(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, navb
   const resizeObserver = new ResizeObserver(resize);
   const pointerArea = canvas.closest('section');
   const visibilityObserver = new IntersectionObserver(([entry]) => {
-    const pastHero = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0);
-    const next = entry.isIntersecting ? 'hero' : pastHero && navbarContext ? 'navbar' : null;
-    if (next === destination) return;
-    destination = next;
-    if (next !== 'navbar' && navbarCanvas) delete navbarCanvas.dataset.active;
-    if (next !== 'hero') onPointerLeave();
-    resize();
-  });
+    visible = entry.intersectionRatio > 0;
+    if (!visible) onPointerLeave();
+    syncPlayback();
+  }, { threshold: Number.EPSILON });
   resizeObserver.observe(canvas);
-  if (navbarCanvas) resizeObserver.observe(navbarCanvas);
   if (pointerArea) visibilityObserver.observe(pointerArea);
   document.addEventListener('visibilitychange', syncPlayback);
   motion.addEventListener('change', syncPlayback);
@@ -235,11 +214,10 @@ function mountShader(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, navb
     gl.deleteFramebuffer(framebuffer);
     gl.deleteTexture(texture);
     delete canvas.dataset.ready;
-    if (navbarCanvas) delete navbarCanvas.dataset.active;
   };
 }
 
-export default function HeroShaderCanvas({ navbarCanvasRef }: { navbarCanvasRef: RefObject<HTMLCanvasElement> }) {
+export default function HeroShaderCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const posterRef = useRef<HTMLImageElement>(null);
 
@@ -258,7 +236,7 @@ export default function HeroShaderCanvas({ navbarCanvasRef }: { navbarCanvasRef:
           depth: false,
           powerPreference: 'low-power',
         });
-        if (gl) dispose = mountShader(canvas, gl, navbarCanvasRef.current);
+        if (gl) dispose = mountShader(canvas, gl);
       } catch (error) {
         console.warn('Hero shader preview could not start.', error);
       }
@@ -288,7 +266,7 @@ export default function HeroShaderCanvas({ navbarCanvasRef }: { navbarCanvasRef:
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', mount);
     };
-  }, [navbarCanvasRef]);
+  }, []);
 
   return (
     <div

@@ -154,10 +154,7 @@ function HeroTypingTitle({ title, alternateTitle, language }: {
   );
 }
 
-const HeroSection = ({ sectionRef, navbarCanvasRef }: {
-  sectionRef: RefObject<HTMLElement>;
-  navbarCanvasRef: RefObject<HTMLCanvasElement>;
-}) => {
+const HeroSection = ({ sectionRef }: { sectionRef: RefObject<HTMLElement> }) => {
   const { t } = useTranslation();
   const { currentLang } = useLanguage();
 
@@ -169,14 +166,14 @@ const HeroSection = ({ sectionRef, navbarCanvasRef }: {
   };
 
   return (
-    <section ref={sectionRef} className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-background py-12 md:h-[780px] md:min-h-0 md:py-0">
-      <HeroShaderCanvas navbarCanvasRef={navbarCanvasRef} />
+    <section ref={sectionRef} className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-background py-12 md:-mt-16 md:h-[calc(780px_+_4rem)] md:min-h-0 md:pb-0 md:pt-16">
+      <HeroShaderCanvas />
       
       {/* Overlay for better text readability */}
       <div className="absolute inset-0 bg-background/20" />
       
       {/* Content */}
-      <div className="relative z-10 px-8 text-center md:-mt-[2.5rem]">
+      <div className="relative z-10 -translate-y-6 px-8 text-center md:-mt-[2.5rem] md:-translate-y-10">
         <HeroTypingTitle
           key={currentLang}
           language={currentLang}

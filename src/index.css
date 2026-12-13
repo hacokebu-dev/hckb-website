@@ -91,6 +91,18 @@
     @apply text-accent;
   }
 
+  .home-navbar-gradient {
+    background: linear-gradient(
+      to bottom,
+      hsl(var(--background) / 0.94) 0%,
+      hsl(var(--background) / 0.8) 18%,
+      hsl(var(--background) / 0.53) 42%,
+      hsl(var(--background) / 0.23) 65%,
+      hsl(var(--background) / 0.06) 83%,
+      hsl(var(--background) / 0) 100%
+    );
+  }
+
   .section-number {
     @apply text-[4rem] md:text-[6rem] font-extrabold leading-none text-ivory;
   }

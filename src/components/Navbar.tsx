@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode, type RefObject } from 'react';
+import { useState, useEffect, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
@@ -9,14 +9,16 @@ import { useLanguage } from '@/hooks/useLanguage';
 const MOBILE_NAV_REVEAL_DISTANCE = 32;
 const MOBILE_NAV_REVEAL_DELAY = 200;
 
-const Navbar = ({ background, homeHeroRef }: { background?: ReactNode; homeHeroRef?: RefObject<HTMLElement> }) => {
+const Navbar = ({ homeHeroRef }: { homeHeroRef?: RefObject<HTMLElement> }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const { getLocalizedPath } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [hasRevealedMobileNav, setHasRevealedMobileNav] = useState(false);
+  const [hasPassedHero, setHasPassedHero] = useState(false);
   const hideOnMobile = homeHeroRef && !hasRevealedMobileNav;
+  const fadeIntoHero = homeHeroRef && !hasPassedHero;
 
   useEffect(() => {
     const hero = homeHeroRef?.current;
@@ -52,11 +54,17 @@ const Navbar = ({ background, homeHeroRef }: { background?: ReactNode; homeHeroR
       }
     };
 
+    const heroObserver = hero ? new IntersectionObserver(([entry]) => {
+      setHasPassedHero(entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0));
+    }, { threshold: Number.EPSILON }) : null;
+    if (hero) heroObserver?.observe(hero);
+
     handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     mobile.addEventListener('change', handleScroll);
     return () => {
       window.clearTimeout(revealTimer);
+      heroObserver?.disconnect();
       window.removeEventListener('scroll', handleScroll);
       mobile.removeEventListener('change', handleScroll);
     };
@@ -100,9 +108,16 @@ const Navbar = ({ background, homeHeroRef }: { background?: ReactNode; homeHeroR
   return (
     <>
       <nav
-        className={`fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md transition-[transform,visibility] duration-300 md:transition-none motion-reduce:transition-none ${hideOnMobile ? 'invisible pointer-events-none -translate-y-full md:visible md:pointer-events-auto md:translate-y-0' : ''}`}
+        className={`fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md transition-[transform,visibility] duration-300 md:transition-none motion-reduce:transition-none
+          ${hideOnMobile ? 'invisible pointer-events-none -translate-y-full md:visible md:pointer-events-auto md:translate-y-0' : ''}
+          ${fadeIntoHero ? 'md:bg-transparent md:backdrop-blur-none' : ''}`}
       >
-        {background}
+        {homeHeroRef && (
+          <div
+            aria-hidden="true"
+            className={`home-navbar-gradient pointer-events-none absolute inset-x-0 -bottom-6 top-0 hidden transition-opacity duration-300 motion-reduce:transition-none md:block ${fadeIntoHero ? 'opacity-100' : 'opacity-0'}`}
+          />
+        )}
         <div className="container-main relative">
           <div className={`flex h-[60px] items-center justify-between transition-[height] duration-300 motion-reduce:transition-none ${isScrolled ? '' : 'md:h-[100px]'}`}>
             <Logo />

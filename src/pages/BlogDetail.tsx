@@ -87,7 +87,7 @@ const BlogDetail = () => {
               <div className="w-1/2">
                 {previousPost ? (
                   <Link
-                    to={getLocalizedPath(`/blog/${previousPost.id}`)}
+                    to={getLocalizedPath(`/blog/${previousPost.id}/`)}
                     className="group inline-flex items-center gap-2 text-left text-ivory hover:text-accent transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -104,7 +104,7 @@ const BlogDetail = () => {
               <div className="w-1/2">
                 {nextPost ? (
                   <Link
-                    to={getLocalizedPath(`/blog/${nextPost.id}`)}
+                    to={getLocalizedPath(`/blog/${nextPost.id}/`)}
                     className="group inline-flex items-center justify-end gap-2 w-full text-right text-ivory hover:text-accent transition-colors"
                   >
                     <span className="hidden lg:inline text-[1.05rem]">

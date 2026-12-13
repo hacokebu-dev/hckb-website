@@ -92,7 +92,7 @@ const ProjectDetail = () => {
               <div className="w-1/2">
                 {previousProject ? (
                   <Link
-                    to={getLocalizedPath(`/project/${previousProject.id}`)}
+                    to={getLocalizedPath(`/project/${previousProject.id}/`)}
                     className="group inline-flex items-center gap-2 text-left text-ivory hover:text-accent transition-colors"
                   >
                     <ArrowLeft className="w-4 h-4 shrink-0" />
@@ -109,7 +109,7 @@ const ProjectDetail = () => {
               <div className="w-1/2">
                 {nextProject ? (
                   <Link
-                    to={getLocalizedPath(`/project/${nextProject.id}`)}
+                    to={getLocalizedPath(`/project/${nextProject.id}/`)}
                     className="group inline-flex items-center justify-end gap-2 w-full text-right text-ivory hover:text-accent transition-colors"
                   >
                     <span className="hidden lg:inline text-[1.05rem]">

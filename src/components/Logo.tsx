@@ -17,7 +17,7 @@ const Logo = ({ variant = 'default', fullWidth = false, animateSymbol = false }:
   );
   
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    const isHomePage = location.pathname === '/' || location.pathname === '/ko';
+    const isHomePage = location.pathname === '/' || location.pathname === '/ko' || location.pathname === '/ko/';
     if (isHomePage) {
       if (window.scrollY > 0) {
         e.preventDefault();

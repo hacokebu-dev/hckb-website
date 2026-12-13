@@ -23,7 +23,7 @@ export const useLanguage = () => {
       if (currentPath.startsWith('/ko')) {
         newPath = currentPath;
       } else {
-        newPath = `/ko${currentPath === '/' ? '' : currentPath}`;
+        newPath = `/ko${currentPath}`;
       }
     } else {
       if (currentPath.startsWith('/ko')) {
@@ -39,7 +39,7 @@ export const useLanguage = () => {
   
   const getLocalizedPath = useCallback((path: string) => {
     if (currentLang === 'ko') {
-      return `/ko${path === '/' ? '' : path}`;
+      return `/ko${path}`;
     }
     return path;
   }, [currentLang]);

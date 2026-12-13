@@ -20,7 +20,7 @@ const RecentProjectsSection = () => {
             {t('recentProjects.title')}
           </h2>
           <Link
-            to={getLocalizedPath('/project')}
+            to={getLocalizedPath('/project/')}
             className="flex items-center gap-2 text-ivory hover:text-accent transition-colors text-[1rem] md:text-[1.5rem]"
           >
             {t('recentProjects.more')}
@@ -34,7 +34,7 @@ const RecentProjectsSection = () => {
             {recentProjects.map((project, index) => (
               <Link
                 key={project.id}
-                to={getLocalizedPath(`/project/${project.id}`)}
+                to={getLocalizedPath(`/project/${project.id}/`)}
                 className={`project-card ${index >= 3 ? 'hidden md:block' : ''}`}
               >
                 <ProjectThumbnail project={project} />

@@ -61,7 +61,7 @@ const BlogList = () => {
                 <BlogListItem
                   key={post.id}
                   post={post}
-                  to={getLocalizedPath(`/blog/${post.id}`)}
+                  to={getLocalizedPath(`/blog/${post.id}/`)}
                 />
               ))}
             </div>

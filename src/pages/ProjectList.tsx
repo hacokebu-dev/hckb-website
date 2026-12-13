@@ -38,7 +38,7 @@ const ProjectList = () => {
                 return (
                   <Link
                     key={project.id}
-                    to={getLocalizedPath(`/project/${project.id}`)}
+                    to={getLocalizedPath(`/project/${project.id}/`)}
                     className={cn('block project-card group', featured && 'md:col-span-2')}
                   >
                     <ProjectThumbnail project={project} width={1280} featured={featured} className={featured ? 'mb-3' : 'mb-6'} />

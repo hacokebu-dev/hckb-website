@@ -70,22 +70,17 @@ const Navbar = ({ homeHeroRef }: { homeHeroRef?: RefObject<HTMLElement> }) => {
     };
   }, [homeHeroRef]);
 
-  const isActive = (path: string) => {
-    const currentPath = location.pathname;
-    const localizedPath = getLocalizedPath(path);
-
-    if (path === '/') {
-      return currentPath === '/' || currentPath === '/ko';
-    }
-
-    return currentPath.includes(path);
-  };
-
   const normalizePath = (path: string) => {
     if (path.length > 1 && path.endsWith('/')) {
       return path.slice(0, -1);
     }
     return path;
+  };
+
+  const isActive = (path: string) => {
+    const currentPath = normalizePath(location.pathname);
+    const targetPath = normalizePath(getLocalizedPath(path));
+    return currentPath === targetPath || (path !== '/' && currentPath.startsWith(`${targetPath}/`));
   };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
@@ -101,8 +96,8 @@ const Navbar = ({ homeHeroRef }: { homeHeroRef?: RefObject<HTMLElement> }) => {
 
   const navItems = [
     { path: '/', label: t('nav.home') },
-    { path: '/project', label: t('nav.project') },
-    { path: '/blog', label: t('nav.blog') },
+    { path: '/project/', label: t('nav.project') },
+    { path: '/blog/', label: t('nav.blog') },
   ];
 
   return (

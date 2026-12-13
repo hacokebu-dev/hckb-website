@@ -20,7 +20,7 @@ const RecentBlogSection = () => {
             {t('recentBlog.title')}
           </h2>
           <Link
-            to={getLocalizedPath('/blog')}
+            to={getLocalizedPath('/blog/')}
             className="flex items-center gap-2 text-ivory hover:text-accent transition-colors text-[1rem] md:text-[1.5rem]"
           >
             {t('recentBlog.more')}
@@ -35,7 +35,7 @@ const RecentBlogSection = () => {
               <BlogListItem
                 key={post.id}
                 post={post}
-                to={getLocalizedPath(`/blog/${post.id}`)}
+                to={getLocalizedPath(`/blog/${post.id}/`)}
                 heading="h3"
               />
             ))}

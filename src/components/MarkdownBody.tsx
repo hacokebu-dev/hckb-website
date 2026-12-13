@@ -19,6 +19,9 @@ const MarkdownBody = ({ content, variant }: MarkdownBodyProps) => {
   const startsWithImage = /^(?:<img\b|!\[)/i.test(content.trimStart());
   const cover = !isBlog || startsWithImage ? firstImage(content) : undefined;
   const components = useMemo<Components>(() => ({
+    a: ({ node: _node, href, ...props }) => (
+      <a {...props} href={href?.replace(/^(\/(?:ko\/)?(?:blog|project)(?:\/[\w-]+)*)(?=[?#]|$)/, '$1/')} />
+    ),
     video: ({ node: _node, ...props }) => <ArticleVideo {...props} />,
     img: ({ node: _node, src, alt, className, loading, ...props }) => {
       const isBadge = className?.split(/\s+/).includes('store-badge');

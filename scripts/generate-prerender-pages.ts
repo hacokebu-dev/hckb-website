@@ -12,8 +12,8 @@ import { readBody, readContentMeta, type Lang } from './lib/contentMeta';
 
 /**
  * Writes a static entry HTML (route.html + route/index.html) for every route, so GitHub Pages
- * answers 200 with route-specific SEO tags, paginated lists and full article HTML for crawlers
- * that don't run JS.
+ * serves route-specific HTML at canonical URLs and redirects extensionless archive
+ * and article aliases to the version with a trailing slash.
  * Head tags carry data-rh="true" so react-helmet-async replaces them after the app boots;
  * src/lib/prerender.ts reuses the article markup while the app loads.
  *
@@ -229,7 +229,7 @@ function renderRoute(baseHtml: string, route: RouteEntry): string {
     return html;
 }
 
-function writeRoute(routePath: string, html: string): void {
+function writeRoute(routePath: string, html: string, aliasHtml = html): void {
     const cleanRoute = routePath.replace(/^\//, '').replace(/\/$/, '');
     if (!cleanRoute) {
         fs.writeFileSync(path.join(DIST_DIR, 'index.html'), html, 'utf-8');
@@ -238,8 +238,30 @@ function writeRoute(routePath: string, html: string): void {
     const htmlPath = path.join(DIST_DIR, `${cleanRoute}.html`);
     const indexPath = path.join(DIST_DIR, cleanRoute, 'index.html');
     fs.mkdirSync(path.dirname(indexPath), { recursive: true });
-    fs.writeFileSync(htmlPath, html, 'utf-8');
+    fs.writeFileSync(htmlPath, aliasHtml, 'utf-8');
     fs.writeFileSync(indexPath, html, 'utf-8');
+}
+
+function redirectHtml(target: string, lang: Lang, label: string): string {
+    const href = escapeHtml(target);
+    const title = escapeHtml(label);
+    const scriptTarget = JSON.stringify(target).replace(/</g, '\\u003c');
+    return `<!doctype html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <script>
+    if (location.search || location.hash) {
+      location.replace(${scriptTarget} + location.search + location.hash);
+    }
+  </script>
+  <meta http-equiv="refresh" content="0; url=${href}">
+  <link rel="canonical" href="${SITE_URL}${href}">
+  <title>${title}</title>
+</head>
+<body><a href="${href}">${title}</a></body>
+</html>
+`;
 }
 
 function writeLegacyProjectRedirects(routes: RouteEntry[]): void {
@@ -250,17 +272,7 @@ function writeLegacyProjectRedirects(routes: RouteEntry[]): void {
         for (const page of LEGACY_PROJECT_PAGES) {
             const legacyPath = listPagePath('project', lang, page);
             if (activePaths.has(legacyPath)) continue;
-            writeRoute(legacyPath, `<!doctype html>
-<html lang="${lang}">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=${target}">
-  <link rel="canonical" href="${SITE_URL}${target}">
-  <title>${label}</title>
-</head>
-<body><a href="${target}">${label}</a></body>
-</html>
-`);
+            writeRoute(legacyPath, redirectHtml(target, lang, label));
         }
     }
 }
@@ -277,7 +289,10 @@ function main(): void {
 
     const routes = buildRoutes();
     for (const route of routes) {
-        writeRoute(route.path, renderRoute(baseHtml, route));
+        const alias = route.path === '/ko/' || /^\/(?:ko\/)?(?:blog|project)\//.test(route.path)
+            ? redirectHtml(route.path, route.lang, route.title)
+            : undefined;
+        writeRoute(route.path, renderRoute(baseHtml, route), alias);
     }
     writeLegacyProjectRedirects(routes);
     console.log(`✅ Prerendered ${routes.length} routes (${routes.filter((r) => r.rootHtml).length} with HTML in the app root).`);

@@ -1,5 +1,6 @@
 import { Fragment, useEffect, useState, type CSSProperties, type RefObject } from 'react';
 import { useTranslation } from 'react-i18next';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '@/hooks/useLanguage';
 import HeroShaderCanvas from './HeroShaderCanvas';
 
@@ -95,7 +96,7 @@ function HeroTypingTitle({ title, alternateTitle, language }: {
   }, [showAlternate, switchDelay]);
 
   return (
-    <h1 className="text-[5rem] md:text-[6rem] font-extrabold text-ivory max-w-4xl whitespace-pre-line break-keep text-balance leading-[1.2] md:leading-[1.3]">
+    <h1 className="text-[min(5rem,20vw,12svh)] md:text-[6rem] font-extrabold text-ivory max-w-4xl whitespace-pre-line break-keep text-balance leading-[1.2] md:leading-[1.3]">
       <span className="sr-only">HACO &amp; KEBU: {title}</span>
       <span aria-hidden="true" className="hidden motion-reduce:block">{title}</span>
       <span
@@ -153,19 +154,29 @@ function HeroTypingTitle({ title, alternateTitle, language }: {
   );
 }
 
-const HeroSection = ({ navbarCanvasRef }: { navbarCanvasRef: RefObject<HTMLCanvasElement> }) => {
+const HeroSection = ({ sectionRef, navbarCanvasRef }: {
+  sectionRef: RefObject<HTMLElement>;
+  navbarCanvasRef: RefObject<HTMLCanvasElement>;
+}) => {
   const { t } = useTranslation();
   const { currentLang } = useLanguage();
 
+  const scrollToIntroduction = () => {
+    const intro = document.getElementById('home-introduction');
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    intro?.focus({ preventScroll: true });
+    intro?.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
+  };
+
   return (
-    <section className="relative h-[780px] w-full overflow-hidden flex items-center justify-center bg-background">
+    <section ref={sectionRef} className="relative flex min-h-[100svh] w-full items-center justify-center overflow-hidden bg-background py-12 md:h-[780px] md:min-h-0 md:py-0">
       <HeroShaderCanvas navbarCanvasRef={navbarCanvasRef} />
       
       {/* Overlay for better text readability */}
       <div className="absolute inset-0 bg-background/20" />
       
       {/* Content */}
-      <div className="relative z-10 text-center px-8 -mt-[2.5rem]">
+      <div className="relative z-10 px-8 text-center md:-mt-[2.5rem]">
         <HeroTypingTitle
           key={currentLang}
           language={currentLang}
@@ -173,6 +184,14 @@ const HeroSection = ({ navbarCanvasRef }: { navbarCanvasRef: RefObject<HTMLCanva
           alternateTitle={t('hero.title', { lng: currentLang === 'en' ? 'ko' : 'en' })}
         />
       </div>
+      <button
+        type="button"
+        aria-label={t('hero.scrollCue', { lng: currentLang })}
+        onClick={scrollToIntroduction}
+        className="absolute bottom-2 left-1/2 z-10 grid size-11 -translate-x-1/2 place-items-center rounded-full text-ivory/80 hover:text-ivory focus-visible:outline focus-visible:outline-1 focus-visible:outline-ivory md:hidden"
+      >
+        <ChevronDown className="hero-scroll-chevron size-7" aria-hidden="true" />
+      </button>
     </section>
   );
 };

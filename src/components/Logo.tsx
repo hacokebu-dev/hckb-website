@@ -11,10 +11,8 @@ interface LogoProps {
 const Logo = ({ variant = 'default', fullWidth = false, animateSymbol = false }: LogoProps) => {
   const { getLocalizedPath } = useLanguage();
   const location = useLocation();
-  // The wide footer lockup ends at the bottom edge of the lettering.
-  const svgHeight = fullWidth ? 30.54 : 39;
   const svgClassName = cn(
-    fullWidth ? 'block h-auto w-full overflow-hidden' : 'h-[2.4rem] w-auto',
+    fullWidth ? 'block h-auto w-full' : 'h-[2.4rem] w-auto',
     animateSymbol && 'logo-drum-animated',
   );
   
@@ -39,8 +37,8 @@ const Logo = ({ variant = 'default', fullWidth = false, animateSymbol = false }:
       {variant === 'red' ? (
         <svg 
           width="220" 
-          height={svgHeight}
-          viewBox={`0 0 220 ${svgHeight}`}
+          height="39"
+          viewBox="0 0 220 39"
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
           className={svgClassName}
@@ -76,8 +74,8 @@ const Logo = ({ variant = 'default', fullWidth = false, animateSymbol = false }:
       ) : (
         <svg 
           width="220" 
-          height={svgHeight}
-          viewBox={`0 0 220 ${svgHeight}`}
+          height="39"
+          viewBox="0 0 220 39"
           fill="none" 
           xmlns="http://www.w3.org/2000/svg"
           className={svgClassName}

@@ -13,6 +13,7 @@ const Index = () => {
   const { currentLang } = useLanguage();
   const isKo = currentLang === 'ko';
   const navbarCanvasRef = useRef<HTMLCanvasElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     document.title = 'HACO&KEBU';
@@ -20,7 +21,7 @@ const Index = () => {
 
 
   return (
-    <Layout navbarBackground={(
+    <Layout homeHeroRef={heroRef} navbarBackground={(
       <canvas
         ref={navbarCanvasRef}
         aria-hidden="true"
@@ -28,7 +29,7 @@ const Index = () => {
       />
     )}>
       <Seo title="HACO&KEBU" description={SITE_DESCRIPTION[isKo ? 'ko' : 'en']} path={isKo ? '/ko/' : '/'} />
-      <HeroSection navbarCanvasRef={navbarCanvasRef} />
+      <HeroSection sectionRef={heroRef} navbarCanvasRef={navbarCanvasRef} />
       <IntroductionSection />
       <LogoRollingSection />
       <RecentProjectsSection />

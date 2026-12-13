@@ -1,4 +1,4 @@
-import { useState, useEffect, type ReactNode } from 'react';
+import { useState, useEffect, type ReactNode, type RefObject } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Menu, X } from 'lucide-react';
@@ -6,21 +6,61 @@ import Logo from './Logo';
 import LanguageSelector from './LanguageSelector';
 import { useLanguage } from '@/hooks/useLanguage';
 
-const Navbar = ({ background }: { background?: ReactNode }) => {
+const MOBILE_NAV_REVEAL_DISTANCE = 32;
+const MOBILE_NAV_REVEAL_DELAY = 200;
+
+const Navbar = ({ background, homeHeroRef }: { background?: ReactNode; homeHeroRef?: RefObject<HTMLElement> }) => {
   const { t } = useTranslation();
   const location = useLocation();
   const { getLocalizedPath } = useLanguage();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [hasRevealedMobileNav, setHasRevealedMobileNav] = useState(false);
+  const hideOnMobile = homeHeroRef && !hasRevealedMobileNav;
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+    const hero = homeHeroRef?.current;
+    const mobile = window.matchMedia('(max-width: 767px)');
+    let revealTimer: number | undefined;
+    let revealed = false;
+
+    const reveal = () => {
+      revealed = true;
+      setHasRevealedMobileNav(true);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setIsScrolled(scrollY > 50);
+      window.clearTimeout(revealTimer);
+      if (!hero || !mobile.matches) return;
+
+      if (scrollY <= 0) {
+        if (revealed) {
+          revealed = false;
+          setHasRevealedMobileNav(false);
+          setIsMobileMenuOpen(false);
+        }
+        return;
+      }
+
+      if (revealed) return;
+
+      if (hero.getBoundingClientRect().bottom <= 0) reveal();
+      else if (scrollY >= MOBILE_NAV_REVEAL_DISTANCE) {
+        revealTimer = window.setTimeout(reveal, MOBILE_NAV_REVEAL_DELAY);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    mobile.addEventListener('change', handleScroll);
+    return () => {
+      window.clearTimeout(revealTimer);
+      window.removeEventListener('scroll', handleScroll);
+      mobile.removeEventListener('change', handleScroll);
+    };
+  }, [homeHeroRef]);
 
   const isActive = (path: string) => {
     const currentPath = location.pathname;
@@ -59,10 +99,12 @@ const Navbar = ({ background }: { background?: ReactNode }) => {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md">
+      <nav
+        className={`fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md transition-[transform,visibility] duration-300 md:transition-none motion-reduce:transition-none ${hideOnMobile ? 'invisible pointer-events-none -translate-y-full md:visible md:pointer-events-auto md:translate-y-0' : ''}`}
+      >
         {background}
         <div className="container-main relative">
-          <div className={`flex items-center justify-between transition-all duration-300 ${isScrolled ? 'h-[60px]' : 'h-[100px]'}`}>
+          <div className={`flex h-[60px] items-center justify-between transition-[height] duration-300 motion-reduce:transition-none ${isScrolled ? '' : 'md:h-[100px]'}`}>
             <Logo />
 
             {/* Desktop Navigation */}
@@ -95,16 +137,16 @@ const Navbar = ({ background }: { background?: ReactNode }) => {
       </nav>
 
       {/* Mobile Menu - nav 외부로 이동 */}
-      {isMobileMenuOpen && (
+      {isMobileMenuOpen && !hideOnMobile && (
         <>
           {/* Backdrop - 클릭 시 메뉴 닫기 */}
           <div
-            className={`md:hidden fixed inset-0 bg-black/50 z-40 ${isScrolled ? 'top-[60px]' : 'top-[100px]'}`}
+            className="md:hidden fixed inset-0 top-[60px] bg-black/50 z-40"
             onClick={() => setIsMobileMenuOpen(false)}
             aria-hidden="true"
           />
 
-          <div className={`md:hidden fixed left-0 right-0 bg-background border-t border-border z-50 ${isScrolled ? 'top-[60px]' : 'top-[100px]'}`}>
+          <div className="md:hidden fixed left-0 right-0 top-[60px] bg-background border-t border-border z-50">
             <div className="container-main py-4 flex flex-col gap-4 items-center text-center">
               {navItems.map((item) => (
                 <Link

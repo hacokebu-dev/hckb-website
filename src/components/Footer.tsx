@@ -6,14 +6,14 @@ const Footer = () => {
   const email = t('footer.email');
 
   return (
-    <footer className="flex flex-col gap-[3.75rem] bg-primary md:gap-[5.625rem]">
-      <div className="container-main flex items-start justify-between gap-3 pt-8 text-sm font-semibold text-background/80 md:gap-6 md:pt-10 md:text-base">
+    <footer className="flex flex-col-reverse gap-8 bg-primary pt-8 md:flex-col md:gap-[5.625rem] md:pt-0">
+      <div className="container-main flex flex-col items-center gap-2 pb-14 text-center text-sm font-semibold text-background/80 md:flex-row md:items-start md:justify-between md:gap-6 md:pb-0 md:pt-10 md:text-left md:text-base">
         <span>{t('footer.copyright')}</span>
-        <a href={`mailto:${email}`} className="shrink-0 text-right transition-colors hover:text-background">
+        <a href={`mailto:${email}`} className="shrink-0 transition-colors hover:text-background md:text-right">
           {email}
         </a>
       </div>
-      <div className="container-main overflow-hidden [&>a]:translate-y-1">
+      <div className="container-main">
         <Logo variant="red" fullWidth animateSymbol />
       </div>
     </footer>

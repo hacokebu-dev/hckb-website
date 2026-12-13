@@ -48,7 +48,7 @@ const IntroductionSection = () => {
   };
 
   return (
-    <section className="bg-background relative z-20" style={{ marginTop: '-72px' }}>
+    <section id="home-introduction" tabIndex={-1} className="relative z-20 scroll-mt-[60px] bg-background focus:outline-none md:-mt-[72px]">
       <div className="container-main">
         {/* Section 01 */}
         <div className="py-[3.5rem] md:py-[5rem]">

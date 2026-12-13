@@ -5,7 +5,8 @@
     "blog": "Blog"
   },
   "hero": {
-    "title": "Create small digital\ntools and toys"
+    "title": "Create small digital\ntools and toys",
+    "scrollCue": "Scroll to the introduction"
   },
   "intro": {
     "section1": {

@@ -5,7 +5,8 @@
     "blog": "Blog"
   },
   "hero": {
-    "title": "작은 디지털 도구와\n장난감을 만듭니다"
+    "title": "작은 디지털 도구와\n장난감을 만듭니다",
+    "scrollCue": "소개로 스크롤"
   },
   "intro": {
     "section1": {

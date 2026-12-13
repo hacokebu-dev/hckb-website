@@ -193,6 +193,17 @@
     }
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-scroll-chevron {
+      animation: hero-scroll-nudge 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes hero-scroll-nudge {
+    0%, 38%, 65%, 100% { transform: translateY(0); }
+    51% { transform: translateY(5px); }
+  }
+
   @keyframes hero-title-type {
     from { opacity: 0; }
     to { opacity: 1; }

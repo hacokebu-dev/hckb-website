@@ -13,7 +13,7 @@ const Footer = () => {
           {email}
         </a>
       </div>
-      <div className="container-main">
+      <div className="container-main md:overflow-hidden md:[&>a]:aspect-[220/30.54] md:[&>a]:translate-y-1 md:[&>a]:overflow-hidden">
         <Logo variant="red" fullWidth animateSymbol />
       </div>
     </footer>

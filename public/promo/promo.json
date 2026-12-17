@@ -1,9 +1,24 @@
 {
   "version": 2,
   "placements": {
+    "com.xbible.xbible": "promo-20261217",
     "com.hckb.sleepbible": "promo-20261206"
   },
   "banners": [
+    {
+      "id": "promo-20261217",
+      "title": "슬립 바이블",
+      "promotes": "com.hckb.sleepbible",
+      "image": {
+        "ko": "https://hacokebu.com/promo/images/promo-20261217_ko_20261217120511.webp",
+        "en": "https://hacokebu.com/promo/images/promo-20261217_en_20261217120514.webp"
+      },
+      "aspectRatio": 1.5,
+      "link": {
+        "ios": "https://apps.apple.com/app/id6760937136"
+      },
+      "dismissButton": "week"
+    },
     {
       "id": "promo-20261206",
       "title": "Amen X 홍보",
@@ -87,6 +102,11 @@
       "ios": "https://apps.apple.com/app/id6760682006",
       "android": "https://play.google.com/store/apps/details?id=com.hckb.smilecopybox",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bb/b1/72/bbb172c6-978d-11f4-af64-8d9a0311e1a4/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/100x100bb.jpg"
+    },
+    {
+      "id": "com.hckb.maze3d",
+      "name": "Nox Labyrinth",
+      "ios": "https://apps.apple.com/app/id6823171459"
     }
   ]
 }

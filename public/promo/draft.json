@@ -1,6 +1,7 @@
 {
   "version": 2,
   "placements": {
+    "com.xbible.xbible": "promo-20261217",
     "com.hckb.sleepbible": "promo-20261206"
   },
   "banners": [

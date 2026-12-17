@@ -5,6 +5,20 @@
   },
   "banners": [
     {
+      "id": "promo-20261217",
+      "title": "슬립 바이블",
+      "promotes": "com.hckb.sleepbible",
+      "image": {
+        "ko": "https://hacokebu.com/promo/images/promo-20261217_ko_20261217120511.webp",
+        "en": "https://hacokebu.com/promo/images/promo-20261217_en_20261217120514.webp"
+      },
+      "aspectRatio": 1.5,
+      "link": {
+        "ios": "https://apps.apple.com/app/id6760937136"
+      },
+      "dismissButton": "week"
+    },
+    {
       "id": "promo-20261206",
       "title": "Amen X 홍보",
       "promotes": "com.xbible.xbible",

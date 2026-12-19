@@ -3,7 +3,7 @@ id: table-dice-3d
 number: "04"
 title: "Table Dice 3D: A Realistic 3D Dice Simulator"
 date: "December 2025"
-thumbnail: /assets/dice/dice06.jpg
+thumbnail: /assets/dice/thumbnail.jpg
 description: "A physics-driven 3D dice simulator created for seamless tabletop gaming, eliminating ad interruptions while automatically calculating values."
 appType: MobileApplication
 appOs: "iOS"

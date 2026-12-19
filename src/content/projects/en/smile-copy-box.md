@@ -3,7 +3,7 @@ id: smile-copy-box
 number: "02"
 title: "Smile Copy Box: A Delightfully Simple Clipboard Manager"
 date: "November 2025"
-thumbnail: /assets/scb/scb01.jpg
+thumbnail: /assets/scb/thumbnail.jpg
 description: "A streamlined clipboard manager built for immediate access to your frequent text snippets with an intuitive, one-tap copying interface."
 appType: MobileApplication
 appOs: "iOS, Android"

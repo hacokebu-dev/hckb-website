@@ -3,7 +3,7 @@ id: lie
 number: "07"
 title: "거짓말 탐지기 3.0: 거짓말 탐지 시뮬레이터"
 date: "2026년 2월"
-thumbnail: /assets/lie/lie01.jpg
+thumbnail: /assets/lie/thumbnail.jpg
 description: "파티 게임을 더 재미있게 만드는 분위기 있는 거짓말 탐지기 시뮬레이터로, 정교한 UI와 음성 감지, 지문 스캔 모드를 제공합니다."
 appType: MobileApplication
 appOs: "iOS"

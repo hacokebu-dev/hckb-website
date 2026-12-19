@@ -3,7 +3,7 @@ id: asoko
 number: "10"
 title: "ASO·KO: 앱스토어 스크린샷 레퍼런스 서비스"
 date: "2026년 3월"
-thumbnail: /assets/asoko/ak04.jpg
+thumbnail: /assets/asoko/thumbnail.jpg
 description: "앱스토어 스크린샷 레퍼런스를 찾는 메이커들을 위한 아소코(ASO·KO) 서비스로, 카테고리별 탐색과 원클릭 이미지 복사 기능에 집중했습니다."
 appType: WebApplication
 appOs: "Web"

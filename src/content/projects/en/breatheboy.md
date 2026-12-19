@@ -3,7 +3,7 @@ id: breatheboy
 number: "13"
 title: "Breathe Boy: Retro-Inspired Breathing Timer"
 date: "May 2026"
-thumbnail: /assets/breatheboy/breathe02.jpg
+thumbnail: /assets/breatheboy/thumbnail.jpg
 description: "Breathe Boy is a retro-inspired breathing timer that makes mindfulness engaging through interactive 3D tactile buttons and proven breathing techniques."
 appType: MobileApplication
 appOs: "iOS"

@@ -3,7 +3,7 @@ id: snapdock
 number: "12"
 title: "SNAP DOCK: The Camera That Eliminates Album Sorting"
 date: "April 2026"
-thumbnail: /assets/snapdock/snap06.jpg
+thumbnail: /assets/snapdock/thumbnail.jpg
 description: "SNAP DOCK is an intuitive camera app featuring a multi-shutter interface that allows users to organize photos and videos into destination albums while shooting."
 appType: MobileApplication
 appOs: "iOS"

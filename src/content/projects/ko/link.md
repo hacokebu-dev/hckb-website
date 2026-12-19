@@ -3,7 +3,7 @@ id: link
 number: "11"
 title: "링크: 나만의 링크 인 바이오"
 date: "2026년 4월"
-thumbnail: /assets/link/link03.jpg
+thumbnail: /assets/link/thumbnail.jpg
 description: "포트폴리오보다 가벼운 명함 역할의 링크 인 바이오 서비스로, 출시 앱의 스토어 연결과 모바일 디바이스와 동일한 환경 제공에 집중했습니다."
 appType: WebApplication
 appOs: "Web"

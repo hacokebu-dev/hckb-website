@@ -3,7 +3,7 @@ id: sleep
 number: "08"
 title: "슬립 바이블: 수면을 위한 성경 앱"
 date: "2026년 2월"
-thumbnail: /assets/sleepbible/sb04.jpg
+thumbnail: /assets/sleepbible/thumbnail.jpg
 description: "잠들기 전 편안하게 성경을 읽을 수 있도록 만든 수면용 성경 앱으로, 자동 스크롤과 눈이 편한 맞춤형 읽기 환경을 제공합니다."
 appType: MobileApplication
 appOs: "iOS"

@@ -3,7 +3,7 @@ id: decibelmaster
 number: "06"
 title: "Decibel Master X: Retro-Inspired Sound Level Meter"
 date: "January 2026"
-thumbnail: /assets/dbx/dbx05.jpg
+thumbnail: /assets/dbx/thumbnail.jpg
 description: "A retro-inspired sound level meter designed for instant noise measurement, featuring intuitive visual graphs and fine-tuned decibel calibration."
 appType: MobileApplication
 appOs: "iOS"

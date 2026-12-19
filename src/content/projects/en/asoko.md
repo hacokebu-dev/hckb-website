@@ -3,7 +3,7 @@ id: asoko
 number: "10"
 title: "ASO·KO: App Store Screenshot Reference Service"
 date: "March 2026"
-thumbnail: /assets/asoko/ak04.jpg
+thumbnail: /assets/asoko/thumbnail.jpg
 description: "ASO·KO is a design reference service built for product makers to easily browse and copy curated, high-quality App Store screenshots from top-tier Korean apps."
 appType: WebApplication
 appOs: "Web"

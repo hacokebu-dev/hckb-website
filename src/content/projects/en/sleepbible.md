@@ -3,7 +3,7 @@ id: sleep
 number: "08"
 title: "Sleep Bible: The Bible App Built for Restful Evenings"
 date: "February 2026"
-thumbnail: /assets/sleepbible/sb04.jpg
+thumbnail: /assets/sleepbible/thumbnail.jpg
 description: "A nighttime Scripture reading app thoughtfully optimized for peaceful sleep, featuring auto-scroll and customized viewing environments."
 appType: MobileApplication
 appOs: "iOS"

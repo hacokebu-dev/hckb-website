@@ -3,7 +3,7 @@ id: snapdock
 number: "12"
 title: "SNAP DOCK: 정리가 필요 없는 카메라"
 date: "2026년 4월"
-thumbnail: /assets/snapdock/snap06.jpg
+thumbnail: /assets/snapdock/thumbnail.jpg
 description: "나중에 앨범을 정리할 필요가 없는 카메라 앱으로, 찍으면서 저장 폴더를 지정하는 혁신적인 멀티 셔터 기능에 집중했습니다."
 appType: MobileApplication
 appOs: "iOS"

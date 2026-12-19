@@ -3,7 +3,7 @@ id: alddladin
 number: "14"
 title: "알뜰라딘: 알라딘 중고책 묶음배송 탐색기"
 date: "2026년 8월"
-thumbnail: /assets/adld/adld_07.jpg
+thumbnail: /assets/adld/thumbnail.jpg
 description: "알뜰라딘은 알라딘 중고책 구매자의 배송비를 절감하기 위해 여러 희망 도서를 함께 파는 개인 판매자를 쉽게 찾아주는 크롬 확장프로그램입니다."
 appType: WebApplication
 appOs: "Chrome"

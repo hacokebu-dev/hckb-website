@@ -3,7 +3,7 @@ id: streak-dial
 number: "01"
 title: "스트릭 다이얼: 돌릴수록 편안해지는 다이얼형 피젯 토이"
 date: "2025년 11월"
-thumbnail: /assets/fs/sd_01.jpg
+thumbnail: /assets/fs/thumbnail.jpg
 description: "스트릭 다이얼은 손이 심심하거나 차분한 자극이 필요할 때 안정적인 리듬을 느끼도록 만든 피젯 토이 앱으로, 디터 람스 철학 기반의 미니멀한 디자인과 손끝의 반복적인 조작감에 집중했습니다."
 appType: MobileApplication
 appOs: "iOS"

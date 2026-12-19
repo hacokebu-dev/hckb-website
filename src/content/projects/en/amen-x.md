@@ -3,7 +3,7 @@ id: amen-x
 number: "15"
 title: "Amen X — Follow Bible Characters"
 date: "November 2026"
-thumbnail: /assets/amen-x/cover.jpg
+thumbnail: /assets/amen-x/thumbnail.jpg
 description: "Follow Bible characters, read their stories and conversations in a feed, and open the Scripture passage behind each post."
 appType: MobileApplication
 appOs: "iOS"

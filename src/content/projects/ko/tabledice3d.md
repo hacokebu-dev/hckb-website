@@ -3,7 +3,7 @@ id: table-dice-3d
 number: "04"
 title: "Table Dice 3D: 진짜 주사위를 던지는 기분"
 date: "2025년 12월"
-thumbnail: /assets/dice/dice06.jpg
+thumbnail: /assets/dice/thumbnail.jpg
 description: "물리 엔진으로 진짜 주사위를 던지는 듯한 3D 주사위 시뮬레이터로, 광고 방해 없이 눈금 합계를 자동으로 계산해 줍니다."
 appType: MobileApplication
 appOs: "iOS"

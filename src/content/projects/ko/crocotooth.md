@@ -3,7 +3,7 @@ id: crocotooth
 number: "05"
 title: "두근두근 악어: 함정을 피해라!"
 date: "2025년 12월"
-thumbnail: /assets/croco/croco07.jpg
+thumbnail: /assets/croco/thumbnail.jpg
 description: "파티 게임 분위기를 띄우는 실감 나는 악어 이빨 룰렛 게임으로, 즉시 다시 하기와 몰입감 있는 햅틱 피드백을 담았습니다."
 appType: MobileApplication
 appOs: "iOS"

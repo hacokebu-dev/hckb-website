@@ -3,7 +3,7 @@ id: decibelmaster
 number: "06"
 title: "데시벨 마스터 X: 아날로그 감성 소음 측정기"
 date: "2026년 1월"
-thumbnail: /assets/dbx/dbx05.jpg
+thumbnail: /assets/dbx/thumbnail.jpg
 description: "아날로그 감성의 소음 측정기로, 직관적인 그래프와 세밀한 데시벨 보정 기능으로 주변 소음을 바로 측정할 수 있습니다."
 appType: MobileApplication
 appOs: "iOS"

@@ -3,7 +3,7 @@ id: momentlog
 number: "09"
 title: "모먼트 로그: 한 줄 기록 다이어리"
 date: "2026년 3월"
-thumbnail: /assets/momentlog/ml05.jpg
+thumbnail: /assets/momentlog/thumbnail.jpg
 description: "일상의 간결한 기록을 원하는 분들을 위한 한 줄 다이어리 앱으로, 내 기기 안전 저장과 검색 및 사진 첨부 편의 기능에 초점을 맞췄습니다."
 appType: MobileApplication
 appOs: "iOS"

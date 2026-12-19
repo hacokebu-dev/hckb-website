@@ -3,7 +3,7 @@ id: alddladin
 number: "14"
 title: "Alddladin: Combined Shipping Finder for Aladin Used Books"
 date: "Aug 2026"
-thumbnail: /assets/adld/adld_07.jpg
+thumbnail: /assets/adld/thumbnail.jpg
 description: "Alddladin is a Chrome extension designed for Aladin used book buyers to easily find individual sellers holding multiple wishlist items and save on shipping costs."
 appType: WebApplication
 appOs: "Chrome"

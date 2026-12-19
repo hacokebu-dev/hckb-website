@@ -3,7 +3,7 @@ id: nox-labyrinth
 number: "16"
 title: "Nox Labyrinth: A Marble Maze in the Dark"
 date: "December 2026"
-thumbnail: /assets/nox-labyrinth/cover.jpg
+thumbnail: /assets/nox-labyrinth/thumbnail.jpg
 description: "Tilt your iPhone to roll a steel marble and follow its light through a dark 3D maze to the star."
 appType: MobileApplication
 appOs: "iOS"

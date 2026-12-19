@@ -3,7 +3,7 @@ id: nox-labyrinth
 number: "16"
 title: "Nox Labyrinth: 어둠 속 구슬 미로"
 date: "2026년 12월"
-thumbnail: /assets/nox-labyrinth/cover.jpg
+thumbnail: /assets/nox-labyrinth/thumbnail.jpg
 description: "아이폰을 기울여 쇠구슬을 굴리고, 작은 빛을 따라 어두운 미로를 지나 별에 도달하는 3D 게임입니다."
 appType: MobileApplication
 appOs: "iOS"

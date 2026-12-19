@@ -3,7 +3,7 @@ id: crocotooth
 number: "05"
 title: "Croco Tooth: Dodge the Trap!"
 date: "December 2025"
-thumbnail: /assets/croco/croco07.jpg
+thumbnail: /assets/croco/thumbnail.jpg
 description: "A tense, realistic crocodile roulette game designed as the ultimate icebreaker for party games, featuring instant retries and immersive haptic feedback."
 appType: MobileApplication
 appOs: "iOS"

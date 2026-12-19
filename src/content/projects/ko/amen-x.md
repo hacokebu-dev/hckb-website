@@ -3,7 +3,7 @@ id: amen-x
 number: "15"
 title: "Amen X: 성경을 SNS처럼"
 date: "2026년 11월"
-thumbnail: /assets/amen-x/cover.jpg
+thumbnail: /assets/amen-x/thumbnail.jpg
 description: "성경 속 인물을 팔로우하고, 이야기와 대화를 피드에서 읽으며, 각 글에 연결된 성경 본문을 확인할 수 있는 앱입니다."
 appType: MobileApplication
 appOs: "iOS"

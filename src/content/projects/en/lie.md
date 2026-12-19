@@ -3,7 +3,7 @@ id: lie
 number: "07"
 title: "Lie Detector 3.0: Immersive Lie Detector Simulator"
 date: "February 2026"
-thumbnail: /assets/lie/lie01.jpg
+thumbnail: /assets/lie/thumbnail.jpg
 description: "An atmospheric lie detector simulator designed to elevate party games through high-fidelity UI, voice detection, and fingerprint scanning modes."
 appType: MobileApplication
 appOs: "iOS"

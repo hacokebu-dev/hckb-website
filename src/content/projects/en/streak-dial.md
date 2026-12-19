@@ -3,7 +3,7 @@ id: streak-dial
 number: "01"
 title: "Streak Dial: A Fidget Toy for Your Fingertips—Find Calm in Every Rotation"
 date: "November 2025"
-thumbnail: /assets/fs/sd_01.jpg
+thumbnail: /assets/fs/thumbnail.jpg
 description: "Streak Dial is a minimalist dial-type fidget app designed for individuals seeking focus or anxiety relief through a calming, tactile rhythm and smooth rotation."
 appType: MobileApplication
 appOs: "iOS"

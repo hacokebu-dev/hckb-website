@@ -3,7 +3,7 @@ id: link
 number: "11"
 title: "Link: My Custom Link-in-Bio"
 date: "April 2026"
-thumbnail: /assets/link/link03.jpg
+thumbnail: /assets/link/thumbnail.jpg
 description: "Link is a custom mobile-first link-in-bio service designed to act as a digital business card that seamlessly showcases direct App Store download links."
 appType: WebApplication
 appOs: "Web"

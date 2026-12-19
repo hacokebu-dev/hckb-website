@@ -3,7 +3,7 @@ id: momentlog
 number: "09"
 title: "Moment Log: The One-Line Journal"
 date: "March 2026"
-thumbnail: /assets/momentlog/ml05.jpg
+thumbnail: /assets/momentlog/thumbnail.jpg
 description: "Moment Log is a private, minimalist one-line journal designed for anyone looking to build a low-friction daily writing habit with secure local storage."
 appType: MobileApplication
 appOs: "iOS"

@@ -3,7 +3,7 @@ id: breatheboy
 number: "13"
 title: "브레스 보이: 레트로 감성 호흡 타이머"
 date: "2026년 5월"
-thumbnail: /assets/breatheboy/breathe02.jpg
+thumbnail: /assets/breatheboy/thumbnail.jpg
 description: "게임처럼 즐기는 레트로 감성 호흡 타이머 앱으로, 입증된 호흡법과 3D 키를 활용한 진짜 같은 조작감에 초점을 맞췄습니다."
 appType: MobileApplication
 appOs: "iOS"

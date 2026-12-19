@@ -3,7 +3,7 @@ id: smile-copy-box
 number: "02"
 title: "스마일 카피 박스: 기분 좋은 클립보드"
 date: "2025년 11월"
-thumbnail: /assets/scb/scb01.jpg
+thumbnail: /assets/scb/thumbnail.jpg
 description: "자주 쓰는 문구를 한 번의 탭으로 바로 복사할 수 있는 간결하고 기분 좋은 클립보드 관리 앱입니다."
 appType: MobileApplication
 appOs: "iOS, Android"
